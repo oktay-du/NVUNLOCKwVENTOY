@@ -16,7 +16,7 @@ MEDIA = {"Matrix/matrix.png", "Matrix/focus_c.png", "docs/images/cover.png",
 TEXT = {".py", ".sh", ".ps1", ".psd1", ".cmd", ".c", ".h", ".toml", ".md",
         ".yml", ".yaml", ".html", ".css"}
 SPECIAL = {"LICENSE", "nvunlock", "maintenance/init", ".editorconfig", ".gitattributes",
-           ".gitignore", "docs/.nojekyll", "version-info.txt", "Matrix/theme.txt"}
+           ".gitignore", "docs/.nojekyll", "version-info.txt", "Matrix/theme.txt", "docs/verify.js", "docs/favicon.svg"}
 PRIVATE = {"bios", "bios-library", "backup", "backups", "profiles", "original", "private",
            "downloads", "dist", "build", "history", "logs", "originals", ".ssh", ".env"}
 PATTERNS = {

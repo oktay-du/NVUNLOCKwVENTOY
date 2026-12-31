@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="verify.js" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue</title>
   <meta name="description" content="Review Windows services and registry settings, download GPU tools for NVIDIA, AMD and Intel, build Ventoy media and prepare a keyboard-driven GPU BIOS rescue.">
@@ -17,7 +21,7 @@
 <body>
   <nav aria-label="Primary">
     <a class="brand" href="#top"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M1 31L10 8h7L8 31zm11 0 9-23h7l-9 23z"/><path fill="#79a8ff" d="M23 31l9-23h7l-9 23z"/></svg>NVUNLOCKwVENTOY</a>
-    <div class="links"><a href="#toolkit">Tools</a><a href="#walkthrough">Tour</a><a href="#release">Downloads</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY">GitHub ↗</a></div>
+    <div class="links"><a href="#toolkit">Tools</a><a href="#walkthrough">Tour</a><a href="#release">Downloads</a><a href="#verify">Verify</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY">GitHub ↗</a></div>
   </nav>
   <main id="top">
     <header>
@@ -26,9 +30,9 @@
         <h1>Tune Windows.<br>Build a rescue drive.</h1>
         <p>Review Windows services and registry settings, download tools for NVIDIA, AMD and Intel, and prepare Ventoy media for startup and GPU BIOS recovery.</p>
         <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip">Download for Windows x64</a><a href="#release">Linux &amp; PowerShell</a></div>
-        <p class="caption">Portable ZIP with Studio, CLI and MCP. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a></p>
+        <p class="caption">Portable ZIP with Studio, CLI and MCP. <a href="#verify">Verify your file</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a></p>
       </div>
-      <a class="heroimg" href="#walkthrough"><img fetchpriority="high" width="1774" height="887" style="height:auto" src="images/cover.png" alt="USB drive and graphics card on a motherboard. View the Studio tour."></a>
+      <a class="heroimg" href="#walkthrough"><img fetchpriority="high" width="1774" height="887" src="images/cover.png" alt="USB drive and graphics card on a motherboard. View the Studio tour."></a>
     </header>
     <section id="toolkit" aria-labelledby="tools-title">
       <small class="eyebrow">Beyond NVIDIA</small>
@@ -104,8 +108,30 @@
         <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
         <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
       </ul>
+      <p><a href="#verify">Check a downloaded file in your browser ↓</a></p>
       <p>Optional Linux maintenance and UEFI test images are separate developer builds. The public downloads omit these images, GPU firmware, drivers and third-party boot tools. Physical boot and firmware recovery remain unverified. Each third-party download is subject to its provider’s license.</p>
       <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
+    </section>
+    <section id="verify" aria-labelledby="verify-title">
+      <div>
+        <small class="eyebrow">Local check · <span id="verification-version">v0.78.7</span></small>
+        <h2 id="verify-title">Verify your download</h2>
+        <p>Select a release file before extracting or running it. The check happens in your browser. Your file stays on this device.</p>
+        <p class="fine">A match confirms that the bytes agree with the published release. It cannot certify the publisher or guarantee compatibility with your PC.</p>
+        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">Compare checksums manually</a>
+      </div>
+      <div class="check-panel">
+        <label for="package-file">Select a release file</label>
+        <input type="file" id="package-file" aria-describedby="file-help" disabled>
+        <p id="file-help">Choose a Windows, Linux or PowerShell download. GitHub’s automatic source archives are excluded.</p>
+        <output id="verification" for="package-file" aria-live="polite" aria-atomic="true">Use a browser with JavaScript and HTTPS, or compare the checksums manually.</output>
+      </div>
+    </section>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">What we tested</h2>
+      <p>Windows and Ubuntu passed the release tests with Python 3.11 and 3.14. Both Linux packages and the Windows and PowerShell launchers exposed all 26 MCP tools.</p>
+      <p>In QEMU, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
+      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.78.7">View the release checks on GitHub ↗</a>
     </section>
   </main>
   <footer>
