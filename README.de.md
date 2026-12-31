@@ -2,6 +2,8 @@
 
 [English](README.md) · Experimentelle Windows-Version
 
+[![NVUNLOCKwVENTOY · Windows-Werkzeuge, GPU-BIOS-Rettung und Studio](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+
 [Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
 Für die BIOS-Rettung mit 0.78.8 bitte WinPE neu erstellen und bestehende Rettungsmedien aktualisieren. Die Auswahl stoppt bei mehrdeutigen oder unvollständigen PCI-Kennungen.

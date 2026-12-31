@@ -2,7 +2,7 @@
 
 [Deutsch](README.de.md) · **0.78.8 · Experimental Windows build**
 
-![GPU and USB rescue drive](docs/images/cover.png)
+[![NVUNLOCKwVENTOY · Windows tools, GPU BIOS Rescue and the Studio interface](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
 NVUNLOCKwVENTOY brings Windows maintenance, GPU tools and Ventoy boot media together in one desktop app. You can use the Windows tools independently of a USB installation.
 
