@@ -1,0 +1,5 @@
+Complete Nahimic clean-up
+
+Review Nahimic cleanup and recovery options before removing components. Run the preview as administrator first. Back up personal profiles. This can remove drivers, installed apps, services, tasks, startup entries, settings and files for multiple users. A driver restore will not recover deleted applications or preferences.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

@@ -1,0 +1,5 @@
+Nahimic driver recovery
+
+Restore backed-up Nahimic drivers from the local backup.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

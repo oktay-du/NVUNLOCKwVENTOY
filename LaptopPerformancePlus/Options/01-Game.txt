@@ -1,0 +1,6 @@
+Enable Windows Game Mode
+
+Enable Game Mode for the current Windows user. An administrator policy can override the user setting.
+
+Apply  .\Performance.ps1 -Action Apply -Options "Game"
+Restore .\Performance.ps1 -Action Restore -Options "Game"

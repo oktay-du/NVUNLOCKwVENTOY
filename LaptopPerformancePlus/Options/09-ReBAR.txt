@@ -1,0 +1,5 @@
+ReBAR Windows page: Checking profile flags
+
+Review ReBAR support and profile flags. Registry settings alone cannot enable firmware support. DISABLED: already in nv-uefi-unlocker rc7 included (Highest priority), rot INCOMPATIBLE, is not loaded.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

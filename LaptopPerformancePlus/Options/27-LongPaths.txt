@@ -1,0 +1,6 @@
+Long Windows file paths + Git Long Paths
+
+Enable long paths for compatible Windows applications and Git.
+
+.\Performance.ps1 -Action Apply -Options LongPaths
+.\Performance.ps1 -Action Restore -Options LongPaths

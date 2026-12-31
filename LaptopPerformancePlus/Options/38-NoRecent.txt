@@ -1,0 +1,6 @@
+Hide recent files
+
+Hide recent files in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options NoRecent
+.\Performance.ps1 -Action Restore -Options NoRecent

@@ -1,0 +1,6 @@
+Show file extensions
+
+Show known file extensions in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options Extensions
+.\Performance.ps1 -Action Restore -Options Extensions

@@ -1,0 +1,6 @@
+Reduce menu delays
+
+Adjust the delay before a submenu appears.
+
+.\Performance.ps1 -Action Apply -Options MenuDelay
+.\Performance.ps1 -Action Restore -Options MenuDelay

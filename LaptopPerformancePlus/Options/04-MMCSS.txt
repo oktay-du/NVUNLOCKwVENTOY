@@ -1,0 +1,6 @@
+MMCSS Games + CPU-Affinity
+
+Configure the Games multimedia scheduling profile and CPU affinity. A zero affinity mask leaves all cores available.
+
+Apply  .\Performance.ps1 -Action Apply -Options "MMCSS"
+Restore .\Performance.ps1 -Action Restore -Options "MMCSS"

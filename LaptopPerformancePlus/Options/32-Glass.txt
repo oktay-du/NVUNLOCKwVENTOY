@@ -1,0 +1,6 @@
+Deactivating transparency effects
+
+Turn off Windows transparency effects.
+
+.\Performance.ps1 -Action Apply -Options Glass
+.\Performance.ps1 -Action Restore -Options Glass

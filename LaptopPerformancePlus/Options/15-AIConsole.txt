@@ -1,0 +1,5 @@
+Profile: AI console
+
+Open a console with the AI workload settings.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

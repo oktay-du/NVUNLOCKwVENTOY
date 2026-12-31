@@ -1,0 +1,212 @@
+{
+  "W/curve/stable": {
+    "repo": "aufkrawall/green-curve",
+    "tag": "0.34.0",
+    "name": "greencurve-0.34.0-windows-x64-setup.exe",
+    "size": 2813694,
+    "digest": "sha256:fbf4cecefc6c2999a3a3f456a790b1fd920027291413253676841f060e9f986e"
+  },
+  "W/editor/stable": {
+    "repo": "Panchovix/nvidia-vbios-vix-editor",
+    "tag": "v0.1.54",
+    "name": "nvbios-gui.exe",
+    "size": 23418880,
+    "digest": "sha256:c9f12a4b004ddeb7f87c7261394ccb093c754ea3d6ad2d4059e6756634088407"
+  },
+  "W/fancontrol/stable": {
+    "repo": "Rem0o/FanControl.Releases",
+    "tag": "V291",
+    "name": "FanControl_291_net_4_8.zip",
+    "size": 13484881,
+    "digest": "sha256:718af5b7424be90a69b13af0a7977eff333467b14b002d7c21fdaa845fecb4be"
+  },
+  "W/ff/stable": {
+    "repo": "fastfetch-cli/fastfetch",
+    "tag": "2.74.0",
+    "name": "fastfetch-windows-amd64.zip",
+    "size": 1535797,
+    "digest": "sha256:c7f478d19d17e1116756008db3eb46bce0ca8ce2af42a5c6bc465a1843593584"
+  },
+  "W/inspector/stable": {
+    "repo": "Orbmu2k/nvidiaProfileInspector",
+    "tag": "v3.0.2.1",
+    "name": "nvidiaProfileInspector.zip",
+    "size": 433354,
+    "digest": "sha256:88dcf3514111e8de630688467c03c36d8c2a8ad9ebc8073f27c069f82b75bb40"
+  },
+  "W/lhm/stable": {
+    "repo": "LibreHardwareMonitor/LibreHardwareMonitor",
+    "tag": "v0.9.6",
+    "name": "LibreHardwareMonitor.zip",
+    "size": 6632626,
+    "digest": "sha256:086d9f1b5a99e643edc2cfaaac16051685b551e4c5ac0b32a57c58c0e529c001"
+  },
+  "W/magpie/stable": {
+    "repo": "Blinue/Magpie",
+    "tag": "v0.13.1",
+    "name": "Magpie-v0.13.1-x64.zip",
+    "size": 10091828,
+    "digest": "sha256:8a23bbaff3283e18624f946dd1c6b408cef69f0ab4a42efaf215d816eb89f838"
+  },
+  "W/memtest/stable": {
+    "repo": "GpuZelenograd/memtest_vulkan",
+    "tag": "v0.5.0",
+    "name": "memtest_vulkan-v0.5.0.exe",
+    "size": 598528,
+    "digest": "sha256:09e67704210762ae8d8ad70fe6d71275eefbe815cc2c0658cd5afc8e231d0df6"
+  },
+  "W/present/stable": {
+    "repo": "GameTechDev/PresentMon",
+    "tag": "v2.6.1",
+    "name": "PresentMon-2.6.1-x64.exe",
+    "size": 980320,
+    "digest": "sha256:809c339627136cb618b1c702a330045614d90bed42a9a4c74f0d817d8142845a"
+  },
+  "W/uefitool/stable": {
+    "repo": "LongSoft/UEFITool",
+    "tag": "v0.42.0",
+    "name": "UEFITool_0.42.0_win64.zip",
+    "size": 8378362,
+    "digest": "sha256:5a721bdc34d567b78a825d41e8a8f94f847097d00b21445fa487bca28cac78ae"
+  },
+  "W/inspector/preview": {
+    "repo": "Orbmu2k/nvidiaProfileInspector",
+    "tag": "v3.0.2.3",
+    "name": "nvidiaProfileInspector.zip",
+    "size": 433945,
+    "digest": "sha256:e2d12f0956377efd0021bf5b1f63e5b05ecd6732a311274db679dbe598ad4e61"
+  },
+  "W/memtest/preview": {
+    "repo": "GpuZelenograd/memtest_vulkan",
+    "tag": "v0.6.90-alpha",
+    "name": "memtest_vulkan-0.6.90-alpha.exe",
+    "size": 670720,
+    "digest": "sha256:3d1e7b114c1d0890eb27e5b71b9962ec7c3ce34d5a89abc7d791bd283f77d4e4"
+  },
+  "L/amdgpu/stable": {
+    "repo": "Umio-Yasuno/amdgpu_top",
+    "tag": "v0.11.5",
+    "name": "amdgpu-top_0.11.5-1_amd64.deb",
+    "size": 6714880,
+    "digest": "sha256:8c1e2533d70c4fabdc56a3d289822d5911c92034bb63fa6ef83c9b6dce7c82d5"
+  },
+  "L/btop/stable": {
+    "repo": "aristocratos/btop",
+    "tag": "v1.4.8",
+    "name": "btop-x86_64-unknown-linux-musl.tar.gz",
+    "size": 1068255,
+    "digest": "sha256:af589cf82cc9ea9c29ce050b9239a13bef2d1492256d476156e1054a42ce89ad"
+  },
+  "L/cpux/stable": {
+    "repo": "TheTumultuousUnicornOfDarkness/CPU-X",
+    "tag": "v5.4.1",
+    "name": "CPU-X-5.4.1-x86_64.AppImage",
+    "size": 27891168,
+    "digest": "sha256:a05e4a7e3bd62afb900c9d3b5d6db8abb3e692e817465730773ed831d02118b2"
+  },
+  "L/curve/stable": {
+    "repo": "aufkrawall/green-curve",
+    "tag": "0.34.0",
+    "name": "greencurve-0.34.0-linux-x64.tar.xz",
+    "size": 532824,
+    "digest": "sha256:731c30f16bdc4a781f9bd3873095f4418670be5b39efad23489a45c2d1f82bf2"
+  },
+  "L/dxvk/stable": {
+    "repo": "doitsujin/dxvk",
+    "tag": "v3.2.1",
+    "name": "dxvk-3.2.1.tar.gz",
+    "size": 18671440,
+    "digest": "sha256:18798917339c189a6b310f7f72a52fb85bbffc3b2c947b7934b5d271e522405c"
+  },
+  "L/editor/stable": {
+    "repo": "Panchovix/nvidia-vbios-vix-editor",
+    "tag": "v0.1.54",
+    "name": "nvbios-0.1.54-linux-x86_64",
+    "size": 8133282,
+    "digest": "sha256:85b5ee362202436aa5536a4cf70cd5701707f37fda0d2c9ac6d10f6a2db0afcd"
+  },
+  "L/ff/stable": {
+    "repo": "fastfetch-cli/fastfetch",
+    "tag": "2.74.0",
+    "name": "fastfetch-linux-amd64.tar.gz",
+    "size": 1561798,
+    "digest": "sha256:bda5df839315a261a5795b72e62d3ac8cceb76bcfb72449be9325d2b3bc2f1d8"
+  },
+  "L/lact/stable": {
+    "repo": "ilya-zlobintsev/LACT",
+    "tag": "v0.10.2",
+    "name": "io.github.ilya_zlobintsev.LACT.flatpak",
+    "size": 6645976,
+    "digest": "sha256:fab5c51af7c5eb76a8bd2c92299c99d711aa504be54ec149a26ceccb0852871a"
+  },
+  "L/mango/stable": {
+    "repo": "flightlessmango/MangoHud",
+    "tag": "v0.8.4",
+    "name": "MangoHud-0.8.4.r0.g992103e.tar.gz",
+    "size": 10282346,
+    "digest": "sha256:aa0b2a009552f5e7c50baabf361267a79ea5e5c0fea440786f3b202d51f57753"
+  },
+  "L/memtest/stable": {
+    "repo": "GpuZelenograd/memtest_vulkan",
+    "tag": "v0.5.0",
+    "name": "memtest_vulkan-v0.5.0_DesktopLinux_X86_64.tar.xz",
+    "size": 272336,
+    "digest": "sha256:0e058c28b9d0d6eb04f5edeebce73e8106f88c4ea307d46e98c715da61117d52"
+  },
+  "L/nvml/stable": {
+    "repo": "utkuozdemir/nvidia_gpu_exporter",
+    "tag": "v2.2.0",
+    "name": "nvidia_gpu_exporter_2.2.0_linux_x86_64.tar.gz",
+    "size": 6197222,
+    "digest": "sha256:51174ff19cb52597d1aeb5605a1df176b9ef97dc71c54a13e1766e69eef3c071"
+  },
+  "L/nvtop/stable": {
+    "repo": "Syllo/nvtop",
+    "tag": "4.1.0",
+    "name": "nvtop-4.1.0-x86_64.AppImage",
+    "size": 1595896,
+    "digest": "sha256:d8c5cb60cbdb92b9d5d55bb6c6ea0bbf9031ebc7c2d4dc1d51358dc1f05ebe38"
+  },
+  "L/slimit/stable": {
+    "repo": "ssprea/slimit",
+    "tag": "2.0.0",
+    "name": "slimit-gui_2.0.0-2_amd64.deb",
+    "size": 50159780,
+    "digest": "sha256:937116da2232c9dd104618110e2a9f96810ab1d0a37627671cf276b535d8f9cf"
+  },
+  "L/slimitd/stable": {
+    "repo": "ssprea/slimit",
+    "tag": "2.0.0",
+    "name": "slimit-daemon_2.0.0-2_amd64.deb",
+    "size": 33076836,
+    "digest": "sha256:f11a57fa70b811c43a73b3ad075cdf2d3ee33cfca02dc3b9b8176c04898aafdd"
+  },
+  "L/uefitool/stable": {
+    "repo": "LongSoft/UEFITool",
+    "tag": "v0.42.0",
+    "name": "UEFITool_0.42.0_x64_linux.zip",
+    "size": 4206897,
+    "digest": "sha256:03ba337ca2986099c3401b0dccac3ef25a7f595ffd7c862c8c0983d6618708ad"
+  },
+  "L/vkd3d/stable": {
+    "repo": "HansKristian-Work/vkd3d-proton",
+    "tag": "v3.2",
+    "name": "vkd3d-proton-3.2.tar.zst",
+    "size": 5739576,
+    "digest": "sha256:48c7bec7ce0846d045d97998a66a9d1a34bc7643ef6dae75a3cb81e810d08d9b"
+  },
+  "L/mango/preview": {
+    "repo": "flightlessmango/MangoHud",
+    "tag": "v0.8.5-rc2",
+    "name": "MangoHud-0.8.5.rc2.r0.gb8a1936.tar.gz",
+    "size": 16541270,
+    "digest": "sha256:84824b820fcc7d286abb1423e56a13724dd2edf07b874c1845d13ba30c1bd3b5"
+  },
+  "L/memtest/preview": {
+    "repo": "GpuZelenograd/memtest_vulkan",
+    "tag": "v0.6.90-alpha",
+    "name": "memtest_vulkan-0.6.90-alpha_DesktopLinux_X86_64.tar.xz",
+    "size": 290532,
+    "digest": "sha256:aa3a15910cf19de402651d06a36b159f5fcb181f4e6f944dd261ed32a5f19a2b"
+  }
+}

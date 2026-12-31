@@ -1,0 +1,6 @@
+Show hidden files
+
+Show hidden items in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options HiddenFiles
+.\Performance.ps1 -Action Restore -Options HiddenFiles

@@ -1,0 +1,5 @@
+Unlocker already active (Indication)
+
+Record whether the loader is already active for the selected profile. DISABLED: already in nv-uefi-unlocker rc7 included (Highest priority), rot INCOMPATIBLE, is not loaded.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

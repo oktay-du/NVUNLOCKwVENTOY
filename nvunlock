@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHON_GIL=1 PYTHON_JIT="${NVUNLOCK_JIT:-1}"
+exec python3 "$root/cli.py" "$@"

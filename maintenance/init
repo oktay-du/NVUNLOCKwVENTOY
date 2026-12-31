@@ -1,0 +1,19 @@
+#!/bin/sh
+export PATH=/bin:/sbin:/usr/bin
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs devtmpfs /dev
+exec </dev/console >/dev/console 2>&1
+echo "NVUNLOCK Studio | Linux maintenance"
+while read -r mod; do insmod "/modules/$mod" 2>/dev/null || :;done </modules/list
+sleep 3
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1
+cd /work
+python3.12 -u /work/maintain.py
+result=$?
+sync
+echo "NV-END $result"
+echo "Return to firmware in 15 seconds"
+sleep 15
+reboot -f

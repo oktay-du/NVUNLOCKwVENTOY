@@ -1,0 +1,26 @@
+name: Security
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with: {persist-credentials: false, fetch-depth: 0}
+    - uses: gitleaks/gitleaks-action@v2
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - run: pipx run semgrep scan --config .semgrep.yml --error --metrics off .
+    - uses: actions/dependency-review-action@v5
+      if: github.event_name == 'pull_request'
+  codeql:
+    # CodeQL gated OFF: enable only with the appropriate scanning license.
+    if: vars.ENABLE_LICENSED_CODEQL == 'true'
+    runs-on: ubuntu-latest
+    permissions: {security-events: write, contents: read}
+    steps:
+    - uses: actions/checkout@v7
+      with: {persist-credentials: false}
+    - uses: github/codeql-action/init@v4
+      with: {languages: python}
+    - uses: github/codeql-action/analyze@v4

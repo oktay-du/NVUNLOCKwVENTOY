@@ -1,0 +1,5 @@
+Nahimic blocked list (Hardware-ID)
+
+Review the hardware IDs blocked from automatic driver installation.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

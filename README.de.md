@@ -1,0 +1,62 @@
+# NVUNLOCKwVENTOY 0.78.7
+
+[English](README.md) · Experimentelle Windows-Version
+
+[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+
+Studio startet auf Englisch. Unter **Tools → Language** kannst du Deutsch, Türkisch oder Arabisch auswählen. Öffne Studio anschließend erneut. Fehlende Übersetzungen erscheinen auf Englisch. CLI, MCP und technische Werte sind englisch. Die optionale Datenpartition heißt jetzt DATA.
+
+Die öffentlichen Pakete enthalten keine Linux-Wartungs- und VM-Testabbilder. Die zugehörigen Funktionen benötigen einen lokalen Entwickler-Build. Beachte die [Lizenzen](THIRD-PARTY.md). Ein Download über Studio gewährt keine zusätzlichen Nutzungsrechte.
+
+[Option 6 · Dauerstart direkt von FAT32 oder über eine IMG-Datei](docs/STUDIO-0786.md)
+
+[Sechs Installationswege und Linux-Wartung](docs/STUDIO-0784.md)
+
+[Einmalstart ohne USB, Rücknahme und VHD-Test in 0.78.3](docs/STUDIO-0783.md)
+
+**Lokal → Einmalstart** kann nach Bestätigung eine eigene 512-MiB-FAT32-Partition im freien Bereich der Windows-SSD anlegen und BootNext sowie einen temporären Firmware-Eintrag setzen. Windows-EFI, BCD und BootOrder bleiben unangetastet. Das Linux-Wartungssystem kann nach Bestätigung echte NTFS-Partitionen verschieben. Bisher nur virtuell getestet. Eine getrennte Sicherung ist erforderlich.
+
+[Archiv zu 0.78.2](docs/STUDIO-0782.md)
+
+**Start** mit NVUNLOCKwVENTOY.exe und „Portabel starten“. Die Windows-EXE enthält Python. Studio fragt nach Administratorrechten und startet die lokal geprüfte GPU-Diagnose, sofern vorhanden. SSDiag verwendet kurzzeitig einen Treiber.
+
+## Studio bedienen
+
+Mit **Alt + 1 bis 5** wechselst du den Schritt. **Alt + U** springt zum USB-Stick. **Strg + F** öffnet die Paketsuche. **Enter** wählt den ersten Treffer, **Leertaste** schaltet ihn um. Mit **Esc** leerst du das Suchfeld. **F1** öffnet die Hilfe zum aktuellen Schritt. Unter „Ordner und Bootstruktur“ findest du die sieben Themen rund um den Stick.
+
+**USB prüfen** liest unter Windows das Bootziel eines eingerichteten Sticks und prüft vier Konfigurationsdateien auf exklusive Lesbarkeit. Bei einer belegten Datei kann Windows beteiligte Prozesse und ihre PID melden. Eine solche Meldung ist ein Hinweis auf einen offenen Zugriff. Sie beweist weder eine Schreibsperre noch die Ursache einer früheren Blockade. Die Prüfung beendet keine Dienste. Bei der Partitionierung ist eine separate Paragon-Pause wählbar.
+
+## Stick prüfen
+
+Öffne PowerShell 7 im entpackten Ordner. Die Prüfung liest die Partitionen und das gespeicherte Bootprotokoll. Sie startet keine EXE vom Stick, schreibt keine Dateien und verbindet sich mit keinem anderen Rechner.
+
+~~~powershell
+pwsh -NoProfile -File .\Test-USB.ps1
+~~~
+
+Bei mehreren Sticks erscheint ein Abschnitt pro physischem Datenträger. Für einen einzelnen Stick kannst du die angezeigte Nummer mit -DiskNumber angeben. Die Nummer kann sich nach dem Umstecken ändern.
+
+Im UEFI Ventoy wählen. „Windows mit Mods“ lädt NVUNLOCK einmal von P3, anschließend den Windows Boot Manager. „Windows ohne Mods“ und ISO-Starts überspringen diesen EFI-Loader. Bereits installierte Windows-Einstellungen bleiben aktiv. Beim Aktualisieren eines alten Layouts wird der verifizierte frühe Loader gesichert und aus dem Fallback-Pfad entfernt. Kopiere keine tx.ini von einem anderen Stick.
+
+**Einen echten Start separat prüfen.** Nach dem Booten das neue Protokoll und SSDiag prüfen. Erst danach die tatsächlich gestartete Konfiguration im Verlauf bestätigen.
+
+## Programm starten
+
+Beim Start aus dem Quellcode werden Python ab 3.11 mit Tk und PowerShell 7 benötigt. Studio fordert Administratorrechte an. Für die reine Stickprüfung genügt der Befehl oben.
+
+~~~powershell
+pwsh -NoProfile -File .\Start.ps1
+~~~
+
+**„Alle Partitionen löschen“ löscht den gesamten Datenträger einschließlich DATA.** Sichere alle Dateien separat. Die Erstellung kann externe Programme laden und ausführen, Laufwerke aushängen und den USB-Stick neu partitionieren. „Dateien aktualisieren“ ändert Dateien inklusive Startkonfiguration und setzt einen vollständigen Stick voraus. Die erweiterte Systemdiagnose ist mit -LocalOnly -NoReport lokal und ohne Berichtsdatei nutzbar. Für ssdiag ist zusätzlich -RunSsdiag und eine geprüfte lokale Datei erforderlich.
+
+Der alte Installer und einige Hilfsbefehle verwenden C:\AI\NVUNLOCKwVENTOY als Ziel. Für die Prüfung ist keine Installation nötig. Die frühere Dokumentation in docs/de/history ist ein Archiv.
+
+## Steuerung, Sicherung und Wiederherstellung
+
+- [Jarvis, MCP, CLI und der Schalter „Volle Kontrolle“](docs/JARVIS.md)
+- [Erste Konfiguration, BIOS-Sicherungen, Flasher und Taste 9](docs/RECOVERY.md)
+
+Für Windows stehen Studio, nvunlock-cli.exe und nvunlock.ps1 zur Verfügung. Die EXE-Dateien enthalten ihre eigene Python-Laufzeit. Unter Linux dienen ./nvunlock und das DEB der Vorschau und MCP-Steuerung. Sie benötigen Python ab 3.11. Das Formatieren und die WinPE-Erstellung erfordern Windows.
+
+Für den eigenen Projektcode gilt [PolyForm Noncommercial 1.0.0](LICENSE). Python und Fremdkomponenten behalten ihre Lizenzen. ROMs, Flasher, WinPE-Abbilder und private Sicherungen gehören nicht ins Repository.

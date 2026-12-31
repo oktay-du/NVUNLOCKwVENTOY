@@ -1,0 +1,5 @@
+Disable Intel telemetry services
+
+Review which Intel telemetry services the selected preset changes. Review IntelCollectorService, IntelTelemetryAgent and dptftcs. Record their current state before changing startup settings.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

@@ -1,0 +1,6 @@
+Disable title bar shake
+
+Disable the gesture that minimizes other windows when you shake a title bar.
+
+.\Performance.ps1 -Action Apply -Options Shake
+.\Performance.ps1 -Action Restore -Options Shake

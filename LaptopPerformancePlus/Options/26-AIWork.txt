@@ -1,0 +1,5 @@
+AI console and llama.cpp
+
+Prepare the AI workspace and check the local llama.cpp tools.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

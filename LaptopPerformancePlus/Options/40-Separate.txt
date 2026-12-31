@@ -1,0 +1,6 @@
+Run folder windows in a separate process
+
+Run folder windows in a separate Explorer process.
+
+.\Performance.ps1 -Action Apply -Options Separate
+.\Performance.ps1 -Action Restore -Options Separate

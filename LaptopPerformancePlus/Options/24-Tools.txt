@@ -1,0 +1,5 @@
+Check build tools CMake/Ninja/Cargo
+
+Check whether CMake, Ninja and Cargo are available.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

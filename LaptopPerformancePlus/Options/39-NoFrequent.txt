@@ -1,0 +1,6 @@
+Hide frequently used folders
+
+Hide frequently used folders in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options NoFrequent
+.\Performance.ps1 -Action Restore -Options NoFrequent

@@ -1,0 +1,6 @@
+Disable RTD3 (EnableRuntimePowerManagement=0)
+
+Set EnableRuntimePowerManagement to 0 for the applicable NVIDIA adapter. The loader profile requires this setting to avoid a runtime power transition.
+
+Apply  .\Performance.ps1 -Action Apply -Options "RTD"
+Restore .\Performance.ps1 -Action Restore -Options "RTD"

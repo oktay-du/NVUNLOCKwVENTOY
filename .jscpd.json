@@ -1,0 +1,1 @@
+{"threshold":10,"reporters":["console"],"ignore":["**/LaptopPerformancePlus/**","test_*.py"]}

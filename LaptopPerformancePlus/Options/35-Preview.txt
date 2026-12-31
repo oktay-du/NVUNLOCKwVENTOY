@@ -1,0 +1,6 @@
+Enable File Explorer preview handlers
+
+Allow supported preview handlers in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options Preview
+.\Performance.ps1 -Action Restore -Options Preview

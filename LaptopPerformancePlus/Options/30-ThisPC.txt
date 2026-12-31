@@ -1,0 +1,6 @@
+Open File Explorer at This PC
+
+Open File Explorer at This PC.
+
+.\Performance.ps1 -Action Apply -Options ThisPC
+.\Performance.ps1 -Action Restore -Options ThisPC

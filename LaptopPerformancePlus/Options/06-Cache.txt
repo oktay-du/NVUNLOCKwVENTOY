@@ -1,0 +1,6 @@
+CUDA-JIT-Cache
+
+Review the CUDA compiler cache location and size.
+
+Apply  .\Performance.ps1 -Action Apply -Options "Cache"
+Restore .\Performance.ps1 -Action Restore -Options "Cache"

@@ -1,0 +1,5 @@
+Nahimic Preview (Show only)
+
+List matching Nahimic components without removing them.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

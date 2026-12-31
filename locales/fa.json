@@ -1,0 +1,8 @@
+{
+  "Connected": "متصل",
+  "Enter the code from your own Jarvis or MCP session only.\nThe AI can change profiles, boot files and the Windows registry and erase the entire selected disk without further prompts.\nUSB: {}\nTurning this off blocks new requests. Work in progress can finish.": "فقط کد نشست خود را وارد کنید. هوش مصنوعی می‌تواند بدون تأیید دوباره پروفایل، فایل‌های راه‌اندازی و رجیستری را تغییر دهد و کل دیسک را پاک کند. USB: {}. خاموش کردن مانع درخواست‌های جدید می‌شود.",
+  "Full control": "کنترل کامل",
+  "No USB selected": "بدون انتخاب USB",
+  "Off": "خاموش",
+  "Pairing failed. Request a new code.": "اتصال ناموفق بود. کد جدید بگیرید."
+}

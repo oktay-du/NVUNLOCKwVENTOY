@@ -1,0 +1,5 @@
+SSD state/Wear/TRIM/NTFS test
+
+Review storage health, wear information and TRIM availability.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

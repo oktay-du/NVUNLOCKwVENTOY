@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue</title>
+  <meta name="description" content="Review Windows services and registry settings, download GPU tools for NVIDIA, AMD and Intel, build Ventoy media and prepare a keyboard-driven GPU BIOS rescue.">
+  <meta property="og:image" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/images/cover.png">
+  <meta property="og:image:alt" content="USB drive and graphics card on a motherboard under streams of green digits">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/">
+  <meta property="og:description" content="Windows optimization, multi-vendor GPU tools, Ventoy media and a keyboard-driven rescue workflow for lost video output.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Primary">
+    <a class="brand" href="#top"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M1 31L10 8h7L8 31zm11 0 9-23h7l-9 23z"/><path fill="#79a8ff" d="M23 31l9-23h7l-9 23z"/></svg>NVUNLOCKwVENTOY</a>
+    <div class="links"><a href="#toolkit">Tools</a><a href="#walkthrough">Tour</a><a href="#release">Downloads</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY">GitHub ↗</a></div>
+  </nav>
+  <main id="top">
+    <header>
+      <div>
+        <small>v0.78.7 · Experimental release</small>
+        <h1>Tune Windows.<br>Build a rescue drive.</h1>
+        <p>Review Windows services and registry settings, download tools for NVIDIA, AMD and Intel, and prepare Ventoy media for startup and GPU BIOS recovery.</p>
+        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip">Download for Windows x64</a><a href="#release">Linux &amp; PowerShell</a></div>
+        <p class="caption">Portable ZIP with Studio, CLI and MCP. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a></p>
+      </div>
+      <a class="heroimg" href="#walkthrough"><img fetchpriority="high" width="1774" height="887" style="height:auto" src="images/cover.png" alt="USB drive and graphics card on a motherboard. View the Studio tour."></a>
+    </header>
+    <section id="toolkit" aria-labelledby="tools-title">
+      <small class="eyebrow">Beyond NVIDIA</small>
+      <h2 id="tools-title">Use Studio with or without a USB drive.</h2>
+      <div class="features">
+        <article>
+          <h3>Windows settings &amp; services</h3>
+          <p>Check service status, review Game Mode and power throttling settings, and compare registry values before applying a preset. Use the local tools on this PC or stage scripts for another PC.</p>
+        </article>
+        <article>
+          <h3>GPU tools &amp; downloads</h3>
+          <p>Browse tools for NVIDIA, AMD and Intel. Download supported packages such as Fastfetch and PresentMon, or follow project links for manual setup. The UEFI unlocker targets NVIDIA GPUs.</p>
+        </article>
+        <article>
+          <h3>Ventoy boot media</h3>
+          <p>Preview the drive layout, choose which tools to carry and review the boot menu. Update files on an existing Ventoy and NVUNLOCK drive or prepare a new one.</p>
+        </article>
+        <article>
+          <h3>GPU BIOS Rescue</h3>
+          <p>Prepare for a bad VBIOS flash that leaves the screen black. The experimental WinPE menu offers keyboard controls and audible cues for restoring an original NVIDIA or AMD GPU BIOS.</p>
+          <a href="#rescue">What recovery requires ↓</a>
+        </article>
+      </div>
+      <aside id="rescue">
+        <h3>Before you lose the video signal</h3>
+        <p>Register your exact board’s original ROM, supply the matching flash utility and build the WinPE rescue media in advance. Test the <kbd>9</kbd> menu with a working display and cancel before flashing.</p>
+        <p>Recovery requires a bootable PC and a detectable, uniquely identified GPU. The utility may still prompt for input. If you cannot verify the target or prompt, stop. Physical recovery is unverified. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/RECOVERY.md">Read the recovery guide ↗</a></p>
+      </aside>
+    </section>
+    <section id="walkthrough" aria-labelledby="walk-title">
+      <h2 id="walk-title">From GPU selection to final review</h2>
+      <p>These screenshots use simulated hardware. No drive was written during the tour. Select a screenshot to inspect the settings at full size.</p>
+      <a class="overview" href="images/studio-0.png"><img loading="lazy" src="images/studio-0.png" width="1140" height="740" alt="Studio with a simulated RTX 4060 profile. Open full size."></a>
+      <div class="story">
+        <article>
+          <a href="images/studio-1.png"><img loading="lazy" src="images/studio-1.png" alt="Choose categories in Studio. Open full size."></a>
+          <h3><span>01</span>Choose categories</h3>
+          <p>Toggle compatible packages together. Red rows identify conflicts so you can check the reason before changing a selection.</p>
+        </article>
+        <article>
+          <a href="images/studio-3.png"><img loading="lazy" src="images/studio-3.png" alt="Review the settings in Studio. Open full size."></a>
+          <h3><span>02</span>Review the settings</h3>
+          <p>Check loader options and file order. Full control starts off. Enable it only for an MCP client you trust with disk and registry changes.</p>
+        </article>
+        <article>
+          <a href="images/studio-4.png"><img loading="lazy" src="images/studio-4.png" alt="Verify the target in Studio. Open full size."></a>
+          <h3><span>03</span>Verify the target</h3>
+          <p>Check the selected drive, boot target and proposed changes. Back up your files on another disk before any write.</p>
+        </article>
+      </div>
+      <details>
+        <summary>Watch all five steps as a GIF</summary>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/studio-0.png">
+          <img loading="lazy" src="images/studio-tour.gif" alt="Device selection, categories, packages, settings and review.">
+        </picture>
+      </details>
+      <details>
+        <summary>Preview the Matrix effect</summary>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="images/studio-0.png">
+          <img loading="lazy" src="images/matrix.gif" alt="Matrix animation in the free space around Studio controls.">
+        </picture>
+      </details>
+    </section>
+    <section id="release">
+      <h2>Choose your download</h2>
+      <p>For a first check, run the CLI with <code>capabilities</code>. Studio requests administrator access. A new USB installation deletes every partition. Keep a verified backup and a separate way to boot Windows.</p>
+      <ul>
+        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
+        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
+        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
+        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
+        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
+      </ul>
+      <p>Optional Linux maintenance and UEFI test images are separate developer builds. The public downloads omit these images, GPU firmware, drivers and third-party boot tools. Physical boot and firmware recovery remain unverified. Each third-party download is subject to its provider’s license.</p>
+      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
+    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/security/policy">Report a security issue</a>
+  </footer>
+</body>
+</html>

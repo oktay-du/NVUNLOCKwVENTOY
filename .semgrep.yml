@@ -1,0 +1,6 @@
+rules:
+- id: no-shell-true
+  pattern: subprocess.$F(..., shell=True, ...)
+  message: Avoid shell=True
+  languages: [python]
+  severity: WARNING

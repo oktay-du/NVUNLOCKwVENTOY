@@ -1,0 +1,6 @@
+Deactivate Windows Advertising ID
+
+Turn off use of the Windows advertising ID for this user.
+
+.\Performance.ps1 -Action Apply -Options Ads
+.\Performance.ps1 -Action Restore -Options Ads

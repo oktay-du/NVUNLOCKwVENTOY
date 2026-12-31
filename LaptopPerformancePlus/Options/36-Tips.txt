@@ -1,0 +1,6 @@
+Turn off File Explorer suggestions
+
+Hide sync provider notifications in File Explorer.
+
+.\Performance.ps1 -Action Apply -Options Tips
+.\Performance.ps1 -Action Restore -Options Tips

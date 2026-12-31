@@ -1,0 +1,30 @@
+desktop-image: "matrix.png"
+title-text: ""
+message-color: "#f5f5f5"
++ boot_menu {
+  left = 13%
+  width = 74%
+  top = 22%
+  height = 53%
+  item_color = "#f5f5f5"
+  selected_item_color = "#0d1a1c"
+  item_height = 34
+  item_padding = 6
+  item_spacing = 4
+  icon_width = 0
+  icon_height = 0
+  selected_item_pixmap_style = "focus_*.png"
+  scrollbar = false
+}
++ progress_bar {
+  id = "__timeout__"
+  left = 24%
+  top = 81%
+  width = 64%
+  height = 26
+  text_color = "#ffffff"
+  fg_color = "#207a60"
+  bg_color = "#22443e"
+  text = "@TIMEOUT_NOTIFICATION_MIDDLE@"
+  align = "center"
+}

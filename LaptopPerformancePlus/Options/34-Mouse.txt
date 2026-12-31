@@ -1,0 +1,6 @@
+Deactivating mouse acceleration
+
+Disable enhanced pointer precision.
+
+.\Performance.ps1 -Action Apply -Options Mouse
+.\Performance.ps1 -Action Restore -Options Mouse

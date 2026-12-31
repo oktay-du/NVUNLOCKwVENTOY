@@ -1,0 +1,6 @@
+Optimize windowed games
+
+Change the Windows optimization preference for compatible windowed games.
+
+Apply  .\Performance.ps1 -Action Apply -Options "Window"
+Restore .\Performance.ps1 -Action Restore -Options "Window"

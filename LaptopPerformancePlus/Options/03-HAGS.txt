@@ -1,0 +1,6 @@
+Enable hardware-accelerated GPU scheduling (HAGS)
+
+Request hardware-accelerated GPU scheduling. Availability depends on the GPU, Windows build and driver.
+
+Apply  .\Performance.ps1 -Action Apply -Options "HAGS"
+Restore .\Performance.ps1 -Action Restore -Options "HAGS"

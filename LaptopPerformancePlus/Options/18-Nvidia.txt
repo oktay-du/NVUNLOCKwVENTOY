@@ -1,0 +1,5 @@
+Reduce NVIDIA log writes to SSD
+
+Review the proposed changes to NVIDIA logging and check disk writes afterward. Check nvlog.nvlgstg again after restarting. Changing the NVIDIA plugin configuration may affect other driver features.
+
+Open Start.cmd to inspect this option. Review the target and any required backup before proceeding.

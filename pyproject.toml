@@ -1,0 +1,50 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="nvunlockwventoy"
+version="0.78.7"
+description="Windows settings, GPU diagnostics, Ventoy media planning and BIOS rescue preparation"
+requires-python=">=3.11"
+dependencies=[]
+[project.scripts]
+nvunlock="cli:main"
+nvunlock-mcp="mcp_server:main"
+nvmod="cli:main"
+nvmod-mcp="mcp_server:main"
+[tool.ruff]
+line-length=100
+target-version="py311"
+[tool.ruff.lint]
+select=["E","F","W","I","B","UP","S"]
+ignore=["S101","E501"]
+[tool.mypy]
+strict=false
+ignore_missing_imports=true
+python_version="3.11"
+[tool.bandit]
+exclude_dirs=["tests"]
+[tool.coverage.run]
+branch=true
+source=["."]
+omit=["test_*.py","Studio.py","settings_ui.py"]
+
+[project.optional-dependencies]
+# Optional accelerators: used only when already installed, never forced.
+perf=["orjson","rapidfuzz","httpx"]
+perf-alt=["msgspec"]
+dev=["ruff","mypy","bandit","vulture","radon","codespell","pip-audit",
+     "pytest","pytest-cov","pytest-benchmark","hypothesis","mutmut","deptry"]
+[tool.pytest.ini_options]
+testpaths=["."]
+norecursedirs=["build", "build-venv", "dist", "Downloads", "Private", "Profiles", "Vault", "Backup", "UnlockerInstaller", "VentoyInstaller", "HANDOVER-*", ".*"]
+addopts="-q"
+
+[tool.coverage.report]
+show_missing=true
+fail_under=60
+[tool.mutmut]
+paths_to_mutate="perf.py,cli.py,mcp_server.py"
+runner="python -m pytest test_perf_opt.py test_quality_cli.py -q"
+[tool.hypothesis]
+max_examples=100

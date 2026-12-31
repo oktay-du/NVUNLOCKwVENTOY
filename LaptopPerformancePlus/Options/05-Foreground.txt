@@ -1,0 +1,6 @@
+CPU foreground priority (Programs)
+
+Adjust Windows foreground scheduling for interactive applications.
+
+Apply  .\Performance.ps1 -Action Apply -Options "Foreground"
+Restore .\Performance.ps1 -Action Restore -Options "Foreground"
