@@ -2,16 +2,17 @@
 
 [Deutsch](README.de.md) · **0.78.8 · Experimental Windows build**
 
-[![NVUNLOCKwVENTOY · Windows tools, GPU BIOS Rescue and the Studio interface](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+[![NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
-NVUNLOCKwVENTOY brings Windows maintenance, GPU tools and Ventoy boot media together in one desktop app. You can use the Windows tools independently of a USB installation.
+**Install [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) and [Ventoy](https://github.com/ventoy/Ventoy) on one multiboot USB drive.** In Windows Studio, choose an NVIDIA GPU profile for this PC or another machine and review the configuration before writing the drive. Both projects are downloaded separately.
 
-- **Windows optimization** — inspect services, compare registry settings such as Game Mode and power throttling, and choose scripts for this PC or another machine.
-- **Downloads** — browse NVIDIA, AMD and Intel tools. Download supported packages such as Fastfetch or PresentMon. Some entries are project references that require manual setup.
+- **Choose at boot** — start Windows with NVUNLOCK, start Windows directly or boot an ISO from Ventoy.
+- **Update an existing drive** — refresh the boot menu and GPU profile on a compatible NVUNLOCK and Ventoy drive without reformatting it.
 - **GPU BIOS Rescue** — prepare a keyboard-driven WinPE recovery path before a bad VBIOS flash leaves the display without a signal. See the [requirements and limits](docs/RECOVERY.md) for AMD and NVIDIA cards.
-- **Ventoy** — review the boot menu and update an existing drive. The optional NVIDIA UEFI loader runs once between Ventoy and Windows.
+- **Downloads** — browse NVIDIA, AMD and Intel tools. Download supported packages such as Fastfetch or PresentMon. Some entries are project references that require manual setup.
+- **Windows optimization** — inspect services, compare registry settings such as Game Mode and power throttling, and choose scripts for this PC or another machine.
 
- The CLI previews configurations. The MCP server provides 26 tools for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
+The CLI previews configurations. The MCP server provides 26 tools for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
 
 **Recovery update for 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
 

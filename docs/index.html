@@ -7,15 +7,15 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="verify.js?v=fa4f45adf70e" integrity="sha384-tc7julgoGCbM/M5DzXoFuo/MHX7QwqmYJ6SyrFXA2BqheYdV3MyY5hyCJIYPcUvX" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue</title>
-  <meta name="description" content="Review Windows services and registry settings, download GPU tools for NVIDIA, AMD and Intel, build Ventoy media and prepare a keyboard-driven GPU BIOS rescue.">
+  <title>NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer</title>
+  <meta name="description" content="Windows installer for nv-uefi-unlocker and Ventoy on one multiboot USB drive. Choose a GPU profile, boot Windows with or without NVUNLOCK, and prepare experimental GPU BIOS Rescue.">
   <meta property="og:image" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/images/cover.png">
-  <meta property="og:image:alt" content="NVUNLOCKwVENTOY website with Windows tools and the Studio device selection screen">
+  <meta property="og:image:alt" content="Studio selecting an NVIDIA GPU profile for a Ventoy multiboot USB drive">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/">
-  <meta property="og:description" content="Windows optimization, multi-vendor GPU tools, Ventoy media and a keyboard-driven rescue workflow for lost video output.">
+  <meta property="og:description" content="Windows installer for nv-uefi-unlocker and Ventoy on one multiboot USB drive. Choose a GPU profile, boot Windows with or without NVUNLOCK, and prepare experimental GPU BIOS Rescue.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:title" content="NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue">
+  <meta property="og:title" content="NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer">
   <link rel="stylesheet" href="style.css?v=6853c7a16537" integrity="sha384-IytvXdSGkgygjOLkRfmqmK4LWjV3+X6k+6IP36WxdNYPetDCxGyFw7zwW6R7FssJ">
 </head>
 <body>
@@ -28,8 +28,8 @@
       <div>
         <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8">Release notes and checksums</a>
         <small>Windows x64 · v0.78.8 · Experimental</small>
-        <h1>Tune Windows.<br>Build a rescue&nbsp;drive.</h1>
-        <p>Review services and registry settings, download tools for NVIDIA, AMD and Intel, and prepare a Ventoy drive for GPU BIOS recovery.</p>
+        <h1>Install NVUNLOCK with Ventoy.</h1>
+        <p>Choose an NVIDIA GPU profile and build one multiboot USB drive. At startup, choose Windows with or without nv-uefi-unlocker, or boot an ISO.</p>
         <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip">Download for Windows ↓</a><a class="secondary" href="#walkthrough">View the app tour</a></div>
       </div>
       <figure>
@@ -38,25 +38,27 @@
       </figure>
     </header>
     <section id="toolkit" aria-labelledby="tools-title">
-      <small class="eyebrow">Beyond NVIDIA</small>
-      <h2 id="tools-title">Use Studio with or without a USB drive.</h2>
+      <small class="eyebrow">USB installer and recovery</small>
+      <h2 id="tools-title">One USB drive, two ways to start Windows.</h2>
+      <p>Choose the NVUNLOCK entry to run the NVIDIA UEFI loader once before Windows Boot Manager. Choose the direct Windows entry to skip it. Your ISO files remain available in the Ventoy menu.</p>
+      <p>Ventoy and nv-uefi-unlocker are separate downloads. Physical boot and GPU BIOS recovery have not been verified in this release.</p>
       <div class="features">
         <article>
-          <h3>Windows settings &amp; services</h3>
-          <p>Check service status, review Game Mode and power throttling settings, and compare registry values before applying a preset. Use the local tools on this PC or stage scripts for another PC.</p>
+          <h3>Create or update a Ventoy drive</h3>
+          <p>Select a GPU profile for this PC or another machine. Review the first configuration and boot menu before writing a new drive, or update an existing NVUNLOCK and Ventoy drive without reformatting it.</p>
+        </article>
+        <article>
+          <h3>GPU BIOS Rescue</h3>
+          <p>Prepare for a bad VBIOS flash that leaves the screen black. The experimental WinPE menu offers keyboard controls and audible cues for restoring an original NVIDIA or AMD GPU BIOS.</p>
+          <a href="#rescue">What recovery requires ↓</a>
         </article>
         <article>
           <h3>GPU tools &amp; downloads</h3>
           <p>Browse tools for NVIDIA, AMD and Intel. Download supported packages such as Fastfetch and PresentMon, or follow project links for manual setup. The UEFI unlocker targets NVIDIA GPUs.</p>
         </article>
         <article>
-          <h3>Ventoy boot media</h3>
-          <p>Preview the drive layout, choose which tools to carry and review the boot menu. Update files on an existing Ventoy and NVUNLOCK drive or prepare a new one.</p>
-        </article>
-        <article>
-          <h3>GPU BIOS Rescue</h3>
-          <p>Prepare for a bad VBIOS flash that leaves the screen black. The experimental WinPE menu offers keyboard controls and audible cues for restoring an original NVIDIA or AMD GPU BIOS.</p>
-          <a href="#rescue">What recovery requires ↓</a>
+          <h3>Windows settings &amp; services</h3>
+          <p>Check service status, review Game Mode and power throttling settings, and compare registry values before applying a preset. Use the local tools on this PC or stage scripts for another PC.</p>
         </article>
       </div>
       <aside id="rescue">

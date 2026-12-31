@@ -2,7 +2,9 @@
 
 [English](README.md) · Experimentelle Windows-Version
 
-[![NVUNLOCKwVENTOY · Windows-Werkzeuge, GPU-BIOS-Rettung und Studio](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+[![NVUNLOCKwVENTOY · USB-Installer für NVUNLOCK und Ventoy](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+
+**NVUNLOCK und Ventoy auf einem USB-Stick installieren.** Wähle in Studio das NVIDIA-GPU-Profil für diesen oder einen anderen PC aus und prüfe die Startkonfiguration. Beim Booten kannst du Windows mit oder ohne NVUNLOCK starten oder eine ISO-Datei in Ventoy auswählen. Ventoy und nv-uefi-unlocker werden separat heruntergeladen. Der Start auf echter Hardware und die BIOS-Rettung sind noch nicht verifiziert.
 
 [Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
