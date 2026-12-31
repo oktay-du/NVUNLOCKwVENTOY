@@ -133,7 +133,7 @@ def call(name, args):
         return {
             "schemaVersion": 1,
             "app": "nvunlock",
-            "version": "0.78.7",
+            "version": "0.78.8",
             "platform": sys.platform,
             "runtime": perf.runtime_status(),
             "tools": list(BY_NAME),
@@ -226,7 +226,7 @@ def handle(req):
         result = {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "nvunlockwventoy", "version": "0.78.7"},
+            "serverInfo": {"name": "nvunlockwventoy", "version": "0.78.8"},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS}

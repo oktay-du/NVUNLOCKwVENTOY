@@ -20,7 +20,7 @@ class FinalExe(unittest.TestCase):
         self.assertIn("APP_DIR/'create-usb-result.json'",s)
         self.assertNotIn("ROOT/'create-usb-result.json'",s)
     def test_version_consistent(self):
-        self.assertIn('version="0.78.7"',(R/'pyproject.toml').read_text(encoding='utf-8'))
-        self.assertIn('Version: 0.78.7',(R/'build-linux.sh').read_text(encoding='utf-8'))
-        self.assertIn('0.78.7',(R/'version-info.txt').read_text(encoding='utf-8'))
+        self.assertIn('version="0.78.8"',(R/'pyproject.toml').read_text(encoding='utf-8'))
+        self.assertIn('Version: 0.78.8',(R/'build-linux.sh').read_text(encoding='utf-8'))
+        self.assertIn('0.78.8',(R/'version-info.txt').read_text(encoding='utf-8'))
 if __name__=='__main__':unittest.main()

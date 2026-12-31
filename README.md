@@ -1,6 +1,6 @@
 # NVUNLOCKwVENTOY
 
-[Deutsch](README.de.md) · **0.78.7 · Experimental Windows build**
+[Deutsch](README.de.md) · **0.78.8 · Experimental Windows build**
 
 ![GPU and USB rescue drive](docs/images/cover.png)
 
@@ -13,13 +13,15 @@ NVUNLOCKwVENTOY brings Windows maintenance, GPU tools and Ventoy boot media toge
 
  The CLI previews configurations. The MCP server provides 26 tools for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
 
+**Recovery update for 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
+
 **Start with the read-only checks.** Recreating a stick erases every partition, including any data partition. A profile update also changes boot files. Neither operation proves a successful firmware boot. Keep a separate backup and a working OS boot option. Keep recovery keys private.
 
 [Option 6](docs/STUDIO-0786.md) tests recurring UEFI startup from a dedicated FAT32 volume or an image inside NTFS in QEMU. The optional boot package is exported to a local folder only. The test uses an EFI marker in place of Windows.
 
 ## Downloads
 
-[Project page](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release files and checksums](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7) · [Third-party notices](THIRD-PARTY.md)
+[Project page](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release files and checksums](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Third-party notices](THIRD-PARTY.md)
 
 ![Studio with a simulated GPU](docs/images/studio-0.png)
 

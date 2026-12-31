@@ -12,7 +12,7 @@ class VergleichFix(unittest.TestCase):
         self.assertEqual(msi_bar1(0, 8192), 8192)
     def test_script_logic(self):
         t = (R / "Test-All.ps1").read_text(encoding="utf-8")
-        self.assertIn("0.78.7", t)
+        self.assertIn("0.78.8", t)
         self.assertIn("ssdiag takes precedence over pnputil", t)
         self.assertIn("INFO|BAR1 (pnputil)", t)
         self.assertNotIn('WARN|BAR1:', t)
@@ -21,9 +21,9 @@ class VergleichFix(unittest.TestCase):
         self.assertIn("Remote BAR1:", t)
         self.assertNotIn("192.168", t)
     def test_version_and_installer(self):
-        self.assertIn('version="0.78.7"', (R / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('version="0.78.8"', (R / "pyproject.toml").read_text(encoding="utf-8"))
         inst = (R / "Install-SettingsUI.ps1").read_text(encoding="utf-8")
-        self.assertIn("TEST-ALL-COMPARISON-FIX 0.78.7", inst)
+        self.assertIn("TEST-ALL-COMPARISON-FIX 0.78.8", inst)
         self.assertIn("test_diagnostics_comparison_fix.py", inst)
         self.assertNotIn("192.168", inst)
 

@@ -73,7 +73,7 @@ class PowerShellFallback(unittest.TestCase):
         t = (R / 'Install-SettingsUI.ps1').read_text(encoding='utf-8')
         self.assertIn("'Fix-PowerShell7.ps1'", t)
         self.assertIn('PWSH7-FALLBACK 0.71.0', t)
-        self.assertIn('version="0.78.7"',
+        self.assertIn('version="0.78.8"',
                       (R / 'pyproject.toml').read_text(encoding='utf-8'))
 
     def test_winpe_internal_powershell(self):

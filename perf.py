@@ -102,7 +102,7 @@ def _get_opener():
     if _opener is None:
         import urllib.request
         _opener=urllib.request.build_opener()
-        _opener.addheaders=[("User-Agent","NVUNLOCKwVENTOY/0.78.7")]
+        _opener.addheaders=[("User-Agent","NVUNLOCKwVENTOY/0.78.8")]
     return _opener
 
 @contextmanager
@@ -114,7 +114,7 @@ def http_open(url,timeout=35):
         if _httpx_client is None:
             _httpx_client=httpx.Client(follow_redirects=True,timeout=timeout,
                 limits=httpx.Limits(max_connections=16,max_keepalive_connections=8),
-                headers={"User-Agent":"NVUNLOCKwVENTOY/0.78.7"})
+                headers={"User-Agent":"NVUNLOCKwVENTOY/0.78.8"})
         with _httpx_client.stream("GET",url) as resp:
             resp.raise_for_status()
             class _Resp:
@@ -131,7 +131,7 @@ def http_open(url,timeout=35):
         return
     except ImportError: pass
     import urllib.request
-    req=urllib.request.Request(url,headers={"User-Agent":"NVUNLOCKwVENTOY/0.78.7"})
+    req=urllib.request.Request(url,headers={"User-Agent":"NVUNLOCKwVENTOY/0.78.8"})
     with _get_opener().open(req,timeout=timeout) as resp: yield resp
 
 def _search_text(item):

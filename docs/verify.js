@@ -3,14 +3,14 @@
 // Release hashes are pinned when publishing. The browser never sends the selected file.
 const releases = new Map([
   ["LICENSE.txt", {"bytes": 4563, "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"}],
-  ["nvunlock-cli.exe", {"bytes": 15498247, "sha256": "9ca45e70897e33fd13a43b7b12592f33ab5d0940c2f6f23e92071bec839c909d"}],
+  ["nvunlock-cli.exe", {"bytes": 15498039, "sha256": "01ce5fc8d437d6a4d93f80865ccefc98feb52679e3d269b04e5215a0a1ea1ab6"}],
   ["nvunlock.ps1", {"bytes": 948, "sha256": "6754b2c78e91183cdda96488a6d0e026674346652d7bf62143cae22b65655d78"}],
-  ["NVUNLOCKwVENTOY-0.78.7-Linux.tar.gz", {"bytes": 2563722, "sha256": "231dd6eeab4b034e2168d3f6eda4954c799ee8864b59920a5765ce81686a97d3"}],
-  ["NVUNLOCKwVENTOY-0.78.7-PowerShell.zip", {"bytes": 2796453, "sha256": "b5a318503dba3bf2260c9f887a9f44fa9bf05be7555777a89d8e8f29f565caf0"}],
-  ["NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip", {"bytes": 32821205, "sha256": "208054b3aa6d61b7ea17294005068910faed7878895c0ffc6248a63ed5b59cb3"}],
-  ["NVUNLOCKwVENTOY-0.78.7-x64.exe", {"bytes": 15476592, "sha256": "5e5cfa76c788d4b8fe1b9b5a430e733e518e96fa819ad518318ae1d84ae06a7c"}],
-  ["NVUNLOCKwVENTOY-0.78.7.deb", {"bytes": 302666, "sha256": "7dbff645deb088b80404a9ac4a9970895d455033c881a6fc57f35b429fc363f6"}],
-  ["SHA256SUMS.txt", {"bytes": 831, "sha256": "568fd3565b22d89e9bf78f8b189af44387aa391aa7674a5afedca91364d43dff"}],
+  ["NVUNLOCKwVENTOY-0.78.8-Linux.tar.gz", {"bytes": 2564015, "sha256": "de1d3c9e984239d72e2f010fbfc6e6e52d81d0a4336bd2008fbf5dafff48bab4"}],
+  ["NVUNLOCKwVENTOY-0.78.8-PowerShell.zip", {"bytes": 2797719, "sha256": "a3b5a85a935517f45adaf0070dd3e9cfb9efe159aadb8d1f98bb9456e8c50e95"}],
+  ["NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip", {"bytes": 32823409, "sha256": "6cae4b4413c68a09a67bcb739355c25fe35b78f6424bbc339f7c5ac17beb2116"}],
+  ["NVUNLOCKwVENTOY-0.78.8-x64.exe", {"bytes": 15477851, "sha256": "43b59ab7f17f9657882394f29dde5c5d286444226bc3e4c3a93cb49ed1bae778"}],
+  ["NVUNLOCKwVENTOY-0.78.8.deb", {"bytes": 302822, "sha256": "81c92cd3d4799b126967f97d0d12ceccee4a82b95d2046adc59a49f72dad6f8a"}],
+  ["SHA256SUMS.txt", {"bytes": 831, "sha256": "66d95a335de967b28cd9d3acf95933204db28694718b32d36db748d92e094b23"}],
   ["THIRD-PARTY-NOTICES.txt", {"bytes": 113833, "sha256": "a4a805dd62ae74aff944ed9a26697bbe7765cd9eacf9a2cc72f043f0b456beab"}]
 ]);
 

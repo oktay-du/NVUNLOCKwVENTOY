@@ -58,12 +58,20 @@ function Show-OfflineDrivers($Usb) {
     Remove-WindowsDriver -Path $os -Driver $id -ErrorAction Stop
 }
 function Select-NvRecovery($Devices,$Records) {
-    $cards=@($Devices | Where-Object {$_ -match '^PCI\\VEN_(10DE|1002)&DEV_[0-9A-F]{4}&SUBSYS_[0-9A-F]{8}'})
+    # Count candidate adapters before examining SUBSYS. An incomplete second ID
+    # must never silently change which physical card a vendor tool will target.
+    foreach ($device in $Devices) {
+        if ([string]::IsNullOrWhiteSpace($device) -or
+            ($device -match '^PCI\\' -and $device -notmatch '^PCI\\VEN_[0-9A-F]{4}&DEV_[0-9A-F]{4}(?:&|\\|$)')) {
+            throw 'Incomplete display adapter identity.'
+        }
+    }
+    $cards=@($Devices | Where-Object {$_ -match '^PCI\\VEN_(10DE|1002)&'})
     if ($cards.Count -ne 1) {throw 'Exactly one AMD or NVIDIA display adapter must be visible.'}
-    if ($cards[0] -notmatch '^PCI\\VEN_(10DE|1002)&DEV_([0-9A-F]{4})&SUBSYS_([0-9A-F]{8})') {throw 'Incomplete PCI ID'}
+    if ($cards[0] -notmatch '^PCI\\VEN_(10DE|1002)&DEV_([0-9A-F]{4})&SUBSYS_([0-9A-F]{8})(?:&REV_[0-9A-F]{2})?(?:\\[A-Z0-9&._-]+)?\z') {throw 'Incomplete PCI ID'}
     $key=("$($Matches[1])-$($Matches[2])-$($Matches[3])").ToUpperInvariant()
     $rows=@($Records | Where-Object {$_.board -ceq $key})
-    if ($rows.Count -ne 1 -or $rows[0].hash -notmatch '^[0-9a-f]{64}$') {throw 'No unique original for this board.'}
+    if ($rows.Count -ne 1 -or $rows[0].hash -isnot [string] -or $rows[0].hash -notmatch '^[0-9a-f]{64}\z') {throw 'No unique original for this board.'}
     return $rows[0]
 }
 function Signal-Rescue([int]$Count) {

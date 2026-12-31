@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="verify.js?v=b40b7e542ab7" integrity="sha384-IiJUwt1pqqtyp+rVwKVXfRNFFFnhLFB348M6L91FA7KZRFfqiZzeB1Fo2XEN63L/" defer></script>
+  <script src="verify.js?v=fa4f45adf70e" integrity="sha384-tc7julgoGCbM/M5DzXoFuo/MHX7QwqmYJ6SyrFXA2BqheYdV3MyY5hyCJIYPcUvX" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue</title>
   <meta name="description" content="Review Windows services and registry settings, download GPU tools for NVIDIA, AMD and Intel, build Ventoy media and prepare a keyboard-driven GPU BIOS rescue.">
@@ -26,10 +26,10 @@
   <main id="top">
     <header>
       <div>
-        <small>v0.78.7 · Experimental release</small>
+        <small>v0.78.8 · Experimental release</small>
         <h1>Tune Windows.<br>Build a rescue drive.</h1>
         <p>Review Windows services and registry settings, download tools for NVIDIA, AMD and Intel, and prepare Ventoy media for startup and GPU BIOS recovery.</p>
-        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip">Download for Windows x64</a><a href="#release">Linux &amp; PowerShell</a></div>
+        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip">Download for Windows x64</a><a href="#release">Linux &amp; PowerShell</a></div>
         <p class="caption">Portable ZIP with Studio, CLI and MCP. <a href="#verify">Verify your file</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a></p>
       </div>
       <a class="heroimg" href="#walkthrough"><img fetchpriority="high" width="1774" height="887" src="images/cover.png" alt="USB drive and graphics card on a motherboard. View the Studio tour."></a>
@@ -58,7 +58,7 @@
       </div>
       <aside id="rescue">
         <h3>Before you lose the video signal</h3>
-        <p>Register your exact board’s original ROM, supply the matching flash utility and build the WinPE rescue media in advance. Test the <kbd>9</kbd> menu with a working display and cancel before flashing.</p>
+        <p>Rebuild older WinPE rescue media with 0.78.8 before use. Register your exact board’s original ROM, supply the matching flash utility and build the WinPE rescue media in advance. Test the <kbd>9</kbd> menu with a working display and cancel before flashing.</p>
         <p>Recovery requires a bootable PC and a detectable, uniquely identified GPU. The utility may still prompt for input. If you cannot verify the target or prompt, stop. Physical recovery is unverified. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/RECOVERY.md">Read the recovery guide ↗</a></p>
       </aside>
     </section>
@@ -102,23 +102,23 @@
       <h2>Choose your download</h2>
       <p>For a first check, run the CLI with <code>capabilities</code>. Studio requests administrator access. A new USB installation deletes every partition. Keep a verified backup and a separate way to boot Windows.</p>
       <ul>
-        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
-        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
-        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
-        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
-        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/NVUNLOCKwVENTOY-0.78.7-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
+        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
+        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
+        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
+        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
+        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
       </ul>
       <p><a href="#verify">Check a downloaded file in your browser ↓</a></p>
       <p>Optional Linux maintenance and UEFI test images are separate developer builds. The public downloads omit these images, GPU firmware, drivers and third-party boot tools. Physical boot and firmware recovery remain unverified. Each third-party download is subject to its provider’s license.</p>
-      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
+      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
     </section>
     <section id="verify" aria-labelledby="verify-title">
       <div>
-        <small class="eyebrow">Local check · <span id="verification-version">v0.78.7</span></small>
+        <small class="eyebrow">Local check · <span id="verification-version">v0.78.8</span></small>
         <h2 id="verify-title">Verify your download</h2>
         <p>Select a release file before extracting or running it. The check happens in your browser. Your file stays on this device.</p>
         <p class="fine">A match confirms that the bytes agree with the published release. It cannot certify the publisher or guarantee compatibility with your PC.</p>
-        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">Compare checksums manually</a>
+        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/SHA256SUMS.txt">Compare checksums manually</a>
       </div>
       <div class="check-panel">
         <label class="file-button">
@@ -134,12 +134,12 @@
       <p>Windows and Ubuntu passed the release tests with Python 3.11 and 3.14. Both Linux packages and the Windows and PowerShell launchers exposed all 26 MCP tools.</p>
       <p>In QEMU, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
       <p>In a separate Linux VM test, we shrank a synthetic NTFS image from 160 to 112 MiB, moved its contents 48 MiB forward in the same file and verified the data after remounting read-only. This isolated test does not establish that a real partition migration will succeed.</p>
-      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.78.7">View the release checks on GitHub ↗</a>
+      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.78.8">View the release checks on GitHub ↗</a>
     </section>
   </main>
   <footer>
     <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
-    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/security/policy">Report a security issue</a>
   </footer>
 </body>

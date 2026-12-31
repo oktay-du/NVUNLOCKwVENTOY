@@ -1,8 +1,10 @@
-# NVUNLOCKwVENTOY 0.78.7
+# NVUNLOCKwVENTOY 0.78.8
 
 [English](README.md) · Experimentelle Windows-Version
 
-[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.7) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+
+Für die BIOS-Rettung mit 0.78.8 bitte WinPE neu erstellen und bestehende Rettungsmedien aktualisieren. Die Auswahl stoppt bei mehrdeutigen oder unvollständigen PCI-Kennungen.
 
 Studio startet auf Englisch. Unter **Tools → Language** kannst du Deutsch, Türkisch oder Arabisch auswählen. Öffne Studio anschließend erneut. Fehlende Übersetzungen erscheinen auf Englisch. CLI, MCP und technische Werte sind englisch. Die optionale Datenpartition heißt jetzt DATA.
 

@@ -92,7 +92,7 @@ def export_direct(cfg, state, layout, progress):
             files={name: rc.sha(data) for name, data in files.items()},
         )
         profiles.write(base / "Package.json", json.dumps(record, indent=2).encode())
-        final = dest / "FAT32 Directly"
+        final = dest / "Direct FAT32"
         base.rename(final)
     return final
 
@@ -164,7 +164,7 @@ def verify_run(serial, marker, esp, *, direct=False):
     for event in events:
         pos = serial.find(event, cursor)
         if pos < 0:
-            raise ValueError("Start not occupied. VM protocol is missing " + event.decode())
+            raise ValueError("Boot unverified. The VM log is missing " + event.decode())
         cursor = pos + len(event)
     if marker != b"WINDOWS-TEST-ENTRY\n":
         raise ValueError("Windows test entry was not reached.")
@@ -179,9 +179,9 @@ def run_vm(exe, progress, *, direct=False):
     ):
         raise ValueError("Select QEMU x86_64.")
     required = 200 if direct else 400
-    method = "FAT32 Directly" if direct else "NTFS image"
+    method = "Direct FAT32" if direct else "NTFS image"
     if shutil.disk_usage(tempfile.gettempdir()).free < required * MIB:
-        raise ValueError(f"At least {required} Keep MiB temporary memory free.")
+        raise ValueError(f"Keep at least {required} MiB free for temporary files.")
     with tempfile.TemporaryDirectory(prefix="nv-vm-") as tmp:
         work = Path(tmp)
         progress("Prepare tested virtual test disks …")
@@ -278,6 +278,6 @@ def run_vm(exe, progress, *, direct=False):
             ).encode(),
         )
         return (
-            f"2 of 2 starts successfully · QEMU / UEFI · {method}\n\nrc7 read tx.ini and launched the Windows test entry on the correct EFI partition.\n\nWindows itself and the GPU effect are not part of the test.\n\nProtokoll\n"
+            f"2 of 2 boots succeeded · QEMU / UEFI · {method}\n\nrc7 read tx.ini and launched the Windows test entry on the correct EFI partition.\n\nWindows itself and the GPU effect are not part of the test.\n\nReport\n"
             + str(report)
         )

@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory(prefix="nvunlock-") as temp:
     shutil.copyfile("THIRD-PARTY.md",doc/"THIRD-PARTY.md")
     (base/"DEBIAN").mkdir()
     (base/"DEBIAN/control").write_text("""Package: nvunlockwventoy
-Version: 0.78.7
+Version: 0.78.8
 Architecture: all
 Maintainer: NVUNLOCKwVENTOY
 Depends: python3 (>= 3.11)

@@ -2,7 +2,7 @@
 
 This experimental version sets up Windows startup with a single NVUNLOCK pass, and the existing Windows Boot Manager remains the way back.
 
-## The first start
+## First launch
 
 1. In the Windows package **NVUNLOCKwVENTOY.exe → Run without installing** The installation to the user account is voluntary. Python is included in the Windows EXE files.
 2. In the first step, check the target PC and the GPU. For another PC, use the specific PCI device identifier and, if known, the board ID.

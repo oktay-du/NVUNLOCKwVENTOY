@@ -48,9 +48,9 @@ class TestAll(unittest.TestCase):
         t = (R / 'Install-SettingsUI.ps1').read_text(encoding='utf-8')
         self.assertIn("'Test-All.ps1'", t)
         self.assertIn('TEST-ALL-FIX 0.73.0', t)
-        self.assertIn('version="0.78.7"',
+        self.assertIn('version="0.78.8"',
                       (R / 'pyproject.toml').read_text(encoding='utf-8'))
-        self.assertIn('0.78.7', (R / 'version-info.txt').read_text(encoding='utf-8'))
+        self.assertIn('0.78.8', (R / 'version-info.txt').read_text(encoding='utf-8'))
         self.assertTrue((R / 'README.de.md').is_file())
 
     def test_ps51_compatible(self):

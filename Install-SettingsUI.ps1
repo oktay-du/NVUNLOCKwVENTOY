@@ -57,11 +57,11 @@ foreach ($folder in 'locales','Matrix','maintenance') {
         Copy-Item -LiteralPath $part.FullName -Destination $outputDir -Force
     }
 }
-Write-Host "Studio 0.78.7 installed. Start Studio.py with Python 3.11 or later."
+Write-Host "Studio 0.78.8 installed. Start Studio.py with Python 3.11 or later."
 # PWSH7-FALLBACK 0.71.0 added PowerShell 7 detection.
 # TEST-ALL-FIX 0.73.0 and TEST-ALL-SSH-FIX 0.74.0 fixed remote diagnostics.
-# TEST-ALL-PARSER-FIX 0.78.7 validates PowerShell syntax.
-# TEST-ALL-COMPARISON-FIX 0.78.7 and TEST-ALL-BAR1-FIX 0.78.7 compare device reports.
+# TEST-ALL-PARSER-FIX 0.78.8 validates PowerShell syntax.
+# TEST-ALL-COMPARISON-FIX 0.78.8 and TEST-ALL-BAR1-FIX 0.78.8 compare device reports.
 # Parser-Check: All installed .ps1 must be syntactically valid.
 $parseErrors = @()
 foreach ($psFile in (Get-ChildItem -Path $Target -Filter '*.ps1' -File)) {

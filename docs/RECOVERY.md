@@ -1,5 +1,7 @@
 # USB configuration and GPU recovery
 
+**Update existing rescue media before use.** Version 0.78.8 rejects incomplete or ambiguous PCI display identities before choosing a ROM. Older WinPE images contain the old selector. Rebuild the rescue image and update the drive. Updating Studio alone cannot replace a rescue image already on a USB drive.
+
 ## First configuration
 
 On a new installation Studio checks the partition order before copying the profile. Ventoy belongs on P1 and VTOYEFI on P2. The GPU loader and tx.ini belong on P3. DATA is optional P4. The menu hands control to rc7 once for the Windows-with-mods entry. Review the detected GPU and the Windows target before writing. A successful file check cannot verify a hardware boot.
