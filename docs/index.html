@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="verify.js" defer></script>
+  <script src="verify.js?v=b40b7e542ab7" integrity="sha384-IiJUwt1pqqtyp+rVwKVXfRNFFFnhLFB348M6L91FA7KZRFfqiZzeB1Fo2XEN63L/" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue</title>
   <meta name="description" content="Review Windows services and registry settings, download GPU tools for NVIDIA, AMD and Intel, build Ventoy media and prepare a keyboard-driven GPU BIOS rescue.">
@@ -16,7 +16,7 @@
   <meta property="og:description" content="Windows optimization, multi-vendor GPU tools, Ventoy media and a keyboard-driven rescue workflow for lost video output.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:title" content="NVUNLOCKwVENTOY · Windows tools, Ventoy and GPU BIOS Rescue">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=786c61f87ea4" integrity="sha384-tEYfIK1rIM4h6sLD6G0CPYJW/c6O30PZ96emyMHoYe5Dg0zSIWpLTq+GAtul0YRv">
 </head>
 <body>
   <nav aria-label="Primary">
@@ -121,8 +121,10 @@
         <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.7/SHA256SUMS.txt">Compare checksums manually</a>
       </div>
       <div class="check-panel">
-        <label for="package-file">Select a release file</label>
-        <input type="file" id="package-file" aria-describedby="file-help" disabled>
+        <label class="file-button">
+          <span>Select a release file</span>
+          <input type="file" id="package-file" aria-describedby="file-help" disabled>
+        </label>
         <p id="file-help">Choose a Windows, Linux or PowerShell download. GitHub’s automatic source archives are excluded.</p>
         <output id="verification" for="package-file" aria-live="polite" aria-atomic="true">Use a browser with JavaScript and HTTPS, or compare the checksums manually.</output>
       </div>
@@ -131,6 +133,7 @@
       <h2 id="results-title">What we tested</h2>
       <p>Windows and Ubuntu passed the release tests with Python 3.11 and 3.14. Both Linux packages and the Windows and PowerShell launchers exposed all 26 MCP tools.</p>
       <p>In QEMU, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
+      <p>In a separate Linux VM test, we shrank a synthetic NTFS image from 160 to 112 MiB, moved its contents 48 MiB forward in the same file and verified the data after remounting read-only. This isolated test does not establish that a real partition migration will succeed.</p>
       <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.78.7">View the release checks on GitHub ↗</a>
     </section>
   </main>

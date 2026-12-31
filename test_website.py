@@ -1,5 +1,7 @@
 """Static checks for the download page. No network or disk inventory access."""
 import json
+import hashlib
+import base64
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -24,7 +26,12 @@ class Site(HTMLParser):
             self.ids.add(attrs["id"])
         for attribute in ("src", "href", "srcset"):
             if attribute in attrs:
-                self.refs.add(attrs[attribute])
+                link, _, revision = attrs[attribute].partition("?v=")
+                self.refs.add(link)
+                if link in ("verify.js", "style.css"):
+                    data = (DOCS / link).read_bytes()
+                    assert revision == hashlib.sha256(data).hexdigest()[:12]
+                    assert attrs["integrity"] == "sha384-" + base64.b64encode(hashlib.sha384(data).digest()).decode()
         if attrs.get("http-equiv") == "Content-Security-Policy":
             self.policy = attrs["content"]
 
