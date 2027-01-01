@@ -228,22 +228,80 @@ def check_keep_paths(identity):
             raise ValueError("Existing media files need separate review: " + name)
 
 
-def windows_menu():
+def usb_command(action):
+    import sys
+
+    if not op.WIN:
+        print("USB setup requires a Windows target. No changes made.", file=sys.stderr)
+        return 1
+    if not sys.stdin.isatty() or not sys.stdout.isatty():
+        print("Use an interactive administrator terminal. Piped input is disabled.", file=sys.stderr)
+        return 1
+    try:
+        op.require_admin()
+        windows_menu(action)
+        return 0
+    except (EOFError, op.Cancelled):
+        print("Cancelled.")
+        return 2
+    except (ValueError, OSError, RuntimeError, subprocess.SubprocessError, KeyError) as exc:
+        print("Stopped:", op.clean(exc), file=sys.stderr)
+        return 1
+
+
+def usb_selection(action):
+    if action not in ("new", "update"):
+        raise ValueError("Choose new or update")
+    eligible = {}
+    for identity in profiles.disks():
+        if len(identity.split("|")) != 6 or not identity.split("|")[1].strip():
+            continue
+        try:
+            layout = windows_layout(identity)
+        except (ValueError, OSError, subprocess.SubprocessError):
+            continue
+        if layout["bus"] != "USB":
+            continue
+        if action == "update" and action not in modes(identity, layout):
+            continue
+        eligible[identity] = layout
+    if not eligible:
+        raise ValueError("No eligible USB drive. Update requires a compatible NVUNLOCK installation.")
+    identity = op.pick("USB drive", eligible, profiles.usb_label)
+    return identity, eligible[identity]
+
+
+def usb_layout_key(layout):
+    if layout["bus"] != "USB" or layout["style"] not in ("GPT", "MBR", "RAW"):
+        raise ValueError("Unexpected USB layout")
+    parts = sorted(layout["partitions"], key=lambda item: item["PartitionNumber"])
+    return layout["style"] + "".join(
+        "_{PartitionNumber}-{Offset}-{Size}".format(**item) for item in parts
+    )
+
+
+def windows_menu(shortcut=None):
     import gpu_config
     import partitions
     import usb_modes
 
-    identity = op.pick("USB or separate internal disk", windows_devices(), profiles.usb_label)
-    layout = windows_layout(identity)
-    mode = op.pick(
-        "Eligible operation",
-        modes(identity, layout),
-        lambda m: {
-            "new": "Initialize empty disk, install Ventoy and NVUNLOCK",
-            "keep": "Keep data on P1, use free space or shrink supported NTFS",
-            "update": "Refresh verified rc7 files only, preserve existing configuration",
-        }[m],
-    )
+    if shortcut:
+        identity, layout = usb_selection(shortcut)
+        mode = shortcut
+        devices = profiles.disks
+    else:
+        devices = windows_devices
+        identity = op.pick("USB or separate internal disk", devices(), profiles.usb_label)
+        layout = windows_layout(identity)
+        mode = op.pick(
+            "Eligible operation",
+            modes(identity, layout),
+            lambda m: {
+                "new": "Initialize empty disk, install Ventoy and NVUNLOCK",
+                "keep": "Keep data on P1, use free space or shrink supported NTFS",
+                "update": "Refresh verified rc7 files only, preserve existing configuration",
+            }[m],
+        )
     card = op.pick(
         "NVIDIA target for NVUNLOCK",
         [
@@ -277,17 +335,20 @@ def windows_menu():
             "Partition table and boot area will change. Verify an independent backup first."
         )
     if mode == "new":
-        value = input("Optional DATA partition in GiB (0 for remainder, Enter for none): ").strip()
-        data = int(value) if value else None
+        if not shortcut:
+            value = input("Optional DATA partition in GiB (0 for remainder, Enter for none): ").strip()
+            data = int(value) if value else None
         details["create"] = partitions.plan(
             layout["size"] / 1024**3, {"enabled": data is not None, "gib": data or 0}
         )
         details["warning"] = (
-            "This initializes the entire empty disk. Check the identity and your backup."
+            "ERASE ALL partitions and files on this USB drive. Confirm the disk and your backup."
+            if shortcut else "This initializes the entire empty disk. Check the identity and your backup."
         )
-    with op.approved("media", details, confirm=mode.upper() + " DISK " + identity.split("|")[3]):
+    verb = "ERASE" if shortcut == "new" else mode.upper()
+    with op.approved("media", details, confirm=verb + " DISK " + identity.split("|")[3]):
         if (
-            identity not in windows_devices()
+            identity not in devices()
             or windows_layout(identity) != layout
             or card not in catalog.detect()
         ):
@@ -301,13 +362,18 @@ def windows_menu():
                     raise ValueError("Preservation plan changed")
             result = op.inside(catalog.APP_DIR, "create-usb-result.json")
             prior = result.stat().st_mtime_ns if result.exists() else None
-            op.run(windows_args(identity, cfg, keep, data))
+            args = windows_args(identity, cfg, keep, data)
+            if shortcut == "new":
+                if layout["partitions"]:
+                    args.remove("-RequireEmpty")
+                args.extend(["-ExpectedUsbLayout", usb_layout_key(layout)])
+            op.run(args)
             if result.stat().st_mtime_ns == prior:
                 raise ValueError("No fresh installation receipt")
             created = json.loads(result.read_bytes())
             if created.get("family") != cfg["maker_family"]:
                 raise ValueError("Creation receipt has a different GPU family")
-            identity = match_device(identity, windows_devices())
+            identity = match_device(identity, devices())
         configure(identity, cfg, created, reviewed=layout if mode == "update" else None, data=data)
 
 

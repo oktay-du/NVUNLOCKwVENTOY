@@ -1,5 +1,5 @@
 param([string]$Letter='',[int]$DiskNumber=-1,[double]$NtfsGib=0,[switch]$Ntfs,[string]$GpuFamily='40',[string]$ProfileLetter='E',
-      [string]$AppDir=$PSScriptRoot,[string]$ExpectedId,[long]$ExpectedSize,
+      [string]$AppDir=$PSScriptRoot,[string]$ExpectedId,[long]$ExpectedSize,[string]$ExpectedUsbLayout,
       [switch]$RecreateConfirmed,[switch]$RequireEmpty,[switch]$PreserveConfirmed,[switch]$PauseParagon,[switch]$PlanOnly,[switch]$SeparateDisk,
       [long]$NeedBytes,[string]$ExpectedPartition,[long]$ExpectedPartSize,[long]$ExpectedAfter)
 . "$PSScriptRoot\UsbMedia.ps1"
@@ -21,6 +21,22 @@ function Get-ConfirmedLayout {
         throw 'Partition or resize plan changed after confirmation.'
     }
     $check
+}
+function Assert-NvReviewedUsb {
+    if (!$ExpectedUsbLayout) {return}
+    $d=Get-Disk -Number $DiskNumber -ErrorAction Stop
+    $parts=@(Get-Partition -DiskNumber $DiskNumber -ErrorAction SilentlyContinue | Sort-Object PartitionNumber)
+    $key=[string]$d.PartitionStyle
+    foreach($p in $parts){ $key+="_$($p.PartitionNumber)-$($p.Offset)-$($p.Size)" }
+    if (!$RecreateConfirmed -or $SeparateDisk -or $d.BusType -ne 'USB' -or
+        $d.IsOffline -or $d.IsReadOnly -or $d.IsClustered -or $d.IsSystem -or $d.IsBoot -or
+        $d.UniqueId -ne $ExpectedId -or $d.Size -ne $ExpectedSize -or $d.HealthStatus -ne 'Healthy' -or
+        $d.NumberOfPartitions -ne $parts.Count -or $key -cne $ExpectedUsbLayout -or
+        $parts.IsBoot -contains $true -or $parts.IsSystem -contains $true -or
+        $DiskNumber -eq (Get-Partition -DriveLetter $env:SystemDrive[0] -ErrorAction Stop).DiskNumber -or
+        @(Get-Disk | Where-Object UniqueId -eq $ExpectedId).Count -ne 1) {
+        throw 'The reviewed USB layout or device changed. No installation started.'
+    }
 }
 function Assert-NvBlank {
     if (!$RequireEmpty) {return}
@@ -188,6 +204,7 @@ try{
     Assert-NvDisk
  }
  Assert-NvBlank
+ Assert-NvReviewedUsb
  $vp=Start-Process -FilePath $exe.FullName -ArgumentList $vargs -WorkingDirectory $ventoyDir -Wait -PassThru
  $code=if (Test-Path -LiteralPath $done) { (Get-Content -LiteralPath $done -Raw).Trim() } else { 'missing' }
  if ($code -ne '0' -or $vp.ExitCode -ne 0) {

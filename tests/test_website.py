@@ -63,4 +63,10 @@ def test_checker_is_local_and_release_specific():
         if "/releases/download/" in link:
             assert link.split("/releases/download/")[1].split("/")[0] == "v" + VERSION
             assert link.rsplit("/", 1)[1] in files
-    assert f"NVUNLOCKwVENTOY-{VERSION}-Windows-x64.zip" in files
+    assert {
+        f"NVUNLOCKwVENTOY-{VERSION}-x64.exe",
+        f"NVUNLOCKwVENTOY-{VERSION}.deb",
+        "NVUNLOCK-USB.ps1",
+        "NOTICES.txt",
+        "SHA256SUMS.txt",
+    } <= set(files)

@@ -33,7 +33,8 @@ if ($LASTEXITCODE -ne 0) {
   & $vpy -m pip install pytest
   if ($LASTEXITCODE -ne 0) {throw 'pytest install failed'}
 }
-& $testPy -m pytest -o addopts= -q
+# Website asset checks run after packaging, once the installer digest is known.
+& $testPy -m pytest -o addopts= -q --ignore=tests/test_website.py
 if($LASTEXITCODE -ne 0){throw 'Tests red, build canceled'}
 & $testPy Studio.py --smoke
 if ($LASTEXITCODE -ne 0) {throw 'Studio smoke test failed'}

@@ -299,3 +299,75 @@ def test_windows_boot_round_trip(tmp_path, monkeypatch):
     (p1 / profiles.GRUB).write_bytes(b"foreign")
     with pytest.raises(ValueError, match="migrating"):
         media.configure(identity, cfg)
+
+
+@pytest.fixture
+def usb_shortcut(monkeypatch, tmp_path):
+    disk = DISK.replace("12345", str(64 * 1024**3))
+    ready = disk.replace("plain", "system")
+    layout = {
+        "style": "GPT", "bus": "USB", "size": 64 * 1024**3,
+        "partitions": [{"PartitionNumber": 1, "Offset": 1048576, "Size": 12288}],
+    }
+    seen = []
+    monkeypatch.setattr(op, "WIN", True)
+    monkeypatch.setattr(op.sys.stdin, "isatty", lambda: True)
+    monkeypatch.setattr(op.sys.stdout, "isatty", lambda: True)
+    monkeypatch.setattr(media.catalog, "APP_DIR", tmp_path)
+    monkeypatch.setattr(media.catalog, "detect", lambda: [("28A0", "123410DE", "RTX", "")])
+    monkeypatch.setattr(media.profiles, "disks", lambda: [disk])
+    monkeypatch.setattr(media, "windows_layout", lambda _: layout)
+    monkeypatch.setattr(media, "configure", lambda *a, **kw: seen.append((a, kw)))
+    return disk, ready, layout, seen
+
+
+def test_usb_new_uses_reviewed_disk(monkeypatch, usb_shortcut):
+    disk, ready, _, seen = usb_shortcut
+    connected = [disk]
+    monkeypatch.setattr(media.profiles, "disks", lambda: connected.copy())
+    answer(monkeypatch, "1", "1", "ERASE DISK 7 ABABAB")
+
+    def run(args):
+        assert "-RequireEmpty" not in args
+        assert "-RecreateConfirmed" in args
+        assert "-SeparateDisk" not in args
+        assert args[args.index("-ExpectedId") + 1] == "fixture"
+        assert args[args.index("-ExpectedUsbLayout") + 1] == "GPT_1-1048576-12288"
+        path = media.catalog.APP_DIR / "create-usb-result.json"
+        path.write_text(json.dumps({"family": args[args.index("-GpuFamily") + 1]}))
+        connected[0] = ready
+
+    monkeypatch.setattr(op, "run", run)
+    assert media.usb_command("new") == 0
+    assert seen[0][0][0] == ready and seen[0][0][2] is not None
+
+
+def test_usb_update_never_formats(monkeypatch, usb_shortcut):
+    _, ready, layout, seen = usb_shortcut
+    layout["partitions"] *= 3
+    monkeypatch.setattr(media.profiles, "disks", lambda: [ready])
+    answer(monkeypatch, "1", "1", "UPDATE DISK 7 ABABAB")
+    assert media.usb_command("update") == 0
+    assert seen[0][0][0] == ready and seen[0][0][2] is None
+    assert seen[0][1]["reviewed"] == layout
+
+
+def test_usb_rejects_unsupported_and_cancellation(monkeypatch, usb_shortcut):
+    _, _, layout, seen = usb_shortcut
+    assert media.usb_command("update") == 1
+    answer(monkeypatch, "1", "1", "")
+    assert media.usb_command("new") == 2
+    layout["bus"] = "SD"
+    assert media.usb_command("new") == 1
+    monkeypatch.setattr(op.sys.stdin, "isatty", lambda: False)
+    assert media.usb_command("new") == 1
+    assert not seen
+
+
+def test_usb_rejects_changed_disk(monkeypatch, usb_shortcut):
+    _, _, layout, seen = usb_shortcut
+    layouts = iter([layout, {**layout, "partitions": []}])
+    monkeypatch.setattr(media, "windows_layout", lambda _: next(layouts))
+    answer(monkeypatch, "1", "1", "ERASE DISK 7 ABABAB")
+    assert media.usb_command("new") == 1
+    assert not seen

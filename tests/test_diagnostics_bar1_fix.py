@@ -27,16 +27,16 @@ class Bar1Fix(unittest.TestCase):
         self.assertEqual(parse_bar1(SSDIAG), 8192)
     def test_script_logic(self):
         t = (R / "Test-All.ps1").read_text(encoding="utf-8")
-        self.assertIn("0.79.0", t)
+        self.assertIn("0.79.1", t)
         self.assertIn("PSTRAPS|BAR0", t)
         self.assertIn("live BAR1", t)
         self.assertIn("BAR1 unknown", t)
         self.assertNotIn("Baseline 256", t)
         self.assertNotIn("192.168", t)
     def test_version_and_installer(self):
-        self.assertIn('version="0.79.0"', (R.parent / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('version="0.79.1"', (R.parent / "pyproject.toml").read_text(encoding="utf-8"))
         inst = (R / "Install-SettingsUI.ps1").read_text(encoding="utf-8")
-        self.assertIn("TEST-ALL-BAR1-FIX 0.79.0", inst)
+        self.assertIn("TEST-ALL-BAR1-FIX 0.79.1", inst)
         self.assertIn("test_diagnostics_bar1_fix.py", inst)
         self.assertNotIn("192.168", inst)
 

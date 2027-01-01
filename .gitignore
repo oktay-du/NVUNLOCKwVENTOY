@@ -64,6 +64,7 @@ venv/
 /tx.ini
 /chain-target*
 /NVUNLOCK-*
+!/NVUNLOCK-USB.ps1
 /session-*
 /LaptopPerformancePlus/Backup*/
 /LaptopPerformancePlus/Logs/

@@ -17,7 +17,7 @@ def _model():
 def parser():
     p = argparse.ArgumentParser(
         prog="nvunlock",
-        description="Inspect GPU profiles, preview boot files and connect to Studio.",
+        description="Set up USB drives on Windows, inspect GPU profiles and connect to Studio.",
     )
     commands = p.add_subparsers(dest="cmd", required=True, title="Commands")
 
@@ -87,6 +87,12 @@ def parser():
     gpu_compare = command("gpu-compare", "Compare two GPU measurement files.")
     gpu_compare.add_argument("before")
     gpu_compare.add_argument("after")
+    usb = command("usb", "Windows administrator terminal. Install or update NVUNLOCK on a USB drive.")
+    usb.add_argument("action", choices=("new", "update"), help=(
+        "new erases the entire selected USB drive and installs Ventoy and NVUNLOCK. "
+        "update refreshes NVUNLOCK files on a compatible drive without formatting. "
+        "Both require an interactive device confirmation."
+    ))
     from headless import ACTIONS
     local = command("manage", "Open the target maintenance menu in this terminal without Studio.")
     def maintenance_args(parser):
@@ -138,6 +144,10 @@ def main(argv=None):
     if args == ["--mcp"]:
         args = ["mcp"]
     a = p.parse_args(args)
+    if a.cmd == "usb":
+        import headless_media
+
+        return headless_media.usb_command(a.action)
     if a.cmd in ("manage","remote-manage"):
         import headless, remote_pc, subprocess
         try:

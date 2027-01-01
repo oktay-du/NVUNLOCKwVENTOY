@@ -162,7 +162,7 @@ def call(name, args):
             "schemaVersion": 1,
             "preview": ["gpu_mods", "rescue_voice"],
             "app": "nvunlock",
-            "version": "0.79.0",
+            "version": "0.79.1",
             "platform": sys.platform,
             "runtime": perf.runtime_status(),
             "tools": list(BY_NAME),
@@ -255,7 +255,7 @@ def handle(req):
         result = {
             "protocolVersion": version if version in VERSIONS else VERSIONS[0],
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": "nvunlockwventoy", "version": "0.79.0"},
+            "serverInfo": {"name": "nvunlockwventoy", "version": "0.79.1"},
         }
     elif method == "tools/list":
         result = {"tools": TOOLS}

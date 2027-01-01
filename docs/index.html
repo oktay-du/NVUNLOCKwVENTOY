@@ -1,157 +1,41 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="verify.js?v=f59f4145a139" integrity="sha384-Qa9I0M8DO5T2NE5UlevpG5zQ3ifubLO7XQ0VH/Ev1V1kO1G36xSFxApSRK2RJvb6" defer></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NVUNLOCKwVENTOY · USB, internal SSD and one-time boot</title>
-  <meta name="description" content="Set up a Ventoy USB drive, install on a second internal SSD or run NVUNLOCK once before Windows without a USB stick.">
-  <meta property="og:image" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/images/cover.png">
-  <meta property="og:image:alt" content="Studio selecting an NVIDIA GPU profile for a Ventoy multiboot USB drive">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/">
-  <meta property="og:description" content="Set up a Ventoy USB drive, install on a second internal SSD or run NVUNLOCK once before Windows without a USB stick.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:title" content="NVUNLOCKwVENTOY · USB, internal SSD and one-time boot">
-  <link rel="stylesheet" href="style.css?v=65ed641904ca" integrity="sha384-TQJ7q1irVYwDECm7RIG+mhYZDlwOYF3fXMKAmHs/7Ow+3fQHv6xbwhr7n2ghaLDZ">
-</head>
-<body>
-  <nav aria-label="Primary">
-    <a class="brand" href="#top"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="currentColor"><path d="M1 31L10 8h7L8 31zm11 0 9-23h7l-9 23z"/><path fill="#79a8ff" d="M23 31l9-23h7l-9 23z"/></svg>NVUNLOCKwVENTOY</a>
-    <div class="links"><a href="#toolkit">Installation</a><a href="#walkthrough">App tour</a><a href="#release">Downloads</a><a href="#verify">Verify</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY">GitHub ↗</a></div>
-  </nav>
-  <main id="top">
-    <header>
-      <div>
-        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0">Release notes and checksums</a>
-        <small>Windows x64 · v0.79.0 · Experimental</small>
-        <h1>USB, internal SSD or a one-time boot.</h1>
-        <p>Set up a Ventoy USB drive, install on an empty second SSD or run NVUNLOCK once before Windows without a USB stick.</p>
-        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip">Download for Windows ↓</a><a class="secondary" href="#toolkit">Compare options</a></div>
-      </div>
-      <figure>
-        <a href="images/studio-0.png"><img fetchpriority="high" width="1140" height="740" src="images/studio-0.png" alt="Studio showing GPU selection, profiles and drive options. Open full size."></a>
-        <figcaption>Studio with a simulated GeForce RTX 4060 laptop GPU</figcaption>
-      </figure>
-    </header>
-    <section id="toolkit" aria-labelledby="tools-title">
-      <small class="eyebrow">Device &amp; USB → Choose installation</small>
-      <h2 id="tools-title">Where do you want to start?</h2>
-      <div class="features">
-        <article><small>01 · New installation</small>
-          <h3>USB drive</h3>
-          <p>Choose Windows with or without NVUNLOCK, or select an ISO from Ventoy. Creating a new stick erases all its partitions.</p>
-        </article>
-        <article><small>01 · Internal SSD</small>
-          <h3>Second internal drive</h3>
-          <p>Select an empty secondary SSD for the installation. Studio excludes the drive that runs Windows.</p>
-        </article>
-        <article><small>05 · Temporary Start</small>
-          <h3>One boot without USB</h3>
-          <p>Run NVUNLOCK once before Windows. The usual boot order resumes afterward. You can cancel a pending start.</p>
-          <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/STUDIO-0783.md">Check SSD requirements ↗</a>
-        </article>
-      </div>
-      <p><strong>Already installed?</strong> Use <b>2 · Update</b> for compatible drives. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/STUDIO-0784.md">Compare all six methods ↗</a></p>
-      <p>Temporary Start can create a partition on the Windows SSD. It needs an existing NVONCE partition or 512 MiB of contiguous unallocated space after Windows. Back up your data first. Physical boot remains unverified.</p>
-      <p>Ventoy and nv-uefi-unlocker are separate downloads. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/STUDIO-0786.md">Persistent boot</a> is an export option. The image route requires a separate developer package.</p>
-    </section>
-    <section id="walkthrough" aria-labelledby="walk-title">
-      <h2 id="walk-title">From GPU selection to final review</h2>
-      <p>These screenshots use simulated hardware. No drive was written during the tour. Select a screenshot to inspect the settings at full size.</p>
-      <div class="story">
-        <article>
-          <a href="images/studio-1.png"><img loading="lazy" src="images/studio-1.png" alt="Choose categories in Studio. Open full size."></a>
-          <h3><span>01</span>Choose categories</h3>
-          <p>Toggle compatible packages together. Red rows identify conflicts so you can check the reason before changing a selection.</p>
-        </article>
-        <article>
-          <a href="images/studio-3.png"><img loading="lazy" src="images/studio-3.png" alt="Review the settings in Studio. Open full size."></a>
-          <h3><span>02</span>Review the settings</h3>
-          <p>Check loader options and file order. Full control starts off. Enable it only for an MCP client you trust with disk and registry changes.</p>
-        </article>
-        <article>
-          <a href="images/studio-4.png"><img loading="lazy" src="images/studio-4.png" alt="Verify the target in Studio. Open full size."></a>
-          <h3><span>03</span>Verify the target</h3>
-          <p>Check the selected drive, boot target and proposed changes. Back up your files on another disk before any write.</p>
-        </article>
-      </div>
-      <details>
-        <summary>Watch all five steps as a GIF</summary>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="images/studio-0.png">
-          <img loading="lazy" src="images/studio-tour.gif" alt="Device selection, categories, packages, settings and review.">
-        </picture>
-      </details>
-      <details>
-        <summary>Preview the Matrix effect</summary>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="images/studio-0.png">
-          <img loading="lazy" src="images/matrix.gif" alt="Matrix animation in the free space around Studio controls.">
-        </picture>
-      </details>
-    </section>
-    <section id="release">
-      <h2>Choose your download</h2>
-      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a> before using Studio. For a first check, run the CLI with <code>capabilities</code>. Studio requests administrator access. A new USB installation deletes every partition. Keep a verified backup and a separate way to boot Windows.</p>
-      <ul>
-        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
-        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
-        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
-        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
-        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
-      </ul>
-      <p><a href="#verify">Check a downloaded file in your browser ↓</a></p>
-      <p>Optional Linux maintenance and UEFI test images are separate developer builds. The public downloads omit these images, GPU firmware, drivers and third-party boot tools. Physical boot and firmware recovery remain unverified. Each third-party download is subject to its provider’s license.</p>
-      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
-    </section>
-    <section id="verify" aria-labelledby="verify-title">
-      <div>
-        <small class="eyebrow">Local check · <span id="verification-version">v0.79.0</span></small>
-        <h2 id="verify-title">Verify your download</h2>
-        <p>Select a release file before extracting or running it. The check happens in your browser. Your file stays on this device.</p>
-        <p class="fine">A match confirms that the bytes agree with the published release. It cannot certify the publisher or guarantee compatibility with your PC.</p>
-        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/SHA256SUMS.txt">Compare checksums manually</a>
-      </div>
-      <div class="check-panel">
-        <label class="file-button">
-          <span>Select a release file</span>
-          <input type="file" id="package-file" aria-describedby="file-help" disabled>
-        </label>
-        <p id="file-help">Choose a Windows, Linux or PowerShell download. GitHub’s automatic source archives are excluded.</p>
-        <output id="verification" for="package-file" aria-live="polite" aria-atomic="true">Use a browser with JavaScript and HTTPS, or compare the checksums manually.</output>
-      </div>
-    </section>
-    <section id="more" aria-labelledby="more-title">
-      <h2 id="more-title">More features</h2>
-      <details id="rescue"><summary>GPU BIOS Rescue and spoken guidance</summary>
-        <p>On a prepared drive, <kbd>9</kbd> in the Ventoy F6 menu opens the WinPE recovery environment. The original AMD or NVIDIA BIOS and matching flash utility must be on the drive before the failure. Opening the menu never starts a flash.</p>
-        <p><strong>Optional spoken guidance.</strong> WinPE asks “Do you see an image? If no, press 9 again.” On systems with working audio, a second <kbd>9</kbd> keeps spoken guidance on. Any other key at that question stops speech immediately, without Enter. Version 0.78.8 has beeps only. The voice guide cannot read a third-party flasher’s prompts.</p>
-        <p>Recovery requires a bootable PC and a detectable, uniquely identified GPU. The utility may still prompt for input. If you cannot verify the target or prompt, stop. Physical recovery is unverified. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/RECOVERY.md">Read the recovery guide ↗</a></p>
-        <p>For older media, rebuild WinPE and update the drive. Studio stops if it cannot identify the target unambiguously.</p>
-      </details>
-      <details><summary>GPU tools, app profiles and Windows settings</summary>
-        <p>Find tools for NVIDIA, AMD and Intel, including links for manual setup. Review <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/GPU-MODS.md">per-app settings</a>, service status and proposed registry changes. Carry scripts on USB for another PC.</p>
-      </details>
-      <details><summary>Jarvis, CLI, MCP and languages</summary>
-        <p>The CLI previews configurations. The <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">MCP server</a> provides 30 tools for planning, model requests and optional paired control. Under Tools → Language, choose English, German, Turkish or Arabic and reopen Studio. Commands and technical values stay in English.</p>
-      </details>
-    </section>
-    <section class="results" aria-labelledby="results-title">
-      <h2 id="results-title">What we tested</h2>
-      <p>On Windows, 561 tests passed with 10 subtests. The Windows CLI and the extracted Debian package both listed 30 commands. No physical boot or firmware recovery test was performed for this build.</p>
-      <p>In earlier QEMU checks, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
-      <p>In an earlier Linux VM test, we shrank a synthetic NTFS image from 160 to 112 MiB, moved its contents 48 MiB forward in the same file and verified the data after remounting read-only. This isolated test does not establish that a real partition migration will succeed.</p>
-      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.79.0">View the release checks on GitHub ↗</a>
-    </section>
-  </main>
-  <footer>
-    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
-    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
-    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/security/policy">Report a security issue</a>
-  </footer>
-</body>
-</html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVUNLOCKwVENTOY · NVUNLOCK per USB oder direkt von der SSD starten</title>
+<meta name="description" content="Wähle in Studio einen USB-Stick, eine leere zweite SSD oder den einmaligen Start vor Windows. Für einen vorhandenen Stick reicht meist ein Update.">
+<meta property="og:image" content="https://oktay-du.github.io/NVUNLOCKwVENTOY/images/studio-0.png">
+<link rel="stylesheet" href="style.css?v=b445b56b3531" integrity="sha384-aSjtRJ7V4MVdCMFWEwlxhXw4i/VyPokbOkQSwO5aRup8+SWRfQtWfvwGzDXALBmc">
+<script defer src="verify.js?v=481cda77874b" integrity="sha384-8YHkFM7FkZDaa+ONZRzUHlHi1v9KuB9iFY0proXhmVrF3qodg7tFT1ZYHI62JvCR"></script>
+</head><body>
+<nav class="wrap" aria-label="Hauptmenü"><span class="brand">NVUNLOCKwVENTOY</span><div class="row"><a href="#tour">Rundgang</a><a href="#start">Installation</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY">GitHub ↗</a></div></nav>
+<main class="wrap"><div class="hero"><div>
+<p class="eyebrow">v0.79.1</p><h1>NVUNLOCK per USB oder direkt von der SSD starten</h1><p class="lead">Wähle in Studio einen USB-Stick, eine leere zweite SSD oder den einmaligen Start vor Windows. Für einen vorhandenen Stick reicht meist ein Update.</p>
+<div class="buttons"><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1-x64.exe">Windows x64 · EXE</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCK-USB.ps1">USB per PowerShell · PS1</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1.deb">Debian · DEB</a></div>
+<small>Windows mit Desktop, CLI und MCP. Debian mit CLI und MCP.</small>
+<small><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.1">Versionshinweise</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/SHA256SUMS.txt">SHA-256</a></small></div>
+<figure><a href="images/studio-0.png"><img src="images/studio-0.png" alt="NVUNLOCKwVENTOY · USB-Ziel auswählen in voller Größe"></a>
+<figcaption>NVUNLOCKwVENTOY für Windows · <a href="images/studio-tour.gif">Ablauf als GIF ansehen</a></figcaption></figure></div>
+<section id="tour"><h2>Drei Wege zum Bootmenü</h2><div class="grid"><article><a href="images/studio-1.png"><img src="images/studio-1.png" alt="USB-Ziel auswählen vergrößern" loading="lazy"></a><h3>USB-Stick einrichten</h3><p>Bei der Neueinrichtung löscht Studio alle Partitionen des gewählten Sticks. Sichere vorher deine Dateien. Ein Update erneuert die NVUNLOCK-Dateien und erhält Profile, Menü und Rettungs-ISO.</p></article><article><a href="images/studio-2.png"><img src="images/studio-2.png" alt="GPU-Profil einstellen vergrößern" loading="lazy"></a><h3>Zweite SSD verwenden</h3><p>Wähle in Studio die Neuinstallation auf einer leeren internen SSD. Das Windows-Systemlaufwerk ist für diese Methode gesperrt.</p></article><article><a href="images/studio-3.png"><img src="images/studio-3.png" alt="Auswahl vor dem Schreiben prüfen vergrößern" loading="lazy"></a><h3>Einmal ohne Stick starten</h3><p>Temporary Start gilt für den nächsten Start. Auf der Windows-SSD muss eine geeignete NVONCE-Partition vorhanden sein oder direkt hinter Windows 512 MiB freier, nicht zugeordneter Platz.</p></article></div></section><section id="start"><h2>Installieren und loslegen</h2>
+<p>Öffne unter Windows die <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1-x64.exe">Setup-EXE</a>. SharedSetup ist enthalten. Prüfe Zielordner und Lizenzen und bestätige die Installation. Öffne anschließend <strong>NVUNLOCKwVENTOY.exe</strong>.</p><p>Öffne „Device &amp; USB → Choose installation“. Prüfe Modell, Größe und Datenträgernummer vor der Freigabe. Ein physischer Start und die BIOS-Rettung sind noch nicht auf echter Hardware bestätigt.</p>
+<p>Für ein Update schließt du die App und öffnest die neue Setup-EXE. Sichere deine Profile vorher. Meldet das Setup lokal geänderte Dateien, prüfe sie vor dem nächsten Versuch.</p><details open><summary>USB-Stick mit PowerShell einrichten oder aktualisieren</summary>
+<p>Öffne PowerShell als Administrator im Downloadordner. Der Starter prüft die aktuelle stabile GitHub-Version und bietet bei Bedarf das passende Setup an. Wähle genau einen Befehl.</p>
+<p><strong>Aktualisieren</strong> erneuert NVUNLOCK und SSDiag auf einem kompatiblen Stick. Ventoy und die Partitionen bleiben erhalten.</p><pre><code>.\NVUNLOCK-USB.ps1 update</code></pre>
+<p><strong>Neu einrichten löscht den gesamten ausgewählten Stick.</strong> Sichere deine Dateien und kontrolliere Modell und Größe vor der Bestätigung.</p><pre><code>.\NVUNLOCK-USB.ps1 new</code></pre>
+<p>Nach der Installation geht das auch mit <code>.\nvunlock-cli.exe usb update</code> oder <code>.\nvunlock-cli.exe usb new</code>. MCP nutzt <code>studio_usb</code> mit einer gekoppelten Studio-Sitzung und lokaler Freigabe.</p></details><details open><summary>Debian mit CLI und MCP</summary><p>Die Debian-Version enthält CLI und MCP. Sie installiert weder Windows Studio noch einen neuen Ventoy-Stick. Öffne ein Terminal im Downloadordner. APT installiert das <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1.deb">DEB-Paket</a> mit seinen Abhängigkeiten. Die zweite Zeile zeigt die Befehle, die dritte startet den MCP-Server über die Standardein- und -ausgabe.</p><pre><code>sudo apt install ./NVUNLOCKwVENTOY-0.79.1.deb
+nvunlock commands
+nvunlock mcp</code></pre><p>Hänge die exFAT-Partition von Ventoy und die FAT32-Partition NVUNLOCK ein. Ersetze den Beispielpfad durch den Einhängepunkt von NVUNLOCK. Der zweite Befehl aktualisiert nur einen erkannten älteren EFI-Lader auf 2.3.0-rc7. Er benötigt Internet und deine Bestätigung im Terminal. Die Sicherung liegt unter <code>~/.nvunlock/backups</code>.</p>
+<pre><code>nvunlock usb audit /media/name/NVUNLOCK
+nvunlock usb update /media/name/NVUNLOCK</code></pre><p>MCP bietet dafür <code>usb_audit</code> und <code>usb_update</code> mit dem Parameter <code>mount</code>. Für einen leeren Stick verwende Windows.</p></details><details><summary>Windows mit CLI und MCP bedienen</summary><p>Öffne PowerShell im Installationsordner. Der erste Befehl zeigt die verfügbaren Befehle. Der zweite startet den MCP-Server der installierten App. Im MCP-Client verwendest du den vollständigen Programmpfad und die gezeigten Argumente.</p>
+<pre><code>&amp; &quot;.\nvunlock-cli.exe&quot; commands
+&amp; &quot;.\nvunlock-cli.exe&quot; mcp</code></pre></details>
+<details><summary>Mit CLI oder MCP installieren und aktualisieren</summary>
+<p>Öffne PowerShell im Downloadordner. Prüfe zuerst den Installationsplan für einen leeren Zielordner.</p><pre><code>$setup = &quot;.\NVUNLOCKwVENTOY-0.79.1-x64.exe&quot;
+$ziel = &quot;$env:LOCALAPPDATA\Programs\NVUNLOCKwVENTOY&quot;
+$env:SHAREDSETUP_REPORT = &quot;$env:TEMP\nv-plan.txt&quot;
+Start-Process $setup -Wait -ArgumentList &quot;--plan install `&quot;$ziel`&quot; --no-network&quot;
+Get-Content $env:SHAREDSETUP_REPORT</code></pre>
+<p>Führe den nächsten Schritt nur aus, wenn du den Plan geprüft hast und die im Assistenten gezeigten Lizenzen akzeptierst. Die Netzwerkverwaltung bleibt aus.</p><pre><code>Start-Process $setup -Wait -PassThru -ArgumentList &quot;--apply install `&quot;$ziel`&quot; --confirm --accept --no-network&quot;</code></pre>
+<p>Für ein Update setzt du <code>$ziel</code> auf den registrierten Installationsordner und ersetzt in beiden Schritten <code>install</code> durch <code>update</code>.</p>
+<p>Für MCP startest du die heruntergeladene EXE mit <code>--setup-mcp</code>. Mit <code>setup_plan</code> ermittelst du die passende Aktion. <code>setup_install</code> und <code>setup_update</code> führen sie nach Bestätigung am Rechner aus.</p></details><details><summary>GPU-BIOS retten, wenn der Bildschirm dunkel bleibt</summary><p>Auf vorbereiteten Medien öffnet Taste 9 im Ventoy-F6-Menü die <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/RECOVERY.md">GPU BIOS Rescue</a>. Die Taste startet keinen Flash. WinPE muss noch starten, die Karte erkennen und das registrierte Original-BIOS finden. Die physische Rettung ist unbestätigt.</p></details>
+<details id="verify"><summary>Download im Browser prüfen</summary><p>Vergleiche die Datei mit den veröffentlichten Prüfsummen für <span id="verification-version">v0.79.1</span>.</p><label for="package-file">Datei auswählen</label><input type="file" id="package-file" disabled><output id="verification" for="package-file">Nutze alternativ die SHA-256-Liste.</output></details></section></main><footer class="wrap"><span>NVUNLOCKwVENTOY · v0.79.1</span><div class="row"><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">English</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/issues">Probleme melden</a><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/LICENSE">Lizenz</a></div></footer></body></html>

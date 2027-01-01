@@ -24,6 +24,6 @@ class TestAllSshFix(unittest.TestCase):
         t=(R/'Install-SettingsUI.ps1').read_text(encoding='utf-8')
         self.assertIn('TEST-ALL-SSH-FIX 0.74.0',t)
         self.assertIn("'test_diagnostics_ssh_fix.py'",t)
-        self.assertIn('version="0.79.0"',(R.parent / 'pyproject.toml').read_text(encoding='utf-8'))
+        self.assertIn('version="0.79.1"',(R.parent / 'pyproject.toml').read_text(encoding='utf-8'))
         self.assertTrue((R.parent / 'README.de.md').is_file())
 if __name__=='__main__': unittest.main()
