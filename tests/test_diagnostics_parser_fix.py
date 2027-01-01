@@ -8,7 +8,7 @@ class ParserFix(unittest.TestCase):
         self.assertIn("reg query HKLM", t)
         self.assertIn("EnableRuntimePowerManagement", t)
         self.assertIn("-Command -", t)  # SSH stdin remains
-        self.assertIn("0.79.1", t)
+        self.assertIn("0.80.0", t)
 
     def test_no_asus_address_in_code(self):
         for f in list(R.glob("*.ps1")) + list(R.glob("*.py")):
@@ -17,7 +17,7 @@ class ParserFix(unittest.TestCase):
     def test_installer_parser_check(self):
         t = (R / "Install-SettingsUI.ps1").read_text(encoding="utf-8")
         self.assertIn("Parser]::ParseFile", t)
-        self.assertIn("TEST-ALL-PARSER-FIX 0.79.1", t)
+        self.assertIn("TEST-ALL-PARSER-FIX 0.80.0", t)
         self.assertIn("test_diagnostics_parser_fix.py", t)
 
     def test_all_ps1_parse(self):
@@ -33,7 +33,7 @@ class ParserFix(unittest.TestCase):
             self.assertEqual(r.returncode, 0, f.name + ": " + r.stdout + r.stderr)
 
     def test_version(self):
-        self.assertIn('version="0.79.1"', (R.parent / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('version="0.80.0"', (R.parent / "pyproject.toml").read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

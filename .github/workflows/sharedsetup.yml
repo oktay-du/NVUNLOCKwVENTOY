@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
       - name: Verify Debian dependencies against the pinned SharedSetup catalog
         env:
-          SHAREDSETUP_COMMIT: 'fa5fb37b516e22ccc8295265cbfc7be0e0c46109'
+          SHAREDSETUP_COMMIT: '999e13a481d722950974016c8a4f821509e9cefe'
           SHAREDSETUP_CHECK_ONLY: '1'
         run: sh build-linux.sh
 

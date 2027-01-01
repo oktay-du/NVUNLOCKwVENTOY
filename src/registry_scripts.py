@@ -21,7 +21,7 @@ READ_MAP = {
 }
 
 SCRIPTS = [
-    ("Apply-RegistryMods.ps1", "Applying Registry Mods (Admin, Backup Desktop, -Restore rueckgaengig)", APPLY_CMD),
+    ("Apply-RegistryMods.ps1", "Applying Registry Mods (Admin, Backup in local app data, -Restore rueckgaengig)", APPLY_CMD),
     ("Fix-Check.ps1", "ssdiag + Registry + Check partitions read only", FIXCHECK_CMD),
     (r"LaptopPerformancePlus\Performance.ps1", "Laptop Performance Plus Profile", r"pwsh -NoProfile -ExecutionPolicy Bypass -File C:\AI\NVUNLOCKwVENTOY\LaptopPerformancePlus\Performance.ps1"),
     (r"LaptopPerformancePlus\Windows.ps1", "Windows optimizations (long paths, explorer, mouse, advertising ID)", r"pwsh -NoProfile -ExecutionPolicy Bypass -File C:\AI\NVUNLOCKwVENTOY\LaptopPerformancePlus\Windows.ps1"),

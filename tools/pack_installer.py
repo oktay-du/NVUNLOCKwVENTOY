@@ -97,7 +97,7 @@ def check_mcp(command, folder, setup):
     print(command[-1], "verified", len(names), "tools and", name)
 
 
-def build(engine, licenses, out):
+def build(engine, licenses, out, update_target=None):
     check(sha(engine) == ENGINE_SHA256, "Unexpected SharedSetup engine")
     check(licenses.is_file() and licenses.stat().st_size > 0, "Missing license bundle")
     out.mkdir(exist_ok=True, parents=True)
@@ -157,8 +157,8 @@ def build(engine, licenses, out):
             [
                 package,
                 "--plan",
-                "install",
-                work / "dry-run",
+                "update" if update_target else "install",
+                update_target or work / "dry-run",
                 "--no-links",
                 "--no-path",
                 "--no-network",
@@ -189,5 +189,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("engine", "licenses", "out"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--plan-update", type=Path, help="Validate an update plan for an existing installation instead of a fresh install")
     opts = parser.parse_args()
-    build(*(p.resolve() for p in (opts.engine, opts.licenses, opts.out)))
+    build(opts.engine.resolve(), opts.licenses.resolve(), opts.out.resolve(),
+          opts.plan_update.resolve(strict=True) if opts.plan_update else None)

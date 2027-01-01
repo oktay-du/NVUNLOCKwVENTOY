@@ -6,9 +6,11 @@
 
 Wähle in Studio einen USB-Stick, eine leere zweite SSD oder den einmaligen Start vor Windows. Für einen vorhandenen Stick reicht meist ein Update.
 
-[Windows x64 · EXE](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1-x64.exe) · [USB per PowerShell · PS1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCK-USB.ps1) · [Debian · DEB](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1.deb)
+[Windows x64 · EXE](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCKwVENTOY-0.80.0-x64.exe) · [USB per PowerShell · PS1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCK-USB.ps1) · [Debian · DEB](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCKwVENTOY-0.80.0.deb)
 
-[Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release v0.79.1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.1) · [SHA-256](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/SHA256SUMS.txt) · [English](README.md)
+[Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release v0.80.0](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.80.0) · [SHA-256](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/SHA256SUMS.txt) · [English](README.md)
+
+Windows speichert Registry-Sicherungen, Einstellungen und Diagnoseberichte in %LOCALAPPDATA%\NVUNLOCKwVENTOY\Backups. Pro Kategorie bleiben die fünf jüngsten abgeschlossenen Stände erhalten. Bestehende Desktop-Sicherungen bleiben unangetastet. Für die Wiederherstellung einer alten Registry-Sicherung gehören ihr Ordner und die passende Verweisdatei in den Unterordner Registry. Den Pfad in der Verweisdatei anpassen.
 
 [![NVUNLOCKwVENTOY · Windows](docs/images/studio-0.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/#tour)
 
@@ -78,7 +80,7 @@ Starte die Befehle einzeln in PowerShell im Installationsordner. Die zweite Zeil
 Die Debian-Version enthält CLI und MCP. Sie installiert weder Windows Studio noch einen neuen Ventoy-Stick.
 
 ```sh
-sudo apt install ./NVUNLOCKwVENTOY-0.79.1.deb
+sudo apt install ./NVUNLOCKwVENTOY-0.80.0.deb
 nvunlock commands
 nvunlock mcp
 ```
@@ -91,7 +93,7 @@ Mit `nvunlock usb update /media/name/NVUNLOCK` aktualisierst du nach Bestätigun
 Prüfe im Downloadordner den Plan für einen leeren Zielordner.
 
 ```powershell
-$setup = ".\NVUNLOCKwVENTOY-0.79.1-x64.exe"
+$setup = ".\NVUNLOCKwVENTOY-0.80.0-x64.exe"
 $ziel = "$env:LOCALAPPDATA\Programs\NVUNLOCKwVENTOY"
 $env:SHAREDSETUP_REPORT = "$env:TEMP\nv-plan.txt"
 Start-Process $setup -Wait -ArgumentList "--plan install `"$ziel`" --no-network"
@@ -120,9 +122,9 @@ Taste 9 im Ventoy-F6-Menü öffnet die Rettung auf vorbereiteten Medien. WinPE m
 <details>
 <summary>Quellcode und Paketbau</summary>
 
-Alle Windows-Releases verwenden SharedSetup. Für den Paketbau gelten die versionierten Vorgaben im [SharedSetup catalog](https://github.com/oktay-du/SharedSetup/tree/fa5fb37b516e22ccc8295265cbfc7be0e0c46109/catalog). Der Debian-Build liest seine Abhängigkeiten mit `SHAREDSETUP_COMMIT=fa5fb37b516e22ccc8295265cbfc7be0e0c46109`.
+Alle Windows-Releases verwenden SharedSetup. Für den Paketbau gelten die versionierten Vorgaben im [SharedSetup catalog](https://github.com/oktay-du/SharedSetup/tree/fa5fb37b516e22ccc8295265cbfc7be0e0c46109/catalog). Der Debian-Build liest seine Abhängigkeiten mit `SHAREDSETUP_COMMIT=999e13a481d722950974016c8a4f821509e9cefe`.
 
-[Download Start.ps1 · 0.79.1](Start.ps1) · Source checkout only
+[Download Start.ps1 · 0.80.0](Start.ps1) · Source checkout only
 
 SHA-256 `CC89974E3E2D47EA43A4F65B50445230D3A2B928A76FA456384DDB36758E7512`
 

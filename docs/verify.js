@@ -3,17 +3,17 @@
 // Release hashes are pinned when publishing. The browser never sends the selected file.
 const releases = new Map([
   [
-    "NVUNLOCKwVENTOY-0.79.1-x64.exe",
+    "NVUNLOCKwVENTOY-0.80.0-x64.exe",
     {
-      "bytes": 86982632,
-      "sha256": "c044042f566e61146aca42d7aa5655ef158c15076f2dc696c95b0d39186a2708"
+      "bytes": 86985287,
+      "sha256": "9379aef275551cb2d6efbcd5437929e7cea8e861e8847efdf875d83c55cb94ac"
     }
   ],
   [
-    "NVUNLOCKwVENTOY-0.79.1.deb",
+    "NVUNLOCKwVENTOY-0.80.0.deb",
     {
-      "bytes": 404676,
-      "sha256": "27346935852ad8f3fdb486d9a9cbd602bb15f52db5491a8b78781e1fd63ec751"
+      "bytes": 405336,
+      "sha256": "08172f2a039a64f8b40738cc0f18a555aef367dfed0c84cb771b71f3f84964b8"
     }
   ],
   [
@@ -33,8 +33,8 @@ const releases = new Map([
   [
     "SHA256SUMS.txt",
     {
-      "bytes": 434,
-      "sha256": "3a4ec7f62235978ecaea21d8a163bb314484babd28a00cdabf5915dbe9dd55d5"
+      "bytes": 351,
+      "sha256": "c6e0f597e17f1839555403bd258489f562e6f55eb1c8ea05c1177dfec59bbc02"
     }
   ]
 ]);

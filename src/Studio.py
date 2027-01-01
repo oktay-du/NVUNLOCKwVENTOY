@@ -1737,7 +1737,7 @@ def main(smoke=False):
             if not tokens:
                 messagebox.showinfo(tr('No selection'),tr('Nothing is applied.'),parent=win);return
             if not ask_scroll(win,'This PC',mod_steps.describe(local_state,local_options)+
-                              '\n\nApply only on this PC? Windows creates a registry backup on the desktop.',
+                              '\n\nApply only on this PC? Windows creates a registry backup in local app data (NVUNLOCKwVENTOY / Backups / Registry).',
                               yes='Apply locally',no='Cancel'):return
             try:
                 result=run_registry_apply(tokens)

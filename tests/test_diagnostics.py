@@ -15,9 +15,11 @@ class TestAll(unittest.TestCase):
                           'Set-ExecutionPolicy', 'Format-Volume', 'Clear-Disk',
                           'winget install', 'Start-Process'):
             self.assertNotIn(forbidden, t, forbidden)
-        # Single written file: Report on the desktop.
+        # Single written file: Report in the app data folder.
         self.assertEqual(t.count('Set-Content'), 1)
-        self.assertIn('NVUNLOCK test report-', t)
+        self.assertIn('New-NvHistoryPath Tests', t)
+        self.assertIn('Complete-NvHistory $reportPath', t)
+        self.assertNotIn("GetFolderPath('Desktop')", t)
 
     def test_remote_ssh(self):
         t = self.script()
@@ -48,9 +50,9 @@ class TestAll(unittest.TestCase):
         t = (R / 'Install-SettingsUI.ps1').read_text(encoding='utf-8')
         self.assertIn("'Test-All.ps1'", t)
         self.assertIn('TEST-ALL-FIX 0.73.0', t)
-        self.assertIn('version="0.79.1"',
+        self.assertIn('version="0.80.0"',
                       (R.parent / 'pyproject.toml').read_text(encoding='utf-8'))
-        self.assertIn('0.79.1', (R / 'version-info.txt').read_text(encoding='utf-8'))
+        self.assertIn('0.80.0', (R / 'version-info.txt').read_text(encoding='utf-8'))
         self.assertTrue((R.parent / 'README.de.md').is_file())
 
     def test_ps51_compatible(self):

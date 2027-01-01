@@ -244,7 +244,7 @@ def registry(values=None, *, preview=False, parent=None, expected=None):
         return fingerprint
     with approved(
         "registry",
-        {"presets": values, "risky": risky, "backup": "Target user Desktop"},
+        {"presets": values, "risky": risky, "backup": "Target user local app data / NVUNLOCKwVENTOY / Backups / Registry"},
         confirm="RISK" if risky else "APPLY",
     ) as folder:
         if file_hash(tool) != fingerprint:

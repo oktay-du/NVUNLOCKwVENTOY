@@ -6,9 +6,11 @@
 
 Create a bootable Ventoy drive, update an existing USB stick or start once before Windows without a stick.
 
-[Windows x64 · EXE](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1-x64.exe) · [USB via PowerShell · PS1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCK-USB.ps1) · [Debian · DEB](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/NVUNLOCKwVENTOY-0.79.1.deb)
+[Windows x64 · EXE](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCKwVENTOY-0.80.0-x64.exe) · [USB via PowerShell · PS1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCK-USB.ps1) · [Debian · DEB](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/NVUNLOCKwVENTOY-0.80.0.deb)
 
-[Website](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release v0.79.1](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.1) · [SHA-256](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.1/SHA256SUMS.txt) · [Deutsch](README.de.md)
+[Website](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release v0.80.0](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.80.0) · [SHA-256](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.80.0/SHA256SUMS.txt) · [Deutsch](README.de.md)
+
+Windows stores registry snapshots, settings backups and diagnostic reports under %LOCALAPPDATA%\NVUNLOCKwVENTOY\Backups. It keeps the five most recent completed entries per category. Older desktop backups are left alone. To restore an old registry snapshot, keep its folder and the matching latest pointer together in the Registry subfolder and update the path in the pointer.
 
 [![NVUNLOCKwVENTOY · Windows](docs/images/studio-0.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/#tour)
 
@@ -78,7 +80,7 @@ Run these separately in PowerShell from the installation folder. The second comm
 Mount both Ventoy and NVUNLOCK. Run `nvunlock usb audit /media/name/NVUNLOCK` and then `nvunlock usb update /media/name/NVUNLOCK` with your mount path. The update replaces a recognized earlier EFI loader with 2.3.0-rc7 after local confirmation. MCP offers `usb_audit` and `usb_update`. Create new sticks on Windows.
 
 ```sh
-sudo apt install ./NVUNLOCKwVENTOY-0.79.1.deb
+sudo apt install ./NVUNLOCKwVENTOY-0.80.0.deb
 nvunlock commands
 nvunlock mcp
 ```
@@ -89,7 +91,7 @@ nvunlock mcp
 From the download folder, review the plan for an empty destination.
 
 ```powershell
-$setup = ".\NVUNLOCKwVENTOY-0.79.1-x64.exe"
+$setup = ".\NVUNLOCKwVENTOY-0.80.0-x64.exe"
 $ziel = "$env:LOCALAPPDATA\Programs\NVUNLOCKwVENTOY"
 $env:SHAREDSETUP_REPORT = "$env:TEMP\nv-plan.txt"
 Start-Process $setup -Wait -ArgumentList "--plan install `"$ziel`" --no-network"
@@ -118,9 +120,9 @@ On prepared drives, press 9 in the Ventoy F6 menu to open recovery. WinPE must s
 <details>
 <summary>Source and packaging</summary>
 
-Every Windows release must be an installable SharedSetup EXE. Validate the desktop, CLI, MCP and runtime files against the pinned [SharedSetup catalog](https://github.com/oktay-du/SharedSetup/tree/fa5fb37b516e22ccc8295265cbfc7be0e0c46109/catalog). The Debian builder reads the same repository using `SHAREDSETUP_COMMIT=fa5fb37b516e22ccc8295265cbfc7be0e0c46109`.
+Every Windows release must be an installable SharedSetup EXE. Validate the desktop, CLI, MCP and runtime files against the pinned [SharedSetup catalog](https://github.com/oktay-du/SharedSetup/tree/fa5fb37b516e22ccc8295265cbfc7be0e0c46109/catalog). The Debian builder reads the same repository using `SHAREDSETUP_COMMIT=999e13a481d722950974016c8a4f821509e9cefe`.
 
-[Download Start.ps1 · 0.79.1](Start.ps1) · Source checkout only
+[Download Start.ps1 · 0.80.0](Start.ps1) · Source checkout only
 
 SHA-256 `CC89974E3E2D47EA43A4F65B50445230D3A2B928A76FA456384DDB36758E7512`
 

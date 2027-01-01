@@ -15,14 +15,15 @@ if($PSVersionTable.PSVersion.Major -lt 7){
 }
 $ErrorActionPreference='Stop'
 $src=$PSScriptRoot
-$stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
-$backup=Join-Path $env:USERPROFILE "Desktop\NVUNLOCK-settings-backup-$stamp"
+. "$PSScriptRoot\BackupHistory.ps1"
+$backup=New-NvHistoryPath Settings
 New-Item -ItemType Directory -Force $backup | Out-Null
 $target='C:\AI\NVUNLOCKwVENTOY'; $old='C:\AI\NVMODwVentoy'
 if((Test-Path $old) -and -not (Test-Path $target)){ Rename-Item $old $target; Write-Host "The folder is renamed: $old -> $target" }
 if(-not (Test-Path $target)){ New-Item -ItemType Directory -Force $target|Out-Null }
 $repo=Split-Path -Parent $src
 $sourceFiles=@(
+    'BackupHistory.ps1',
     'Apply-RegistryMods.ps1',
     'Build-WinPE.ps1',
     'Create-USB.ps1',
@@ -163,6 +164,7 @@ $rootFiles=@(
 )
 $testFiles=@(
     'test_active_badge.py',
+    'test_backup_history.py',
     'test_admin_start.py',
     'test_bios_driver.py',
     'test_bootchain.py',
@@ -262,9 +264,9 @@ foreach($f in $files){
   if($from -ne $to){ Copy-Item $from $to -Force }
   Write-Host "Installed: $to"
 }
-Write-Host "Backup: $backup"
+
 Write-Host "Start: python $target\Studio.py  (Tab 4: Mod settings and config)"
-Write-Host "Registry-Mods: pwsh -ExecutionPolicy Bypass -File $target\src\Apply-RegistryMods.ps1  (Admin, backup to desktop, -Restore makes rueckgeng). RTD3-Fix Must with nv-unlocker."
+Write-Host "Registry-Mods: pwsh -ExecutionPolicy Bypass -File $target\src\Apply-RegistryMods.ps1  (Admin, backup in local app data, -Restore makes rueckgeng). RTD3-Fix Must with nv-unlocker."
 Write-Host "Review the selected packages, boot options and registry presets in Studio."
 
 Write-Host "Fix-Check: pwsh -ExecutionPolicy Bypass -File $target\src\Fix-Check.ps1 (ssdiag+Registry+Partitions, just read)"
@@ -286,11 +288,12 @@ foreach ($folder in 'src\locales','src\Matrix','maintenance') {
         Copy-Item -LiteralPath $part.FullName -Destination $outputDir -Force
     }
 }
-Write-Host "Studio 0.79.1 installed. Start Studio.py with Python 3.11 or later."
+Complete-NvHistory $backup
+Write-Host "Studio 0.80.0 installed. Start Studio.py with Python 3.11 or later."
 # PWSH7-FALLBACK 0.71.0 added PowerShell 7 detection.
 # TEST-ALL-FIX 0.73.0 and TEST-ALL-SSH-FIX 0.74.0 fixed remote diagnostics.
-# TEST-ALL-PARSER-FIX 0.79.1 validates PowerShell syntax.
-# TEST-ALL-COMPARISON-FIX 0.79.1 and TEST-ALL-BAR1-FIX 0.79.1 compare device reports.
+# TEST-ALL-PARSER-FIX 0.80.0 validates PowerShell syntax.
+# TEST-ALL-COMPARISON-FIX 0.80.0 and TEST-ALL-BAR1-FIX 0.80.0 compare device reports.
 # Parser-Check: All installed .ps1 must be syntactically valid.
 $parseErrors = @()
 foreach ($psFile in (Get-ChildItem -Path $Target -Filter '*.ps1' -File)) {

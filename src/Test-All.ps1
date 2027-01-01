@@ -1,6 +1,6 @@
-# Test-All.ps1 (NVUNLOCKwVENTOY 0.79.1) - READ ONLY. Do not change the system.
+# Test-All.ps1 (NVUNLOCKwVENTOY 0.80.0) - READ ONLY. Do not change the system.
 # Check this PC (Local) locally and optionally a remote PC via SSH (Read only).
-# Single written file: Test report on the desktop.
+# Single written file: Test report in local app data.
 # PowerShell 7 and Windows PowerShell 5.1.
 param([string]$RemoteHost = '', [int]$DiskNumber = -1, [switch]$LocalOnly, [switch]$NoReport, [switch]$RunSsdiag)
 . "$PSScriptRoot\UsbMedia.ps1"
@@ -157,7 +157,7 @@ function Show-CommonOutput([string[]]$Lines) {
     return $bar1
 }
 
-Add-Line '=== NVUNLOCKwVENTOY test everything 0.79.1 (Read only) ==='
+Add-Line '=== NVUNLOCKwVENTOY test everything 0.80.0 (Read only) ==='
 Add-Line ("Date: {0}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 Add-Line 'Local = local PC. Remote = optional remote PC. Device labels are examples.'
 Add-Line ''
@@ -441,8 +441,9 @@ Add-Line 'USB files and registry values do not prove that the boot chain ran.'
 Add-Line ("Summary: OK={0} WARN={1} ERROR={2} INFO={3}" -f $script:Counts.OK, $script:Counts.WARN, $script:Counts.ERROR, $script:Counts.INFO)
 
 if ($NoReport) { return }
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$reportPath = Join-Path ([Environment]::GetFolderPath('Desktop')) "NVUNLOCK test report-$stamp.txt"
+. "$PSScriptRoot\BackupHistory.ps1"
+$reportPath = New-NvHistoryPath Tests
 $script:Report | Set-Content -LiteralPath $reportPath -Encoding UTF8 -ErrorAction Stop
+Complete-NvHistory $reportPath
 Write-Host "Report saved to $reportPath. Redact personal information before sharing."
 Read-Host 'Press Enter to close' | Out-Null

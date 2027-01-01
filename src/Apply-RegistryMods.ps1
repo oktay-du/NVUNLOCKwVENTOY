@@ -1,4 +1,4 @@
-# NVUNLOCKwVENTOY Registry mods. Reversible: Backup Before on Desktop.
+# NVUNLOCKwVENTOY Registry mods. Reversible: Backups in local app data.
 # Default: All Standard+Optional mods. Risky only with -Only + -RiskyConfirmed.
 # Examples (bare, no manual flags required):
 #   pwsh -ExecutionPolicy Bypass -File C:\AI\NVUNLOCKwVENTOY\Apply-RegistryMods.ps1
@@ -64,9 +64,10 @@ $hkcuOnly = @('GameMode','RebarCheck')
 $needsAdmin = $Restore -or (-not $Only) -or (@($Only | Where-Object { $_ -notin $hkcuOnly }).Count -gt 0)
 if (-not $WhatIf -and $needsAdmin -and -not (Test-AdminEarly)) { Invoke-Elevated }
 $ErrorActionPreference = 'Stop'
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$backupDir = Join-Path $env:USERPROFILE "Desktop\NVUNLOCK-registry-backup-$stamp"
-$latestFile = Join-Path $env:USERPROFILE 'Desktop\NVUNLOCK-registry-backup-latest.txt'
+$historyRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'NVUNLOCKwVENTOY\Backups\Registry'
+$stamp = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fffffff')
+$backupDir = Join-Path $historyRoot "NVUNLOCK-registry-backup-$stamp"
+$latestFile = Join-Path $historyRoot 'NVUNLOCK-registry-backup-latest.txt'
 
 function Test-Admin {
   $id = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -172,14 +173,34 @@ function Get-RegValue($Path,$Name) {
 }
 
 function Backup-Entries($entries) {
-  New-Item -ItemType Directory -Force $backupDir | Out-Null
+  foreach ($part in @((Split-Path (Split-Path $historyRoot -Parent) -Parent), (Split-Path $historyRoot -Parent), $historyRoot, $latestFile)) {
+    if ((Test-Path -LiteralPath $part) -and ((Get-Item -LiteralPath $part -Force).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+      throw "Unexpected link in backup path $part"
+    }
+  }
+  New-Item -ItemType Directory -Path $backupDir -ErrorAction Stop | Out-Null
   $rows = foreach ($e in $entries) {
     $old = Get-RegValue $e.Path $e.Name
     [pscustomobject]@{ Path=$e.Path; Name=$e.Name; Type=$e.Type
       Existed = ($null -ne $old); OldValue = $old }
   }
-  $rows | ConvertTo-Json | Set-Content (Join-Path $backupDir 'registry-backup.json')
-  $backupDir | Set-Content $latestFile
+  $rows | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $backupDir 'registry-backup.json') -Encoding UTF8 -ErrorAction Stop
+  $backupDir | Set-Content -LiteralPath $latestFile -Encoding UTF8 -ErrorAction Stop
+  # Retain five completed snapshots. Preserve imported backups and unrelated files.
+  $history = Get-ChildItem -LiteralPath $historyRoot -Directory | Where-Object {
+    $_.Name -match '^NVUNLOCK-registry-backup-\d{8}-\d{6}-\d{7}$' -and
+    !($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and
+    (Test-Path -LiteralPath (Join-Path $_.FullName 'registry-backup.json') -PathType Leaf)
+  }
+  foreach ($old in @($history | Sort-Object Name -Descending | Select-Object -Skip 5)) {
+    if ($old.FullName -eq $backupDir -or $old.FullName -eq (Get-Content -LiteralPath $latestFile -Raw).Trim()) { continue }
+    $files = @(Get-ChildItem -LiteralPath $old.FullName -Force)
+    if ($files.Count -eq 1 -and $files[0].Name -eq 'registry-backup.json' -and
+        !($files[0].Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+      [IO.File]::Delete($files[0].FullName)
+      [IO.Directory]::Delete($old.FullName)
+    }
+  }
   Write-Host "Backup: $backupDir"
 }
 

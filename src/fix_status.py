@@ -54,7 +54,7 @@ def registry_status(state, actual):
 
 def preflight_steps(state):
     """Execution before first start, in order."""
-    steps = ["1. Backup E:/D: Config + Registry on desktop",
+    steps = ["1. Backup E:/D: Config + Registry in app data",
              "2. Windows-Features/Applying Registry Mods (Game Mode, HAGS, MMCSS, RTD3)",
              "3. Download OS-Mod packages/check (Green Curve, Profile Inspector, LACT...)",
              "4. Check stick partitions according to plan, format only with warnings+Confirmations",
@@ -68,7 +68,7 @@ def format_warnings(size_gib, bus="USB", removable=True, is_ssd=False):
         return {"allowed": False, "confirmations": 0,
                 "warnings": ["STOP: No removable USB drive. formatting blocked."]}
     warns = [f"WARNING: Drive {size_gib} GiB is formatted, ALL data on it is lost.",
-             "Check backup on desktop beforehand. Wrong drive = Data loss."]
+             "Check backup in app data beforehand. Wrong drive = Data loss."]
     n = 2
     if size_gib >= 64:
         n = 3; warns.append("GREAT drive (>=64 GiB): Is this really the stick and not an SSD/Disk?")
