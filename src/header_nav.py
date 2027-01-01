@@ -13,7 +13,7 @@ from tkinter import ttk
 NAV_GROUPS = (
     ("Mods", (
         ("app_mods", "GPU app mods", "Build per-application GPU profiles for this device or another system."),
-        ("library", "GPU mod library", "Search 500 external mods, fixes, settings and tutorials."),
+        ("library", "GPU mod library", "Plan GPU tools, application settings and BIOS tutorials for this PC or an SSH target."),
         ("overview", "Overview of Win/Linux",
          "All mods at a glance: What runs on Windows, what runs on Linux, what runs before OS launch."),
         ("nahimic_windows", "Nahimic / Windows",

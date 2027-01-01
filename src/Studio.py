@@ -56,7 +56,7 @@ def _ensure_admin():
 def main(smoke=False):
     if not smoke and not _ensure_admin():return
     root=tk.Tk()
-    root.title(tr('NVUNLOCKwVENTOY  ·  Studio | GPU mods + voice preview'))
+    root.title(tr('NVUNLOCKwVENTOY  ·  Studio | GPU mod installer + SSH'))
     from look import theme
     theme(root)
     root.minsize(820,540);root.geometry(f"{min(1140,root.winfo_screenwidth()-80)}x{min(740,root.winfo_screenheight()-120)}")  # fits without full screen, scroll pages

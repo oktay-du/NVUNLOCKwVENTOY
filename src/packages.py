@@ -8,8 +8,8 @@ RULES={
  ('present','W'):('GameTechDev/PresentMon',r'PresentMon-[0-9.]+-x64\.exe'),
  ('memtest','W'):('GpuZelenograd/memtest_vulkan',r'memtest_vulkan-[\w.-]+\.exe'),
  ('memtest','L'):('GpuZelenograd/memtest_vulkan',r'memtest_vulkan-[\w.-]+_DesktopLinux_X86_64\.tar\.xz')}
-def verify(dest,wanted,size,stream):
-    if (wanted and not re.fullmatch(r'sha256:[a-f0-9]{64}',wanted)) or not 0<size<=64000000:raise ValueError('Invalid digest or size')
+def verify(dest,wanted,size,stream,*,limit=64000000):
+    if (wanted and not re.fullmatch(r'sha256:[a-f0-9]{64}',wanted)) or not 0<size<=limit:raise ValueError('Invalid digest or size')
     h=hashlib.sha256()
     with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as out:
         try:

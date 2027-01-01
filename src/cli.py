@@ -29,13 +29,20 @@ def parser():
         cmd.add_argument("--sub", default="", help="Eight-digit hexadecimal subsystem ID")
 
     command("list", "List mods, supported platforms and default states.")
-    import mod_library
+    import mod_library, library_plan
+    preview = command("mod-plan", "Preview ordered library IDs and app presets. Nothing is installed.")
+    preview.add_argument("selection")
+    preview.add_argument("--vendor",choices=mod_library.VENDORS,required=True)
+    preview.add_argument("--system",choices=library_plan.SYSTEMS,required=True)
+    preview.add_argument("--generation",default="Unknown")
+    preview.add_argument("--mode",choices=library_plan.MODES,default="fill")
     library = command("mod-library", "Search external GPU references offline. No installations.")
     library.add_argument("query", nargs="?", default="")
     for field, choices in mod_library.FILTERS.items():
         library.add_argument("--"+field, choices=choices)
     library.add_argument("--limit",type=int,default=20)
     library.add_argument("--offset",type=int,default=0)
+    library.add_argument("--installable",action="store_true",help="Only include entries with installation components")
     app = command("gpu-mods", "List or combine per-application GPU mods. Preview unless --export is given.")
     app.add_argument("--vendor", default="Other")
     app.add_argument("--generation", default="Unknown")
@@ -82,14 +89,19 @@ def parser():
     gpu_compare.add_argument("after")
     from headless import ACTIONS
     local = command("manage", "Open the target maintenance menu in this terminal without Studio.")
-    local.add_argument("--action", choices=ACTIONS)
+    def maintenance_args(parser):
+        parser.add_argument("--action",choices=ACTIONS)
+        parser.add_argument("--selection",help="Ordered comma-separated IDs for --action install")
+        parser.add_argument("--mode",choices=library_plan.MODES,default="fill")
+        parser.add_argument("--hold",action="store_true",help=argparse.SUPPRESS)
+    maintenance_args(local)
     for name in ("remote-info", "remote-mcp", "remote-manage"):
         remote = command(name, "Open an interactive maintenance terminal on a verified SSH host. The target CLI must be on PATH." if name=="remote-manage" else "Use a verified SSH host for inventory or a remote MCP session.")
         remote.add_argument("host")
         remote.add_argument("--system", choices=("Windows", "Linux"), required=True)
         remote.add_argument("--fleet", action="store_true")
         if name == "remote-manage":
-            remote.add_argument("--action",choices=ACTIONS)
+            maintenance_args(remote)
             remote.add_argument("--tmux",action="store_true",help="Attach or resume a Linux tmux menu")
         if name == "remote-info":
             remote.add_argument("--diagnose", action="store_true")
@@ -129,9 +141,15 @@ def main(argv=None):
     if a.cmd in ("manage","remote-manage"):
         import headless, remote_pc, subprocess
         try:
+            if a.selection is not None and a.action!="install":
+                raise ValueError("--selection requires --action install")
             if a.cmd=="manage":
-                return headless.main(a.action)
-            return subprocess.call(remote_pc.manage_command(a.host,a.system,a.fleet,a.action,a.tmux))
+                result=headless.main(a.action,a.selection,a.mode)
+            else:
+                result=subprocess.call(remote_pc.manage_command(a.host,a.system,a.fleet,a.action,a.tmux,a.selection,a.mode))
+            if a.hold and sys.stdin.isatty():
+                input("Press Enter to close.")
+            return result
         except (ValueError,OSError,subprocess.SubprocessError) as exc:
             p.error(str(exc))
     if a.cmd in ("remote-info","remote-mcp","gpu-compare","diagnose"):
@@ -154,10 +172,17 @@ def main(argv=None):
             return 0
         except (OSError, ValueError, subprocess.SubprocessError, RecursionError) as exc:
             p.error(str(exc))
+    if a.cmd=="mod-plan":
+        import json,library_plan
+        try:
+            print(json.dumps(library_plan.plan(a.selection,a.system,a.vendor,a.generation,a.mode),indent=2))
+        except ValueError as exc:
+            p.error(str(exc))
+        return 0
     if a.cmd == "mod-library":
         import json, mod_library
         try:
-            result = mod_library.search(a.query,a.vendor,a.kind,a.risk,a.system,a.offset,a.limit)
+            result = mod_library.search(a.query,a.vendor,a.kind,a.risk,a.system,a.offset,a.limit,a.installable)
         except (OSError,ValueError) as exc:
             p.error(str(exc))
         print(json.dumps(result,indent=2))

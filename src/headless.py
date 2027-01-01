@@ -30,6 +30,7 @@ ACTIONS = (
     "registry",
     "scripts",
     "history",
+    "install",
 )
 
 
@@ -198,17 +199,19 @@ def history():
     print("A job left in 'started' may have lost its connection. Never retry without checking.")
 
 
-def registry():
+def registry(values=None, *, preview=False, parent=None, expected=None):
     if not WIN:
         raise ValueError("Registry presets require Windows")
     from studio_control import REGISTRY
     from mod_steps import RISK
 
-    values = choose_ordered(
+    values = values or choose_ordered(
         "Registry presets for this SSH account and PC",
         list(REGISTRY),
         lambda name: name + ("  [risk]" if name in RISK else ""),
     )
+    if not all(v in REGISTRY for v in values):
+        raise ValueError("Unknown registry preset")
     if any(key not in ("GameMode", "RebarCheck") for key in values):
         require_admin()
     tool = catalog.ROOT / "Apply-RegistryMods.ps1"
@@ -225,7 +228,16 @@ def registry():
     risky = bool(set(values).intersection(RISK))
     if risky:
         cmd.append("-RiskyConfirmed")
+    if parent is not None:
+        if expected!=fingerprint:
+            raise ValueError("Registry script changed")
+        if risky and input("Type RISK "+values[0]+" to apply this preset: ")!="RISK "+values[0]:
+            raise Cancelled
+        run(cmd+["-LogFile",parent/("registry-"+values[0]+".log")])
+        return
     run(cmd + ["-WhatIf"])
+    if preview:
+        return fingerprint
     with approved(
         "registry",
         {"presets": values, "risky": risky, "backup": "Target user Desktop"},
@@ -358,7 +370,7 @@ def mods():
         install_mods(folder, plan, job)
 
 
-def dispatch(action):
+def dispatch(action,selection=None,mode="fill"):
     if action == "inventory":
         print(json.dumps(catalog.detect(), indent=2))
         import headless_media
@@ -386,6 +398,9 @@ def dispatch(action):
         mods()
     elif action == "scripts":
         scripts()
+    elif action=="install":
+        import library_install
+        library_install.menu(selection,mode)
     elif action == "library":
         import mod_library
 
@@ -408,7 +423,7 @@ def dispatch(action):
         raise ValueError("Unsupported operation")
 
 
-def main(action=None):
+def main(action=None,selection=None,mode="fill"):
     if not sys.stdin.isatty() or not sys.stdout.isatty():
         raise ValueError(
             "Open a terminal or connect with remote-manage. Piped confirmations are disabled."
@@ -419,7 +434,7 @@ def main(action=None):
             available = [a for a in ACTIONS if WIN or a != "registry"]
             selected = action or pick("Target maintenance", available)
             try:
-                dispatch(selected)
+                dispatch(selected,selection,mode)
             except Cancelled:
                 print("Cancelled")
                 if action:

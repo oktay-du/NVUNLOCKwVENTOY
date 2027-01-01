@@ -86,8 +86,8 @@ def open_dialog(parent):
                     raise ValueError("Enter the Windows hostname or IP address without a user name.")
                 subprocess.Popen([remote.system("mstsc.exe"), "/v:"+target])
                 return
-            if action in ("manage","resume"):
-                cmd = remote.manage_command(target,os_name,use_fleet,persist=action=="resume")
+            if action in ("manage","resume","install"):
+                cmd = remote.manage_command(target,os_name,use_fleet,persist=action=="resume",action="install" if action=="install" else None)
                 if remote.WIN:
                     subprocess.Popen(cmd,creationflags=subprocess.CREATE_NEW_CONSOLE)
                 else:
@@ -132,7 +132,7 @@ def open_dialog(parent):
     management.pack(fill="x",pady=(0,10))
     ttk.Button(management,text=tr("Manage via SSH"),command=lambda:launch("manage")).pack(side="left")
     ttk.Button(management,text=tr("Linux tmux · open or resume"),command=lambda:launch("resume")).pack(side="left",padx=6)
-    ttk.Label(management,text=tr("Partitions · VBIOS · mods · registry · scripts")).pack(side="left")
+    ttk.Button(management,text=tr("Install library mods"),command=lambda:launch("install")).pack(side="left")
 
     def compare():
         try:

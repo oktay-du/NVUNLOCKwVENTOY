@@ -9,7 +9,7 @@ import mod_library as library
 
 
 def test_catalog():
-    rows = library.entries()
+    rows = library.entries()[:500]
     assert Counter(row["vendor"] for row in rows) == {"AMD": 200, "NVIDIA": 200, "Intel": 100}
     assert Counter(row["kind"] for row in rows) == {
         "Config": 172,
@@ -18,6 +18,8 @@ def test_catalog():
         "Fix": 47,
     }
     assert len({row["id"] for row in rows}) == 500
+    rows = library.entries()
+    assert len(rows) == 508
     assert {row["id"] for row in rows} == library.translations().keys()
     for row in rows:
         assert all(row[k] for k in ("scope", "title", "effect"))
@@ -26,7 +28,7 @@ def test_catalog():
         assert set(row["related"]) == {
             other["id"] for other in rows if other["url"] == row["url"]
         } - {row["id"]}
-    assert library.search()["sources"] == 443
+    assert library.search()["sources"] == 446
     assert (
         library.matches("amd-008", language="de")[0]["effect"]
         != library.matches("amd-008")[0]["effect"]

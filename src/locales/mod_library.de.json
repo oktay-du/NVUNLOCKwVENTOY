@@ -1037,12 +1037,14 @@
   "amd-008": {
     "title": "Polaris BIOS Editor",
     "effect": "VBIOS-Timings, Power, Takte, One-Click Timing Patch, RX 580 2048SP",
-    "scope": "Windows/Linux Mono, RX 460-590"
+    "scope": "Windows/Linux Mono, RX 460-590",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Unter Linux den Editor im grafischen Desktop mit mono PolarisBiosEditor.exe öffnen. Mit OPEN BIOS die Kopie laden und die VRAM-Angaben mit den Speicherchips vergleichen. Die Zeilen für jeden Speichertyp dokumentieren. ONE CLICK TIMING PATCH nur bei eindeutig erkanntem Speicher verwenden. Jede Änderung prüfen und über SAVE AS als timing-test.rom speichern. Das Profil kann instabil sein. Keine Timings von anderen Karten übernehmen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
   },
   "amd-009": {
     "title": "Polaris BIOS Editor Releases",
     "effect": "Fertige PBE-Builds fuer RX400/500 VBIOS-Mods",
-    "scope": "Windows, RX400/500"
+    "scope": "Windows, RX400/500",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Unter Linux den Editor im grafischen Desktop mit mono PolarisBiosEditor.exe öffnen. Mit OPEN BIOS die Kopie laden und die VRAM-Angaben mit den Speicherchips vergleichen. Die Zeilen für jeden Speichertyp dokumentieren. ONE CLICK TIMING PATCH nur bei eindeutig erkanntem Speicher verwenden. Jede Änderung prüfen und über SAVE AS als timing-test.rom speichern. Das Profil kann instabil sein. Keine Timings von anderen Karten übernehmen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
   },
   "amd-010": {
     "title": "AMD Memory Tweak (amdmemtweak)",
@@ -2498,5 +2500,45 @@
     "title": "Custom Resolution Utility (CRU)",
     "effect": "EDID-Override, Custom-Aufloesung/Refresh fuer Intel-iGPU/Arc-Displays",
     "scope": "Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "bios-001": {
+    "title": "Polaris-Timingtest",
+    "effect": "Speicher-Timings vor und nach dem Anwenden einer Vorlage vergleichen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Unter Linux den Editor im grafischen Desktop mit mono PolarisBiosEditor.exe öffnen. Mit OPEN BIOS die Kopie laden und die VRAM-Angaben mit den Speicherchips vergleichen. Die Zeilen für jeden Speichertyp dokumentieren. ONE CLICK TIMING PATCH nur bei eindeutig erkanntem Speicher verwenden. Jede Änderung prüfen und über SAVE AS als timing-test.rom speichern. Das Profil kann instabil sein. Keine Timings von anderen Karten übernehmen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-002": {
+    "title": "Polaris-Lüfterprofil",
+    "effect": "Nur die Lüftertabelle einer Kopie bearbeiten.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Unter Linux den Editor im grafischen Desktop mit mono PolarisBiosEditor.exe öffnen. Mit OPEN BIOS die Kopie laden und die VRAM-Angaben mit den Speicherchips vergleichen. Die FAN-Tabelle mit Einheiten notieren. Nur einen unterstützten Lüfterwert innerhalb der dokumentierten Grenzen ändern. Temperaturgrenzen, Stromversorgung und Spannung unverändert lassen. Mit APPLY CHG übernehmen und über SAVE AS in fan-test.rom sichern. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-003": {
+    "title": "Polaris-Originaltimings wiederherstellen",
+    "effect": "Mining-Timings mit der Originaldatei derselben Karte zurücksetzen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Unter Linux den Editor im grafischen Desktop mit mono PolarisBiosEditor.exe öffnen. Mit OPEN BIOS die Kopie laden und die VRAM-Angaben mit den Speicherchips vergleichen. Das zugehörige Original separat öffnen. Nur veränderte Timing Strap-Werte der gleichen Speicherkennung, Indexnummer und Taktstufe aus dem Original wiederherstellen. Jede Zeile mit APPLY CHG übernehmen, dann SAVE AS wählen und restored-timings.rom speichern. Ohne Original abbrechen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-004": {
+    "title": "BIOS-Reader für Hawaii und Bonaire",
+    "effect": "GCN2-Profile vergleichen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Die Kopie in HawaiiBiosReader öffnen. Chipfamilie bestätigen, Takt- und Spannungstabellen mit dem Original dieser Platine vergleichen. Unterschiede protokollieren und nur die gewünschte Tabelle in einer separaten Datei bearbeiten. Vor einer späteren Wiederherstellung Software-Übertaktung zurücksetzen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-005": {
+    "title": "AtomBIOS-Tabellen in YAABE",
+    "effect": "Versionen von PowerPlay und Speichertabellen prüfen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Kopie in YAABE öffnen, AtomBIOS-Datentabellen aufklappen. Version der PowerPlay-Tabelle und Speicheraufbau mit dem Original vergleichen. Felddefinitionen in den zugehörigen atom-Headern prüfen. Unbekannte Revisionen unverändert lassen. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-006": {
+    "title": "Vix-Editor · Lüfterprofil",
+    "effect": "Lüfterkurve in einer Kopie ändern und Leistungsgrenzen beibehalten.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Lüfterkanäle und Stillstandsschwelle prüfen. Eine unterstützte Lüfterkurve bearbeiten, Endpunkte und Temperaturschutz beibehalten und als fans-test.rom speichern. Geänderte NVIDIA-Dateien sind kein signierter Ersatz für das Original. Nicht auf die Karte schreiben. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-007": {
+    "title": "Vix-Editor · Speicherbericht",
+    "effect": "Speicher und Taktbereiche vergleichen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Im Speicherbereich die Konfiguration und Taktbereiche beider Dateien vergleichen. Unter Linux gibt nvbios memory card.rom einen Bericht aus. Unbekannte Werte unverändert lassen. Geänderte NVIDIA-Dateien sind kein signierter Ersatz für das Original. Nicht auf die Karte schreiben. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
+  },
+  "bios-008": {
+    "title": "Vix-Editor · Teilimport",
+    "effect": "Nur einen geprüften Abschnitt in eine neue Testkopie übernehmen.",
+    "guide": "Sichere das Original dieser Karte zusätzlich auf einem anderen Datenträger. Prüfe Platinenrevision, PCI-Subsystem, Speicherhersteller und Kapazität. Arbeite nur mit einer Kopie. Mit einer Originalkopie beginnen. Über Import from ROM eine frühere Kopie derselben Karte auswählen und nur den Lüfterbereich übertragen. Änderungen und Stillstandsschwelle prüfen. Leistungs-, Strom- und Spannungsgrenzen beibehalten. Geänderte NVIDIA-Dateien sind kein signierter Ersatz für das Original. Nicht auf die Karte schreiben. Die neue Datei erneut öffnen und mit dem Original vergleichen. Bei unerwarteten Abweichungen abbrechen. Dieser Ablauf flasht die Karte nicht."
   }
 }

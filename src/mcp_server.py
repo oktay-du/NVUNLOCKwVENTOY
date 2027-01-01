@@ -76,8 +76,12 @@ TEXT = {"type": "string", "minLength": 1, "maxLength": 32000}
 TOOLS += [
     tool("gpu_compare", "Compare baseline and candidate measurement JSON strings without accessing files.",
          {"before":TEXT, "after":TEXT}, ["before","after"]),
-    tool("mod_library","Search offline GPU references. External sources are unverified. No installation.",
-         {"query":{"type":"string","maxLength":256},
+    tool("mod_plan","Preview package order, exclusions and merged application settings. Read only.",
+         {"selection":{"type":"string","maxLength":1024},"vendor":{"type":"string","enum":list(mod_library.VENDORS)},
+          "generation":{"type":"string"},"system":{"type":"string","enum":["Windows","Linux"]},
+          "mode":{"type":"string","enum":["fill","chain"]}},("selection","system","vendor")),
+    tool("mod_library","Search offline GPU references and available installation components. Read only.",
+         {"installable":{"type":"boolean"},"query":{"type":"string","maxLength":256},
           **{key:{"type":"string","enum":list(values)} for key,values in mod_library.FILTERS.items()},
           "offset":{"type":"integer","minimum":0,"maximum":10000},
           "limit":{"type":"integer","minimum":1,"maximum":50}}),
@@ -146,6 +150,9 @@ def call(name, args):
     if name == "gpu_compare":
         import gpu_bench
         return gpu_bench.compare(**args)
+    if name=="mod_plan":
+        import library_plan
+        return library_plan.plan(**args)
     if name == "mod_library":
         return mod_library.search(**args)
     if name == "gpu_mods":

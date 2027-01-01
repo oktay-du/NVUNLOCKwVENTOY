@@ -6,12 +6,14 @@ from functools import lru_cache
 from urllib.parse import urlsplit
 
 from catalog import ROOT
+from library_bios import EXTRA_ROWS, GUIDES
+from library_plan import options
 
 VENDORS = ("NVIDIA", "AMD", "Intel")
 KINDS = ("Mod", "Config", "Fix", "Tutorial")
 RISKS = ("low", "medium", "high")
 SYSTEMS = ("Windows", "Linux", "macOS", "UEFI", "FreeBSD", "SteamOS", "Proxmox", "HiveOS")
-NOTICE = "External references. Verify device support, risk and license with the provider. No automatic installation."
+NOTICE = "Review components before installation. Installing a tool does not apply its tutorial, change firmware or guarantee compatibility."
 FILTERS = {"vendor": VENDORS, "kind": KINDS, "risk": RISKS, "system": SYSTEMS}
 
 
@@ -32,11 +34,17 @@ def checked_url(url):
 @lru_cache(maxsize=1)
 def entries():
     items = json.loads((ROOT / "mod_library.json").read_bytes())
+    items.extend(EXTRA_ROWS)
     sources = {}
     for item in items:
         sources.setdefault(checked_url(item["url"]), []).append(item["id"])
     return tuple(
-        {**item, "related": [key for key in sources[item["url"]] if key != item["id"]]}
+        {
+            **item,
+            "install": options(item["id"]),
+            "guide": GUIDES.get(item["id"], ""),
+            "related": [key for key in sources[item["url"]] if key != item["id"]],
+        }
         for item in items
     )
 
@@ -91,7 +99,9 @@ def matches(query="", vendor=None, kind=None, risk=None, system=None, *, languag
     return result
 
 
-def search(query="", vendor=None, kind=None, risk=None, system=None, offset=0, limit=20):
+def search(
+    query="", vendor=None, kind=None, risk=None, system=None, offset=0, limit=20, installable=False
+):
     if (
         type(limit) != int
         or not 1 <= limit <= 50
@@ -100,6 +110,10 @@ def search(query="", vendor=None, kind=None, risk=None, system=None, offset=0, l
     ):
         raise ValueError("Use a non-negative offset up to 10000 and a limit of 1 to 50")
     rows = matches(query, vendor, kind, risk, system)
+    if type(installable) is not bool:
+        raise ValueError("installable must be a boolean")
+    if installable:
+        rows = [r for r in rows if (system in r["install"] if system else r["install"])]
     end = offset + limit
     return {
         "notice": NOTICE,

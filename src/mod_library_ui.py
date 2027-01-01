@@ -3,6 +3,9 @@
 import tkinter as tk
 from tkinter import ttk
 import webbrowser
+import sys
+import library_queue
+from tkinter import messagebox
 
 import mod_library as library
 import ui_language
@@ -10,12 +13,13 @@ from ui_language import tr
 
 
 def open_dialog(root):
+    queue = []
     win = tk.Toplevel(root)
     win.title(tr("GPU mod library"))
     win.geometry(
         f"{min(1060, root.winfo_screenwidth() - 48)}x{min(710, root.winfo_screenheight() - 96)}"
     )
-    win.minsize(720, 490)
+    win.minsize(800, 540)
     win.bind("<Escape>", lambda _: win.destroy())
     body = ttk.Frame(win, padding=14)
     body.pack(fill="both", expand=True)
@@ -39,12 +43,16 @@ def open_dialog(root):
         box.current(0)
         box.grid(row=1, column=i, padx=4)
         boxes[key] = box
+    installable = tk.BooleanVar(win)
+    ttk.Checkbutton(
+        header, text=tr("Installable only"), variable=installable, command=lambda: refresh()
+    ).pack(side="left", padx=16)
     footer = ttk.Frame(body)
     footer.pack(side="bottom", fill="x")
     ttk.Label(footer, text=tr(library.NOTICE), wraplength=675).pack(anchor="w", pady=6)
     detail = tk.Text(
         footer,
-        height=6,
+        height=7,
         wrap="word",
         background="#101b25",
         foreground="#e0f4fb",
@@ -60,9 +68,9 @@ def open_dialog(root):
     actions.pack(fill="x", pady=(9, 0))
     grid = ttk.Frame(body)
     grid.pack(fill="both", expand=True)
-    keys = ("id", "vendor", "title", "kind", "risk", "scope")
+    keys = ("id", "vendor", "title", "kind", "risk", "install", "scope")
     table = ttk.Treeview(grid, columns=keys, show="headings", selectmode="browse", height=6)
-    for key, width in zip(keys, (82, 80, 305, 80, 77, 289), strict=True):
+    for key, width in zip(keys, (82, 80, 265, 80, 77, 116, 235), strict=True):
         table.heading(key, text=tr("ID" if key == "id" else key.title()), anchor="w")
         table.column(key, width=width, minwidth=68, stretch=key in ("scope", "title"))
     scroll = ttk.Scrollbar(grid, orient="vertical", command=table.yview)
@@ -84,6 +92,22 @@ def open_dialog(root):
             text = f"{row['title']}   ·   {row['risk'].upper()}\n{row['effect']}\n{row['scope']}\n{row['url']}"
             if row["related"]:
                 text += "\n" + tr("Same source") + "   " + ", ".join(row["related"])
+            for platform, steps in row["install"].items():
+                text += "\n" + platform + "   " + " · ".join(steps)
+            if not row["install"]:
+                text += "\n" + tr("Manual guide only")
+            if row["guide"]:
+                text += "\n\n" + row["guide"]
+        methods = (
+            {x.split("/")[0] for group in row["install"].values() for x in group} if row else set()
+        )
+        choices = ["all"]
+        if "profile" in methods and len(methods) > 1:
+            choices += ["profile", "package"]
+        part.configure(values=choices)
+        part.current(0)
+        add_button.configure(state="normal" if methods else "disabled")
+        guide_button.configure(state="normal" if row and row["guide"] else "disabled")
         detail.configure(state="normal")
         detail.delete("1.0", "end")
         detail.insert("1.0", text)
@@ -106,12 +130,22 @@ def open_dialog(root):
             if len(query.get()) <= 256
             else []
         )
+        if installable.get():
+            results = [
+                r
+                for r in results
+                if (filters["system"] in r["install"] if "system" in filters else r["install"])
+            ]
         rows.clear()
         table.delete(*table.get_children())
         for row in results:
             rows[row["id"]] = row
             table.insert(
-                "", "end", iid=row["id"], values=[row[k] for k in keys], tags=(row["risk"],)
+                "",
+                "end",
+                iid=row["id"],
+                values=[" / ".join(row[k]) or "—" if k == "install" else row[k] for k in keys],
+                tags=(row["risk"],),
             )
         count.set(
             f"{len(rows)} / {len(library.entries())}    ·    {len({r['url'] for r in results})} "
@@ -127,6 +161,7 @@ def open_dialog(root):
     def reset():
         for box in boxes.values():
             box.current(0)
+        installable.set(False)
         query.set("")
         field.focus_set()
 
@@ -136,6 +171,46 @@ def open_dialog(root):
     )
     copy_button.pack(side="left")
     open_button.pack(side="left", padx=8)
+
+    def target_system():
+        value = boxes["system"].get()
+        return (
+            value
+            if value in ("Linux", "Windows")
+            else "Windows"
+            if sys.platform == "win32"
+            else "Linux"
+        )
+
+    def changed():
+        queue_button.configure(text=tr("Queue") + " (" + str(len(queue)) + ")")
+
+    def add():
+        row = selected()
+        if row and row["install"]:
+            token = row["id"] + (":" + part.get() if part.get() != "all" else "")
+            if token not in queue and len(queue) < 40:
+                queue.append(token)
+                changed()
+            else:
+                win.bell()
+
+    def guide():
+        row = selected()
+        if row and row["guide"]:
+            messagebox.showinfo(row["title"], row["guide"], parent=win)
+
+    guide_button = ttk.Button(actions, text=tr("Guide"), command=guide)
+    guide_button.pack(side="left")
+    part = ttk.Combobox(actions, state="readonly", width=8)
+    part.pack(side="left", padx=6)
+    add_button = ttk.Button(actions, text=tr("Add"), command=add)
+    add_button.pack(side="left")
+    queue_button = ttk.Button(
+        actions, command=lambda: library_queue.open_queue(win, queue, changed, target_system())
+    )
+    queue_button.pack(side="left", padx=5)
+    changed()
     ttk.Button(actions, text=tr("Close"), command=win.destroy).pack(side="right")
     ttk.Button(filters, text=tr("Reset"), command=reset).grid(row=1, column=5, padx=(4, 0))
     table.bind("<<TreeviewSelect>>", show)

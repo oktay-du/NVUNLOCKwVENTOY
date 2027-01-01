@@ -22,6 +22,26 @@ The PowerShell wrapper accepts the same arguments when placed beside the Windows
 - **scripts** lists previously reviewed local files in `~/.nvunlock/scripts`. Use UTF-8 PowerShell scripts on Windows and Bash scripts on Linux. Inspect their contents and fingerprint before approval. They run with the account's access rights.
 - **history** shows the latest target-side jobs. Keep `~/.nvunlock/jobs` private. A job record contains the review, status and any related backups. The lock applies to this account. Avoid concurrent operations by other accounts or programs.
 
+## Installing library components
+
+Open **Mods → GPU mod library** and select **Installable only**. Add whole entries or choose the package or profile separately. Open the queue, change priority with the arrows and optionally add app presets. Pick the target OS. Enable SSH and enter an already verified alias for another PC. Choose **Review in terminal**. Studio only sends built-in IDs and the priority mode. The target independently identifies its adapter and asks for approval.
+
+Example commands for the CLI and the PowerShell wrapper:
+
+    nvunlock mod-library Polaris --installable --system Windows
+    nvunlock mod-plan amd-042,amd-044,dxvk-60 --vendor AMD --generation Polaris --system Linux
+    nvunlock remote-manage my-linux-pc --system Linux --action install --selection amd-042:profile,amd-044:profile,dxvk-60 --mode fill
+    nvunlock-cli.exe manage --action install --selection amd-008,bios-001
+
+**Fill** gives earlier settings priority. **Chain** uses the last conflicting setting in the merged profile. The queue keeps unrelated settings, deduplicates packages and selects the first mutually exclusive controller in either mode. Components run in queue order and merged profiles commit last. Review any skipped entries, settings and paths on the target. The MCP tools mod_library and mod_plan provide read-only lookup and planning.
+
+- WinGet and APT use exact named packages. APT needs configured repositories and administrator access for installation. Flatpak uses the target user's existing Flathub remote. Some tools require extra repositories or runtime components. No repositories are added. Python components require a working external Python with venv and binary wheels. They use separate job environments and may need several GiB.
+- Portable applications and SDK components go into the target user's .nvunlock/apps folder. A portable install does not launch the program, inject game files or enable services. The Polaris and Hawaii tool archives use fingerprints recorded from the upstream release assets. The other release binaries use upstream digests. Vendor licenses apply.
+- Profile settings are merged into the selected application folder with backups in the job directory. Use a suitable folder for each application. Launch options are saved as a separate text file. Inspect progress.json after a failed step. Native package installs remain in place until removed with the appropriate package manager.
+- An entry may install a supporting tool only. Check the displayed component names. Editing guides operate on separate offline copies. The editor installation workflow never writes firmware.
+
+For RX 470, 480, 570 and 580 models, look up bios-001 through bios-003 in the library. Windows installs the portable Polaris BIOS Editor. Linux prepares Mono and Windows Forms via APT. Open the editor in a graphical session with mono PolarisBiosEditor.exe. The SSH installer never starts the editor. Use the Guide button to review each procedure before working with ROM copies.
+
 ## GPU firmware
 
 The **bios** workflow requires administrative privileges and exactly one identifiable AMD or NVIDIA display adapter. An Intel integrated GPU may also be present. Multiple vendor-tool indices are ambiguous, so multi-card flashing stays unavailable. No vendor utility, firmware or personal backup is included.

@@ -96,7 +96,7 @@ def endpoint(host, platform, fleet=False, service=False):
     return [*ssh(host, fleet), client, "mcp" if service else "diagnose"]
 
 
-def manage_command(host, platform, fleet=False, action=None, persist=False):
+def manage_command(host, platform, fleet=False, action=None, persist=False, selection=None, mode="fill"):
     from headless import ACTIONS
     if platform not in ("Windows", "Linux") or (action is not None and action not in ACTIONS):
         raise ValueError("Use a fixed maintenance action and platform")
@@ -105,6 +105,12 @@ def manage_command(host, platform, fleet=False, action=None, persist=False):
     target = ["nvunlock-cli.exe" if platform == "Windows" else "nvunlock","manage"]
     if action:
         target += ["--action",action]
+    if selection is not None:
+        from library_plan import parse,MODES
+        if action!="install" or mode not in MODES:
+            raise ValueError("Use the interactive install action")
+        parse(selection)
+        target+=["--selection",selection,"--mode",mode]
     if persist:
         target = ["tmux","new-session","-A","-s","nvunlock-maintenance",*target]
     return [*ssh(host,fleet,interactive=True),*target]
