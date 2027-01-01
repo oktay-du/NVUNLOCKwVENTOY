@@ -12,6 +12,45 @@ Create a bootable Ventoy drive, update an existing USB stick or start once befor
 
 [![NVUNLOCKwVENTOY · Windows](docs/images/studio-0.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/#tour)
 
+## Features
+
+<details>
+<summary>Choose a USB stick, an internal SSD or a one-time boot</summary>
+
+Prepare a new Ventoy stick or an empty second SSD. Both options erase the selected drive. For a single start before Windows, Studio uses a suitable NVONCE partition or 512 MiB of unallocated space immediately after Windows. Booting on physical hardware still needs verification.
+
+</details>
+
+<details>
+<summary>Refresh a compatible stick without repartitioning</summary>
+
+Inspect the drive layout first. Studio can refresh just the boot files or update profiles and packages too. The PowerShell `update` option refreshes NVUNLOCK and SSDiag while keeping Ventoy, partitions and existing profiles.
+
+</details>
+
+<details>
+<summary>Build GPU profiles for individual applications</summary>
+
+Pick the GPU, its generation and the target operating system. You can prepare settings for another PC. Reorder conflicting options to decide which one takes priority, then preview the settings Studio will apply or skip.
+
+</details>
+
+<details>
+<summary>Take tools to another PC and compare boot results</summary>
+
+Browse tools for NVIDIA, AMD and Intel hardware. Some require a manual download from the vendor. Review Windows service status and proposed registry changes or carry scripts on the stick. Compare recorded boot results by computer, GPU, driver and profile.
+
+</details>
+
+<details>
+<summary>CLI, MCP and central AI control across a home network</summary>
+
+Use `nvunlock-cli.exe commands` to list terminal commands. An AI client starts `nvunlock-cli.exe mcp` as a local stdio server to read diagnostics or plan USB operations.
+
+The suite is designed for central AI control across computers. [SharedSetup](https://github.com/oktay-du/SharedSetup) connects supported apps on paired PCs on your home network. NVUNLOCK uses its own local Studio pairing on the computer with the drive. Joining the home network grants no drive permissions. Leave Full control off for planning.
+
+</details>
+
 ## Windows
 
 Run the EXE and review the destination and licenses in SharedSetup. The installer includes the desktop, CLI and MCP server. To update, back up your settings, close the app and run the new EXE.

@@ -12,6 +12,45 @@ Wähle in Studio einen USB-Stick, eine leere zweite SSD oder den einmaligen Star
 
 [![NVUNLOCKwVENTOY · Windows](docs/images/studio-0.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/#tour)
 
+## Funktionen
+
+<details>
+<summary>USB-Stick, interne SSD oder einmaliger Start</summary>
+
+Richte einen neuen Ventoy-Stick oder eine leere zweite SSD ein. Beide Wege löschen den gewählten Datenträger. Für einen einzelnen Start vor Windows verwendet Studio eine geeignete NVONCE-Partition oder 512 MiB nicht zugeordneten Platz direkt hinter Windows. Ein echter Start auf der Zielhardware steht als Test noch aus.
+
+</details>
+
+<details>
+<summary>Bootmenü und Profile auf vorhandenen Sticks aktualisieren</summary>
+
+Prüfe zuerst den Aufbau des Sticks. Auf kompatiblen Medien kannst du nur die Startdateien erneuern oder auch Profile und Pakete aktualisieren. Die PowerShell-Option `update` ersetzt NVUNLOCK und SSDiag und behält Ventoy, die Partitionen und deine Profile bei.
+
+</details>
+
+<details>
+<summary>GPU-Profile für Spiele und andere Programme erstellen</summary>
+
+Wähle Grafikkarte, Generation und Zielsystem. Du kannst Einstellungen für einen anderen PC vorbereiten. Die Reihenfolge bestimmt, welche Option bei einem Konflikt gilt. Die Vorschau zeigt, welche Einstellungen Studio übernimmt oder überspringt.
+
+</details>
+
+<details>
+<summary>Werkzeuge mitnehmen und Startversuche vergleichen</summary>
+
+Der Katalog enthält Werkzeuge für NVIDIA, AMD und Intel. Einige beziehst du direkt beim Hersteller. Prüfe unter Windows den Dienststatus und vorgesehene Registry-Änderungen oder nimm Skripte auf dem Stick mit. Die Diagnose vergleicht protokollierte Starts nach PC, GPU, Treiber und Profil.
+
+</details>
+
+<details>
+<summary>CLI, MCP und zentrale KI-Steuerung im Heimnetz</summary>
+
+Die Kommandozeile zeigt mit `nvunlock-cli.exe commands` die Befehle. Mit `nvunlock-cli.exe mcp` startet ein KI-Client den eigenen MCP-Server über die Standardein- und -ausgabe. Damit kann er beispielsweise Diagnosen lesen und einen USB-Vorgang planen.
+
+Die Apps der Suite sind für den gemeinsamen Betrieb mit zentraler KI-Steuerung ausgelegt. Über [SharedSetup](https://github.com/oktay-du/SharedSetup) kann die KI unterstützte Apps auf gekoppelten PCs im Heimnetz ansprechen. NVUNLOCK nutzt eine eigene lokale Studio-Kopplung auf dem PC mit dem Laufwerk. Eine Heimnetzkopplung allein gibt keinen Schreibzugriff auf den Stick. Für reine Planung bleibt die Vollsteuerung aus.
+
+</details>
+
 ## Windows
 
 Öffne die EXE und bestätige in SharedSetup den Zielordner und die Lizenzen. Für ein Update schließt du die App und öffnest die neue EXE. Desktop, CLI und MCP sind im selben Paket enthalten.
