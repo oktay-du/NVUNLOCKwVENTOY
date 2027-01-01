@@ -1,12 +1,12 @@
 VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(0,78,8,0), prodvers=(0,78,8,0)),
+  ffi=FixedFileInfo(filevers=(0,79,0,0), prodvers=(0,79,0,0)),
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('CompanyName', 'NVUNLOCKwVENTOY'),
     StringStruct('FileDescription', 'NVUNLOCKwVENTOY - nv-uefi-unlocker rc7 + Ventoy USB-Setup'),
-    StringStruct('FileVersion', '0.78.8'),
+    StringStruct('FileVersion', '0.79.0'),
     StringStruct('InternalName', 'NVUNLOCKwVENTOY'),
     StringStruct('OriginalFilename', 'NVUNLOCKwVENTOY.exe'),
     StringStruct('ProductName', 'NVUNLOCKwVENTOY'),
-    StringStruct('ProductVersion', '0.78.8')])]),
+    StringStruct('ProductVersion', '0.79.0')])]),
   VarFileInfo([VarStruct('Translation', [1033, 1200])])]
 )

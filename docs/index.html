@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="verify.js?v=fa4f45adf70e" integrity="sha384-tc7julgoGCbM/M5DzXoFuo/MHX7QwqmYJ6SyrFXA2BqheYdV3MyY5hyCJIYPcUvX" defer></script>
+  <script src="verify.js?v=f59f4145a139" integrity="sha384-Qa9I0M8DO5T2NE5UlevpG5zQ3ifubLO7XQ0VH/Ev1V1kO1G36xSFxApSRK2RJvb6" defer></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer</title>
   <meta name="description" content="NVUNLOCKwVENTOY sets up nv-uefi-unlocker and Ventoy on one USB drive. Key 9 opens experimental GPU BIOS Rescue for a prepared AMD or NVIDIA card.">
@@ -26,12 +26,12 @@
   <main id="top">
     <header>
       <div>
-        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8">Release notes and checksums</a>
-        <small>Windows x64 · v0.78.8 · Experimental</small>
+        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0">Release notes and checksums</a>
+        <small>Windows x64 · v0.79.0 · Experimental</small>
         <h1>NVUNLOCK and Ventoy on one USB drive.</h1>
         <p>Studio sets up nv-uefi-unlocker for your NVIDIA GPU. One Ventoy menu gives you Windows with or without NVUNLOCK, plus your ISOs.</p>
         <p class="rescue-link">No picture after a bad flash? On a prepared drive, <kbd>9</kbd> opens <a href="#rescue">GPU BIOS Rescue</a> to help restore your card’s original firmware.</p>
-        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip">Download for Windows ↓</a><a class="secondary" href="#walkthrough">View the app tour</a></div>
+        <div class="links"><a class="cta" href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip">Download for Windows ↓</a><a class="secondary" href="#walkthrough">View the app tour</a></div>
       </div>
       <figure>
         <a href="images/studio-0.png"><img fetchpriority="high" width="1140" height="740" src="images/studio-0.png" alt="Studio showing GPU selection, profiles and drive options. Open full size."></a>
@@ -65,7 +65,7 @@
       <aside id="rescue">
         <h3>No picture after a GPU BIOS flash?</h3>
         <p>On a prepared drive, <kbd>9</kbd> in the Ventoy F6 menu opens the WinPE recovery environment. The original AMD or NVIDIA BIOS and matching flash utility must be on the drive before the failure. Opening the menu never starts a flash.</p>
-        <p><strong>Speech preview in the source build.</strong> WinPE asks “Do you see an image? If no, press 9 again.” On systems with working audio, a second <kbd>9</kbd> keeps spoken guidance on. Any other key at that question stops speech immediately, without Enter. Version 0.78.8 has beeps only. The voice guide cannot read a third-party flasher’s prompts.</p>
+        <p><strong>Optional spoken guidance.</strong> WinPE asks “Do you see an image? If no, press 9 again.” On systems with working audio, a second <kbd>9</kbd> keeps spoken guidance on. Any other key at that question stops speech immediately, without Enter. Version 0.78.8 has beeps only. The voice guide cannot read a third-party flasher’s prompts.</p>
         <p>Recovery requires a bootable PC and a detectable, uniquely identified GPU. The utility may still prompt for input. If you cannot verify the target or prompt, stop. Physical recovery is unverified. <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/RECOVERY.md">Read the recovery guide ↗</a></p>
       </aside>
     </section>
@@ -108,23 +108,23 @@
       <h2>Choose your download</h2>
       <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY#readme">Read the setup guide</a> before using Studio. For a first check, run the CLI with <code>capabilities</code>. Studio requests administrator access. A new USB installation deletes every partition. Keep a verified backup and a separate way to boot Windows.</p>
       <ul>
-        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
-        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
-        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
-        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
-        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/NVUNLOCKwVENTOY-0.78.8-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
+        <li><strong>Windows x64</strong><span>Studio, CLI, PowerShell launcher and Python runtime</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip" aria-label="Download ZIP for Windows x64">Download ZIP</a></li>
+        <li><strong>Studio only</strong><span>Unsigned Windows app with embedded Python</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-x64.exe" aria-label="Download EXE for Studio only">Download EXE</a></li>
+        <li><strong>Linux</strong><span>CLI and MCP for Debian or Ubuntu with Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0.deb" aria-label="Download DEB for Linux">Download DEB</a></li>
+        <li><strong>Other Linux systems</strong><span>Portable CLI and MCP with system Python 3.11+</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Linux.tar.gz" aria-label="Download tar.gz for Other Linux systems">Download tar.gz</a></li>
+        <li><strong>PowerShell</strong><span>Launcher and source for Python 3.11+ and PowerShell 7</span><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-PowerShell.zip" aria-label="Download ZIP for PowerShell">Download ZIP</a></li>
       </ul>
       <p><a href="#verify">Check a downloaded file in your browser ↓</a></p>
       <p>Optional Linux maintenance and UEFI test images are separate developer builds. The public downloads omit these images, GPU firmware, drivers and third-party boot tools. Physical boot and firmware recovery remain unverified. Each third-party download is subject to its provider’s license.</p>
-      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
+      <p><a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0">Release notes</a> · <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/docs/JARVIS.md">Jarvis and MCP</a></p>
     </section>
     <section id="verify" aria-labelledby="verify-title">
       <div>
-        <small class="eyebrow">Local check · <span id="verification-version">v0.78.8</span></small>
+        <small class="eyebrow">Local check · <span id="verification-version">v0.79.0</span></small>
         <h2 id="verify-title">Verify your download</h2>
         <p>Select a release file before extracting or running it. The check happens in your browser. Your file stays on this device.</p>
         <p class="fine">A match confirms that the bytes agree with the published release. It cannot certify the publisher or guarantee compatibility with your PC.</p>
-        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/SHA256SUMS.txt">Compare checksums manually</a>
+        <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/SHA256SUMS.txt">Compare checksums manually</a>
       </div>
       <div class="check-panel">
         <label class="file-button">
@@ -137,15 +137,15 @@
     </section>
     <section class="results" aria-labelledby="results-title">
       <h2 id="results-title">What we tested</h2>
-      <p>Windows and Ubuntu passed the release tests with Python 3.11 and 3.14. Both Linux packages and the Windows and PowerShell launchers exposed all 26 MCP tools.</p>
-      <p>In QEMU, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
-      <p>In a separate Linux VM test, we shrank a synthetic NTFS image from 160 to 112 MiB, moved its contents 48 MiB forward in the same file and verified the data after remounting read-only. This isolated test does not establish that a real partition migration will succeed.</p>
-      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.78.8">View the release checks on GitHub ↗</a>
+      <p>On Windows, 561 tests passed with 10 subtests. The Windows CLI and the extracted Debian package both listed 30 commands. No physical boot or firmware recovery test was performed for this build.</p>
+      <p>In earlier QEMU checks, the direct FAT32 and NTFS image paths each reached a simulated Windows entry twice. The virtual Windows EFI partition and GPT stayed unchanged. These tests used separate lab images. They did not run Windows, flash a GPU or measure hardware performance.</p>
+      <p>In an earlier Linux VM test, we shrank a synthetic NTFS image from 160 to 112 MiB, moved its contents 48 MiB forward in the same file and verified the data after remounting read-only. This isolated test does not establish that a real partition migration will succeed.</p>
+      <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/actions?query=branch%3Av0.79.0">View the release checks on GitHub ↗</a>
     </section>
   </main>
   <footer>
     <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a>
-    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.78.8/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/THIRD-PARTY-NOTICES.txt">Third-party notices</a>
     <a href="https://github.com/oktay-du/NVUNLOCKwVENTOY/security/policy">Report a security issue</a>
   </footer>
 </body>

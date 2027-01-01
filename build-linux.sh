@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="nvunlock-") as temp:
     shutil.copyfile("src/Remote-maintenance.md",doc/"Remote-maintenance.md")
     (base/"DEBIAN").mkdir()
     (base/"DEBIAN/control").write_text("""Package: nvunlockwventoy
-Version: 0.78.8
+Version: 0.79.0
 Architecture: all
 Maintainer: NVUNLOCKwVENTOY
 Depends: python3 (>= 3.11)

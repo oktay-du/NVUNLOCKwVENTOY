@@ -14,5 +14,5 @@ class T(unittest.TestCase):
   self.assertNotIn('Remove-Item $oldTest',t); self.assertIn("'Install-SettingsUI.ps1'",t)
   self.assertIn('Incomplete package',t)
  def test_version(self):
-  self.assertIn('version="0.78.8"',(R.parent / 'pyproject.toml').read_text(encoding='utf-8'))
+  self.assertIn('version="0.79.0"',(R.parent / 'pyproject.toml').read_text(encoding='utf-8'))
 if __name__=='__main__': unittest.main()

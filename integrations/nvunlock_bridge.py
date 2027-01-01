@@ -120,10 +120,10 @@ def close_all():
 
 atexit.register(close_all)
 ALIASES = {
-    "pair": ("studio_pair", {}), "pair": ("studio_pair", {}),
+    "pair": ("studio_pair", {}), "koppeln": ("studio_pair", {}),
     "status": ("studio_status", {}), "disconnect": ("studio_disconnect", {}),
-    "disconnect": ("studio_disconnect", {}), "check": ("studio_usb", {"operation": "check"}),
-    "check": ("studio_usb", {"operation": "check"}),
+    "trennen": ("studio_disconnect", {}), "check": ("studio_usb", {"operation": "check"}),
+    "prüfen": ("studio_usb", {"operation": "check"}),
 }
 
 
@@ -132,7 +132,7 @@ def chat(message, session, ask, locked=False):
     if not session:
         raise ValueError("A local Jarvis session is required")
     body = message.partition(" ")[2].strip()
-    if body in ("", "help"):
+    if body in ("", "help", "hilfe"):
         return ("/nvunlock pair · status · check · disconnect\n"
                 '/nvunlock gpu-config {"dev":"28A0"}\n'
                 '/nvunlock studio-configure {"seconds":10}\n'

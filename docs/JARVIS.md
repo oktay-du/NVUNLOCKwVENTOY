@@ -1,6 +1,6 @@
 # Jarvis and MCP
 
-The Windows CLI and Linux launcher provide the same 27 MCP tools in the development build (26 in release 0.78.8). Start the server with nvunlock-cli.exe --mcp, ./nvunlock mcp or pwsh -File ./nvunlock.ps1 mcp. Keep the stdio process running for paired sessions. Use the mcp-config command for the local client configuration. Tool names, JSON fields and responses use English regardless of the Studio language.
+The Windows CLI and Linux launcher provide the same 30 MCP tools in 0.79.0 (26 in release 0.78.8). Start the server with nvunlock-cli.exe --mcp, ./nvunlock mcp or pwsh -File ./nvunlock.ps1 mcp. Keep the stdio process running for paired sessions. Use the mcp-config command for the local client configuration. Tool names, JSON fields and responses use English regardless of the Studio language.
 
 ## Inspect the project
 

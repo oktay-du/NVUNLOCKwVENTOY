@@ -1,4 +1,4 @@
-# NVUNLOCKwVENTOY 0.78.8
+# NVUNLOCKwVENTOY 0.79.0
 
 [English](README.md) · Experimentelle Windows-Version
 
@@ -8,9 +8,9 @@
 
 **Kein Bild nach einem fehlerhaften GPU-BIOS-Update?** Im Ventoy-Menü F6 öffnet **9** auf einem vorbereiteten Stick die BIOS-Rettung. Sie kann das gesicherte Original-BIOS einer noch erkennbaren AMD- oder NVIDIA-Grafikkarte zurückspielen. Die Taste allein löst keinen Flash aus. Der Ablauf wurde noch nicht auf echter Hardware bestätigt.
 
-Die Quellcode-Vorschau ergänzt [GPU-App-Profile](docs/GPU-MODS.md) und eine [Sprachführung](docs/RECOVERY.md#spoken-guidance). Bei der Bildfrage bleibt die Sprache mit einer zweiten **9** eingeschaltet. Jede andere Taste schaltet sie ohne Enter aus. Dafür benötigt WinPE eine funktionierende Audioausgabe. Die veröffentlichte Version 0.78.8 hat nur Signaltöne.
+Version 0.79.0 ergänzt [GPU-App-Profile](docs/GPU-MODS.md) und eine [Sprachführung](docs/RECOVERY.md#spoken-guidance). Bei der Bildfrage bleibt die Sprache mit einer zweiten **9** eingeschaltet. Jede andere Taste schaltet sie ohne Enter aus. Dafür benötigt WinPE eine funktionierende Audioausgabe. Die Vorversion 0.78.8 hat nur Signaltöne.
 
-[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
+[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
 Für die BIOS-Rettung mit 0.78.8 bitte WinPE neu erstellen und bestehende Rettungsmedien aktualisieren. Die Auswahl stoppt bei mehrdeutigen oder unvollständigen PCI-Kennungen.
 

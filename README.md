@@ -1,6 +1,6 @@
 # NVUNLOCKwVENTOY
 
-[Deutsch](README.de.md) · **0.78.8 · Experimental Windows build**
+[Deutsch](README.de.md) · **0.79.0 · Experimental build**
 
 [![NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
@@ -12,11 +12,11 @@
 - **GPU tools** — the downloader covers NVIDIA, AMD and Intel tools. Some entries link to a provider for manual setup.
 - **Windows settings** — the local tools show service status and registry changes. Scripts can also travel on the USB drive for another PC.
 
-**Source preview beyond 0.78.8** · [GPU app mods](docs/GPU-MODS.md) generate per-application settings. [Rescue speech](docs/RECOVERY.md#spoken-guidance) adds a Windows rehearsal and optional WinPE narration. The published 0.78.8 binary has beeps only.
+**New in 0.79.0** · [GPU app mods](docs/GPU-MODS.md) generate per-application settings. [Rescue speech](docs/RECOVERY.md#spoken-guidance) adds a Windows rehearsal and optional WinPE narration. The published 0.78.8 binary has beeps only.
 
-The CLI previews configurations. The development MCP server provides 27 tools (26 in 0.78.8) for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
+The CLI previews configurations. The 0.79.0 MCP server provides 30 tools (26 in 0.78.8) for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
 
-**Recovery update for 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
+**Recovery update since 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
 
 **Start with the read-only checks.** Recreating a stick erases every partition, including any data partition. A profile update also changes boot files. Neither operation proves a successful firmware boot. Keep a separate backup and a working OS boot option. Keep recovery keys private.
 
@@ -24,7 +24,7 @@ The CLI previews configurations. The development MCP server provides 27 tools (2
 
 ## Downloads
 
-[Project page](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release files and checksums](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Third-party notices](THIRD-PARTY.md)
+[Project page](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Release files and checksums](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0) · [Third-party notices](THIRD-PARTY.md)
 
 ![Studio with a simulated GPU](docs/images/studio-0.png)
 

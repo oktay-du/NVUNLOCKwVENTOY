@@ -3,15 +3,15 @@
 // Release hashes are pinned when publishing. The browser never sends the selected file.
 const releases = new Map([
   ["LICENSE.txt", {"bytes": 4563, "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"}],
-  ["nvunlock-cli.exe", {"bytes": 15498039, "sha256": "01ce5fc8d437d6a4d93f80865ccefc98feb52679e3d269b04e5215a0a1ea1ab6"}],
+  ["nvunlock-cli.exe", {"bytes": 16786040, "sha256": "893330750bc2e493d8c1d08ea22ac501475e63e389118d8d98aad9be044dc365"}],
   ["nvunlock.ps1", {"bytes": 948, "sha256": "6754b2c78e91183cdda96488a6d0e026674346652d7bf62143cae22b65655d78"}],
-  ["NVUNLOCKwVENTOY-0.78.8-Linux.tar.gz", {"bytes": 2564015, "sha256": "de1d3c9e984239d72e2f010fbfc6e6e52d81d0a4336bd2008fbf5dafff48bab4"}],
-  ["NVUNLOCKwVENTOY-0.78.8-PowerShell.zip", {"bytes": 2797719, "sha256": "a3b5a85a935517f45adaf0070dd3e9cfb9efe159aadb8d1f98bb9456e8c50e95"}],
-  ["NVUNLOCKwVENTOY-0.78.8-Windows-x64.zip", {"bytes": 32823409, "sha256": "6cae4b4413c68a09a67bcb739355c25fe35b78f6424bbc339f7c5ac17beb2116"}],
-  ["NVUNLOCKwVENTOY-0.78.8-x64.exe", {"bytes": 15477851, "sha256": "43b59ab7f17f9657882394f29dde5c5d286444226bc3e4c3a93cb49ed1bae778"}],
-  ["NVUNLOCKwVENTOY-0.78.8.deb", {"bytes": 302822, "sha256": "81c92cd3d4799b126967f97d0d12ceccee4a82b95d2046adc59a49f72dad6f8a"}],
-  ["SHA256SUMS.txt", {"bytes": 831, "sha256": "66d95a335de967b28cd9d3acf95933204db28694718b32d36db748d92e094b23"}],
-  ["THIRD-PARTY-NOTICES.txt", {"bytes": 113833, "sha256": "a4a805dd62ae74aff944ed9a26697bbe7765cd9eacf9a2cc72f043f0b456beab"}]
+  ["NVUNLOCKwVENTOY-0.79.0-Linux.tar.gz", {"bytes": 639188, "sha256": "09dd25678a3712c37b2385998db86719c256df23c721c863d9fc34cc16017a4b"}],
+  ["NVUNLOCKwVENTOY-0.79.0-PowerShell.zip", {"bytes": 783370, "sha256": "74a09065b0428a6ece7e9d901c822b83090f37c43edcbc52056f56eaa01704aa"}],
+  ["NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip", {"bytes": 33179421, "sha256": "f6440406124be758fa16a3490bb743578eb38f0d72e8e45c775a50e05022b04d"}],
+  ["NVUNLOCKwVENTOY-0.79.0-x64.exe", {"bytes": 16760487, "sha256": "8d6a7627b24bdbf624c4a74a8593498f5902fa24270c991f58484e6e5b1f10e8"}],
+  ["NVUNLOCKwVENTOY-0.79.0.deb", {"bytes": 400906, "sha256": "d208600f4d63d4a4b4b58a7ab88c9fcd06eeaa4dc98fd2032151b9d3d7de068d"}],
+  ["THIRD-PARTY-NOTICES.txt", {"bytes": 38460, "sha256": "ba8bd02a3a05d1c2f264ae14ce3f6936e12bcbf5ff59794e6afb12dcb6b82c99"}],
+  ["SHA256SUMS.txt", {"bytes": 831, "sha256": "22abb053f6f342797c9e81a62c9cdb969e46e651e46c9c0a91c1a5aa67a64417"}]
 ]);
 
 const picker = document.querySelector("#package-file");
