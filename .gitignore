@@ -58,7 +58,7 @@ venv/
 !/boards.json
 !/models.json
 !/bundles.json
-!/.jscpd.json
+!/tools/.jscpd.json
 /*.txt
 !/version-info.txt
 /tx.ini

@@ -28,8 +28,6 @@ header small { display: block; color: var(--accent); font: bold .94rem/1.5 Conso
 header a { font-weight: 650 }
 h1 { font-size: clamp(2.4rem, 4.4vw, 4.25rem); text-wrap: balance; line-height: 1.06; letter-spacing: -.05em; margin: 1.2rem 0 }
 header p { font-size: clamp(1rem, 1.36vw, 1.21rem) }
-header .rescue-link { margin-top: .85rem; font-size: clamp(.98rem, 1.16vw, 1.1rem) }
-header .rescue-link kbd { background: var(--accent); border: 0; color: #061f23; font-weight: 700 }
 header .links { margin-top: 1.6rem; gap: .75rem; font-size: 1rem }
 header .links a { padding: .72rem 1rem; border: 1px solid var(--accent); border-radius: .55rem; text-decoration: none }
 header .links .secondary { color: var(--fg); border-color: #88aba8 }
@@ -72,7 +70,7 @@ footer { font-size:.9rem }
 @media(max-width:650px){ #release li { grid-template-columns:1fr; gap:.4rem } .brand {font-size:1rem} }
 
 #toolkit h2 { margin-top:.65rem }
-.features { display:grid; grid-template-columns:1fr 1fr; gap:2rem 3rem; margin:2rem 0; }
+.features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem; margin:2rem 0; }
 .features h3 { font-size:1.2rem; margin:0 0 .4rem; color:var(--tone) }
 .features p, aside p { font-size:1.03rem; line-height:1.62 }
 .features a { display:inline-block; margin-top:.45rem }
@@ -80,7 +78,7 @@ aside { border-left:3px solid #ffcb82; padding:1.25rem 1.5rem; background:#131f2
 aside h3 { color:#ffdb9b }
 aside p { max-width:96ch; margin-top:.6rem }
 kbd { color:white; padding:.08rem .38rem; border:1px solid var(--muted); border-radius:.25rem }
-@media(max-width:680px) { .features { grid-template-columns:1fr; gap:1.6rem } aside { padding:1rem } }
+@media(max-width:860px) { .features { grid-template-columns:1fr; gap:1.6rem } aside { padding:1rem } }
 @media(max-width:400px) { .links { gap:.7rem } nav .links { font-size:.89rem } }
 
 #verify { display:grid; grid-template-columns: 1fr 1fr; gap:clamp(1.5rem,5vw,4rem); align-items:start }
@@ -99,3 +97,9 @@ output[data-state=error] { color:#ffbaab }
 output[data-state=success] { color:var(--accent) }
 @media(max-width:870px) { #verify {grid-template-columns:minmax(0,1fr)} nav .links {gap:.8rem} }
 @media(max-width:370px) { nav .links {font-size:.84rem;gap:.65rem} }
+.features article { border-top:2px solid var(--accent); padding-top:1rem }
+.features small { display:block; color:var(--muted); font:600 .9rem/1.45 Consolas,monospace; margin-bottom:.55rem }
+#toolkit > p + p { margin-top:.75rem }
+#more details { border-bottom:1px solid var(--line); padding:1rem 0 }
+#more summary { cursor:pointer; font-weight:650; color:var(--accent) }
+#more p { margin-top:.7rem }

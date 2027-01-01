@@ -1,32 +1,24 @@
-# NVUNLOCKwVENTOY 0.79.0
+# NVUNLOCKwVENTOY
 
-[English](README.md) · Experimentelle Windows-Version
+[![Latest release](https://img.shields.io/github/v/release/oktay-du/NVUNLOCKwVENTOY)](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/latest) [![Downloads](https://img.shields.io/github/downloads/oktay-du/NVUNLOCKwVENTOY/total)](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases) [![Quality](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/quality.yml) [![Security](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/security.yml)
+
+[Windows-ZIP herunterladen](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip) · [Alle Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [English](README.md)
+
+**Vom USB-Stick starten, eine zweite SSD einrichten oder NVUNLOCK einmal ohne USB vor Windows laden.** Öffne in Studio **Device & USB → Choose installation**. Die Auswahl zeigt dir zuerst den geplanten Vorgang.
+
+| Dein Ziel | Auswahl in Studio | Was passiert? |
+| --- | --- | --- |
+| **USB-Stick einrichten** | **1 · New installation** | Ventoy bietet Windows mit oder ohne NVUNLOCK und deine ISOs an. Die Neueinrichtung löscht alle Partitionen auf dem Stick. |
+| **Intern installieren** | **1 · New installation → Internal SSD** | Wähle eine leere zweite SSD. Das Windows-Systemlaufwerk ist für diese Installation ausgeschlossen. |
+| **Einmal ohne USB starten** | **5 · Temporary Start** | NVUNLOCK läuft beim nächsten Start vor Windows. Danach gilt wieder die normale UEFI-Startreihenfolge. Du kannst den vorgemerkten Start abbrechen. |
+
+Für den [Einmalstart](docs/STUDIO-0783.md) braucht die Windows-SSD eine geeignete NVONCE-Partition oder 512 MiB zusammenhängenden, nicht zugeordneten Speicher hinter Windows. Nach Bestätigung kann Studio dort eine Partition anlegen.
+
+**Schon eingerichtet?** Mit **2 · Update** aktualisierst du kompatible USB-Sticks und SSDs ohne Neuformatierung. [Alle sechs Optionen und Voraussetzungen](docs/STUDIO-0784.md) · [Dauerstart als Export](docs/STUDIO-0786.md)
+
+**0.79.0 ist experimentell.** Sichere deine Daten vor Änderungen. Der Start auf echter Hardware ist noch nicht bestätigt. Ventoy und nv-uefi-unlocker werden separat heruntergeladen.
 
 [![NVUNLOCKwVENTOY · USB-Installer für NVUNLOCK und Ventoy](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
-
-**NVUNLOCK und Ventoy auf einem USB-Stick.** Studio richtet nv-uefi-unlocker passend zur NVIDIA-GPU ein. Das Ventoy-Menü bietet Windows mit oder ohne NVUNLOCK und Zugriff auf ISO-Dateien. Beide Projekte werden separat heruntergeladen.
-
-**Kein Bild nach einem fehlerhaften GPU-BIOS-Update?** Im Ventoy-Menü F6 öffnet **9** auf einem vorbereiteten Stick die BIOS-Rettung. Sie kann das gesicherte Original-BIOS einer noch erkennbaren AMD- oder NVIDIA-Grafikkarte zurückspielen. Die Taste allein löst keinen Flash aus. Der Ablauf wurde noch nicht auf echter Hardware bestätigt.
-
-Version 0.79.0 ergänzt [GPU-App-Profile](docs/GPU-MODS.md) und eine [Sprachführung](docs/RECOVERY.md#spoken-guidance). Bei der Bildfrage bleibt die Sprache mit einer zweiten **9** eingeschaltet. Jede andere Taste schaltet sie ohne Enter aus. Dafür benötigt WinPE eine funktionierende Audioausgabe. Die Vorversion 0.78.8 hat nur Signaltöne.
-
-[Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
-
-Für die BIOS-Rettung mit 0.78.8 bitte WinPE neu erstellen und bestehende Rettungsmedien aktualisieren. Die Auswahl stoppt bei mehrdeutigen oder unvollständigen PCI-Kennungen.
-
-Studio startet auf Englisch. Unter **Tools → Language** kannst du Deutsch, Türkisch oder Arabisch auswählen. Öffne Studio anschließend erneut. Fehlende Übersetzungen erscheinen auf Englisch. CLI, MCP und technische Werte sind englisch. Die optionale Datenpartition heißt jetzt DATA.
-
-Die öffentlichen Pakete enthalten keine Linux-Wartungs- und VM-Testabbilder. Die zugehörigen Funktionen benötigen einen lokalen Entwickler-Build. Beachte die [Lizenzen](THIRD-PARTY.md). Ein Download über Studio gewährt keine zusätzlichen Nutzungsrechte.
-
-[Option 6 · Dauerstart direkt von FAT32 oder über eine IMG-Datei](docs/STUDIO-0786.md)
-
-[Sechs Installationswege und Linux-Wartung](docs/STUDIO-0784.md)
-
-[Einmalstart ohne USB, Rücknahme und VHD-Test in 0.78.3](docs/STUDIO-0783.md)
-
-**Lokal → Einmalstart** kann nach Bestätigung eine eigene 512-MiB-FAT32-Partition im freien Bereich der Windows-SSD anlegen und BootNext sowie einen temporären Firmware-Eintrag setzen. Windows-EFI, BCD und BootOrder bleiben unangetastet. Das Linux-Wartungssystem kann nach Bestätigung echte NTFS-Partitionen verschieben. Bisher nur virtuell getestet. Eine getrennte Sicherung ist erforderlich.
-
-[Archiv zu 0.78.2](docs/STUDIO-0782.md)
 
 **Start** mit NVUNLOCKwVENTOY.exe und „Portabel starten“. Die Windows-EXE enthält Python. Studio fragt nach Administratorrechten und startet die lokal geprüfte GPU-Diagnose, sofern vorhanden. SSDiag verwendet kurzzeitig einen Treiber.
 
@@ -62,11 +54,41 @@ pwsh -NoProfile -File .\Start.ps1
 
 Der alte Installer und einige Hilfsbefehle verwenden C:\AI\NVUNLOCKwVENTOY als Ziel. Für die Prüfung ist keine Installation nötig. Die frühere Dokumentation in docs/de/history ist ein Archiv.
 
-## Steuerung, Sicherung und Wiederherstellung
+## Weitere Funktionen
 
-- [Jarvis, MCP, CLI und der Schalter „Volle Kontrolle“](docs/JARVIS.md)
+<details>
+<summary><strong>GPU-BIOS-Rettung, Taste 9 und Sprachführung</strong></summary>
+
+**Kein Bild nach einem fehlerhaften GPU-BIOS-Update?** Im Ventoy-Menü F6 öffnet **9** auf einem vorbereiteten Stick die BIOS-Rettung. Sie kann das gesicherte Original-BIOS einer noch erkennbaren AMD- oder NVIDIA-Grafikkarte zurückspielen. Die Taste allein löst keinen Flash aus. Der Ablauf wurde noch nicht auf echter Hardware bestätigt.
+
+Version 0.79.0 ergänzt [GPU-App-Profile](docs/GPU-MODS.md) und eine [Sprachführung](docs/RECOVERY.md#spoken-guidance). Bei der Bildfrage bleibt die Sprache mit einer zweiten **9** eingeschaltet. Jede andere Taste schaltet sie ohne Enter aus. Dafür benötigt WinPE eine funktionierende Audioausgabe. Die Vorversion 0.78.8 hat nur Signaltöne.
+
+Für die BIOS-Rettung bei älteren Medien bitte WinPE neu erstellen und bestehende Rettungsmedien aktualisieren. Die Auswahl stoppt bei mehrdeutigen oder unvollständigen PCI-Kennungen.
+
 - [Erste Konfiguration, BIOS-Sicherungen, Flasher und Taste 9](docs/RECOVERY.md)
 
+</details>
+
+<details>
+<summary><strong>Jarvis, 30 MCP-Werkzeuge und Sprachen</strong></summary>
+
+- [Jarvis, MCP, CLI und der Schalter „Volle Kontrolle“](docs/JARVIS.md)
+
+Studio startet auf Englisch. Unter **Tools → Language** kannst du Deutsch, Türkisch oder Arabisch auswählen. Öffne Studio anschließend erneut. Fehlende Übersetzungen erscheinen auf Englisch. CLI, MCP und technische Werte sind englisch. Die optionale Datenpartition heißt jetzt DATA.
+
 Für Windows stehen Studio, nvunlock-cli.exe und nvunlock.ps1 zur Verfügung. Die EXE-Dateien enthalten ihre eigene Python-Laufzeit. Unter Linux dienen ./nvunlock und das DEB der Vorschau und MCP-Steuerung. Sie benötigen Python ab 3.11. Das Formatieren und die WinPE-Erstellung erfordern Windows.
+
+</details>
+
+<details>
+<summary><strong>GPU-Werkzeuge, Windows-Einstellungen und ältere Versionen</strong></summary>
+
+Der Downloader führt Programme für NVIDIA, AMD und Intel auf. Manche Pakete musst du direkt beim Anbieter beziehen. Studio zeigt Dienste und Registry-Änderungen an. Skripte kannst du auf dem Stick mitnehmen.
+
+Die öffentlichen Pakete enthalten keine Linux-Wartungs- und VM-Testabbilder. Die zugehörigen Funktionen benötigen einen lokalen Entwickler-Build. Beachte die [Lizenzen](THIRD-PARTY.md). Ein Download über Studio gewährt keine zusätzlichen Nutzungsrechte.
+
+[Archiv zu 0.78.2](docs/STUDIO-0782.md)
+
+</details>
 
 Für den eigenen Projektcode gilt [PolyForm Noncommercial 1.0.0](LICENSE). Python und Fremdkomponenten behalten ihre Lizenzen. ROMs, Flasher, WinPE-Abbilder und private Sicherungen gehören nicht ins Repository.

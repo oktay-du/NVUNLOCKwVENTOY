@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 JSON_FILES = {
-    ".jscpd.json", "boards.json", "bundles.json", "models.json", "catalog.json",
+    "tools/.jscpd.json", "boards.json", "bundles.json", "models.json", "catalog.json",
     "mod_library.json", "locales/mod_library.de.json",
     "locales/ar.json", "locales/de.json", "locales/fa.json", "locales/tr.json",
 }

@@ -10,7 +10,7 @@ jobs:
     - uses: gitleaks/gitleaks-action@v2
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    - run: pipx run semgrep scan --config .semgrep.yml --error --metrics off .
+    - run: pipx run semgrep scan --config tools/.semgrep.yml --error --metrics off .
     - uses: actions/dependency-review-action@v5
       if: github.event_name == 'pull_request'
   codeql:

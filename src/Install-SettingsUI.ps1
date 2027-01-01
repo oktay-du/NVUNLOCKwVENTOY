@@ -141,11 +141,11 @@ $sourceFiles=@(
 )
 $rootFiles=@(
     '.editorconfig',
-    '.jscpd.json',
+    'tools/.jscpd.json',
     '.pre-commit-config.yaml',
-    '.semgrep.yml',
+    'tools/.semgrep.yml',
     'LICENSE',
-    'PSScriptAnalyzerSettings.psd1',
+    'tools/PSScriptAnalyzerSettings.psd1',
     'README.de.md',
     'README.md',
     'Start.ps1',
@@ -251,7 +251,9 @@ foreach ($file in $files) {
 [void][IO.Directory]::CreateDirectory((Join-Path $target 'src'))
 [void][IO.Directory]::CreateDirectory((Join-Path $backup 'src'))
 [void][IO.Directory]::CreateDirectory((Join-Path $target 'tests'))
+[void][IO.Directory]::CreateDirectory((Join-Path $target 'tools'))
 [void][IO.Directory]::CreateDirectory((Join-Path $backup 'tests'))
+[void][IO.Directory]::CreateDirectory((Join-Path $backup 'tools'))
 foreach($f in $files){
   $from=Join-Path $repo $f; $to=Join-Path $target $f
   if ($from -eq $to) { continue }

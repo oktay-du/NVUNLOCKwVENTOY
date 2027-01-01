@@ -1,26 +1,24 @@
 # NVUNLOCKwVENTOY
 
-[Deutsch](README.de.md) · **0.79.0 · Experimental build**
+[![Latest release](https://img.shields.io/github/v/release/oktay-du/NVUNLOCKwVENTOY)](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/latest) [![Downloads](https://img.shields.io/github/downloads/oktay-du/NVUNLOCKwVENTOY/total)](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases) [![Quality](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/quality.yml) [![Security](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/oktay-du/NVUNLOCKwVENTOY/actions/workflows/security.yml)
+
+[Download Windows ZIP](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/download/v0.79.0/NVUNLOCKwVENTOY-0.79.0-Windows-x64.zip) · [All downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.79.0) · [Project page](https://oktay-du.github.io/NVUNLOCKwVENTOY/) · [Deutsch](README.de.md)
+
+**Set up a USB drive, install on a second internal SSD, or run NVUNLOCK once before Windows without a USB stick.** Open **Device & USB → Choose installation** in Studio to preview the options.
+
+| Goal | Choose in Studio | What happens |
+| --- | --- | --- |
+| **Create a USB drive** | **1 · New installation** | Start Windows with or without NVUNLOCK or choose an ISO from Ventoy. A new installation erases all partitions on the stick. |
+| **Install internally** | **1 · New installation → Internal SSD** | Select an empty secondary SSD. Studio excludes the Windows system drive from this installation. |
+| **Boot once without USB** | **5 · Temporary Start** | Run NVUNLOCK before Windows on the next boot. The normal UEFI boot order resumes afterward. You can cancel a pending start. |
+
+[Temporary Start](docs/STUDIO-0783.md) requires a compatible NVONCE partition or 512 MiB of contiguous unallocated space after Windows on the system SSD. Studio can create a partition there after confirmation.
+
+**Already set up?** Use **2 · Update** to refresh compatible USB drives and SSDs without reformatting. [Compare all six methods](docs/STUDIO-0784.md) · [Persistent boot export](docs/STUDIO-0786.md)
+
+**0.79.0 is experimental.** Back up your data before changing a drive. Physical boot is unverified. [Ventoy](https://github.com/ventoy/Ventoy) and [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) are separate downloads.
 
 [![NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
-
-**NVUNLOCK and Ventoy on one USB drive.** Studio prepares [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) for your NVIDIA GPU and sets up [Ventoy](https://github.com/ventoy/Ventoy). Both projects are separate downloads. The boot menu gives you Windows with or without NVUNLOCK and access to your ISOs.
-
-**No picture after a bad GPU BIOS flash?** On a prepared drive, **9** in the Ventoy F6 menu opens [GPU BIOS Rescue](docs/RECOVERY.md). It can help you flash back the registered original AMD or NVIDIA VBIOS. The computer must still boot WinPE and detect the card. Key 9 alone never starts a flash. Physical recovery is unverified.
-
-- **Existing installations** — Studio can update boot files and GPU profiles on compatible drives without reformatting.
-- **GPU tools** — the downloader covers NVIDIA, AMD and Intel tools. Some entries link to a provider for manual setup.
-- **Windows settings** — the local tools show service status and registry changes. Scripts can also travel on the USB drive for another PC.
-
-**New in 0.79.0** · [GPU app mods](docs/GPU-MODS.md) generate per-application settings. [Rescue speech](docs/RECOVERY.md#spoken-guidance) adds a Windows rehearsal and optional WinPE narration. The published 0.78.8 binary has beeps only.
-
-The CLI previews configurations. The 0.79.0 MCP server provides 30 tools (26 in 0.78.8) for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
-
-**Recovery update since 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
-
-**Start with the read-only checks.** Recreating a stick erases every partition, including any data partition. A profile update also changes boot files. Neither operation proves a successful firmware boot. Keep a separate backup and a working OS boot option. Keep recovery keys private.
-
-[Option 6](docs/STUDIO-0786.md) tests recurring UEFI startup from a dedicated FAT32 volume or an image inside NTFS in QEMU. The optional boot package is exported to a local folder only. The test uses an EFI marker in place of Windows.
 
 ## Downloads
 
@@ -59,16 +57,6 @@ pwsh -NoProfile -File .\Start.ps1
 
 The legacy installer targets C:\AI\NVUNLOCKwVENTOY. Some older helper commands still assume that path. Review optional scripts before running them. USB creation may download and run third-party software and dismount volumes. The installer calls Ventoy once and checks its completion file before creating additional partitions. Build and use this project only on hardware you control. Do not disable OS protections to resolve errors.
 
-## Jarvis and automation
-
-Use python cli.py commands to inspect tool names, python cli.py schema to inspect arguments, and python cli.py mcp-config to print a local client configuration. Start the stdio server with nvunlock-cli.exe --mcp, pwsh -File ./nvunlock.ps1 mcp or ./nvunlock mcp on Linux. The Linux package supports planning, configuration previews and stdio. It requires Python 3.11 or later. USB creation and the recovery environment require Windows.
-
-Use [the setup guide](docs/JARVIS.md) for AI Suite 1.5.5. Full control starts off. Enabling it in Studio authorizes the paired session to write USB and boot data, reformat the selected drive and apply registry presets without additional Studio prompts. Switch it off to end the session. Work already started can finish.
-
-## Firmware recovery
-
-See [the recovery guide](docs/RECOVERY.md). The BIOS window offers the standard tool or a manually selected Windows executable. Review the proposed arguments before starting. The experimental key 9 recovery menu includes audible cues where supported. It requires a locally built WinPE image and an original ROM explicitly registered for the board. It checks the PCI identity, file hashes and the number of adapters before requesting confirmation. Device IDs alone cannot guarantee compatibility. Never use a random ROM from an archive. No physical recovery or cold boot has been validated in this build.
-
 ## Boot layout
 
 | Partition | Contents | Purpose |
@@ -87,6 +75,52 @@ Start Ventoy on P2. Its [custom menu](https://www.ventoy.net/en/plugin_grubmenu.
 Studio starts the verified local SSDiag 0.9.14 probe if available. It can load a temporary Windows driver. Machine IDs are pseudonyms. Device data, observed configurations and boot confirmations remain in a local SQLite database. Review the data before sharing an export or granting MCP clients access.
 
 The bundled profiles use PCI identifiers and family rules. They are not a hardware compatibility certificate. Alternatives already covered by rc7 stay disabled. The BIOS library starts empty.
+
+## More features
+
+<details>
+<summary><strong>GPU BIOS Rescue, key 9 and spoken guidance</strong></summary>
+
+**No picture after a bad GPU BIOS flash?** On a prepared drive, **9** in the Ventoy F6 menu opens [GPU BIOS Rescue](docs/RECOVERY.md). It can help you flash back the registered original AMD or NVIDIA VBIOS. The computer must still boot WinPE and detect the card. Key 9 alone never starts a flash. Physical recovery is unverified.
+
+**Recovery update since 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
+
+
+See [the recovery guide](docs/RECOVERY.md). The BIOS window offers the standard tool or a manually selected Windows executable. Review the proposed arguments before starting. The experimental key 9 recovery menu includes audible cues where supported. It requires a locally built WinPE image and an original ROM explicitly registered for the board. It checks the PCI identity, file hashes and the number of adapters before requesting confirmation. Device IDs alone cannot guarantee compatibility. Never use a random ROM from an archive. No physical recovery or cold boot has been validated in this build.
+
+</details>
+
+<details>
+<summary><strong>GPU tools, Windows settings and changes in 0.79.0</strong></summary>
+
+- **Existing installations** — Studio can update boot files and GPU profiles on compatible drives without reformatting.
+- **GPU tools** — the downloader covers NVIDIA, AMD and Intel tools. Some entries link to a provider for manual setup.
+- **Windows settings** — the local tools show service status and registry changes. Scripts can also travel on the USB drive for another PC.
+
+**New in 0.79.0** · [GPU app mods](docs/GPU-MODS.md) generate per-application settings. [Rescue speech](docs/RECOVERY.md#spoken-guidance) adds a Windows rehearsal and optional WinPE narration. The published 0.78.8 binary has beeps only.
+
+</details>
+
+<details>
+<summary><strong>Jarvis, CLI, MCP and languages</strong></summary>
+
+The CLI previews configurations. The 0.79.0 MCP server provides 30 tools (26 in 0.78.8) for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
+
+
+Use python cli.py commands to inspect tool names, python cli.py schema to inspect arguments, and python cli.py mcp-config to print a local client configuration. Start the stdio server with nvunlock-cli.exe --mcp, pwsh -File ./nvunlock.ps1 mcp or ./nvunlock mcp on Linux. The Linux package supports planning, configuration previews and stdio. It requires Python 3.11 or later. USB creation and the recovery environment require Windows.
+
+Use [the setup guide](docs/JARVIS.md) for AI Suite 1.5.5. Full control starts off. Enabling it in Studio authorizes the paired session to write USB and boot data, reformat the selected drive and apply registry presets without additional Studio prompts. Switch it off to end the session. Work already started can finish.
+
+</details>
+
+<details>
+<summary><strong>Persistent boot, test images and prerequisites</strong></summary>
+
+[Option 6](docs/STUDIO-0786.md) tests recurring UEFI startup from a dedicated FAT32 volume or an image inside NTFS in QEMU. The optional boot package is exported to a local folder only. The test uses an EFI marker in place of Windows.
+
+**Start with the read-only checks.** Recreating a stick erases every partition, including any data partition. A profile update also changes boot files. Neither operation proves a successful firmware boot. Keep a separate backup and a working OS boot option. Keep recovery keys private.
+
+</details>
 
 ## Diagnostics and development
 
