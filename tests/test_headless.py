@@ -310,7 +310,16 @@ def usb_shortcut(monkeypatch, tmp_path):
         "partitions": [{"PartitionNumber": 1, "Offset": 1048576, "Size": 12288}],
     }
     seen = []
-    monkeypatch.setattr(op, "WIN", True)
+
+    # Simulate the Windows USB menu only. Keep the real host's file locking
+    # and private-directory checks in headless.approved on both CI platforms.
+    class WindowsUsbOps:
+        WIN = True
+
+        def __getattr__(self, name):
+            return getattr(op, name)
+
+    monkeypatch.setattr(media, "op", WindowsUsbOps())
     monkeypatch.setattr(op.sys.stdin, "isatty", lambda: True)
     monkeypatch.setattr(op.sys.stdout, "isatty", lambda: True)
     monkeypatch.setattr(media.catalog, "APP_DIR", tmp_path)
