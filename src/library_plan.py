@@ -3,11 +3,22 @@
 import re
 
 import gpu_mods
-from library_recipes import RECIPES, EXCLUSIVE, ASSETS, HEADERS
+from library_recipes import ASSETS, EXCLUSIVE, HEADERS, RECIPES
+from library_steps import WORK, systems
 
 SYSTEMS = ("Windows", "Linux")
 MODES = ("fill", "chain")
 GENERATIONS = {
+    "amd-001": ("RDNA1", "RDNA2", "RDNA3", "RDNA3.5", "RDNA4"),
+    "amd-003": ("RDNA1", "RDNA2", "RDNA3", "RDNA3.5"),
+    "amd-005": ("RDNA1",),
+    "amd-012": ("Polaris",),
+    "amd-013": ("Polaris",),
+    "nv-013": ("Kepler",),
+    "nv-014": ("Maxwell",),
+    "amd-002": ("RDNA1",),
+    "amd-004": ("RDNA1",),
+    "amd-014": ("Polaris",),
     **{key: ("Polaris",) for key in ("amd-008", "amd-009", "bios-001", "bios-002", "bios-003")},
     "bios-004": ("GCN2",),
     **{
@@ -53,10 +64,12 @@ def parse(selection):
     if len(entries) > 40 or len(set(entries)) != len(entries):
         raise ValueError("Duplicate entry or more than 40 selections")
     for token in entries:
-        if not re.fullmatch("[a-z][a-z0-9-]*(?::(?:package|profile|registry))?", token):
+        if not re.fullmatch("[a-z][a-z0-9-]*(?::(?:package|profile|registry|steps))?", token):
             raise ValueError("Invalid installation ID")
         key, _, part = token.partition(":")
         if key in gpu_mods.MODS and not part:
+            continue
+        if key in WORK and part in ("", "steps"):
             continue
         if key not in RECIPES or (
             part
@@ -104,8 +117,12 @@ def plan(selection, system, vendor, generation="Unknown", mode="fill"):
                 skip(token, "Requires one of " + ", ".join(supported))
                 continue
             actions = [
-                (m, v) for m, v in RECIPES[key].get(system, []) if not part or category(m) == part
+                (m, v)
+                for m, v in RECIPES.get(key, {}).get(system, [])
+                if not part or category(m) == part
             ]
+            if key in WORK and part in ("", "steps") and system in systems(ref):
+                actions.append(("workflow", key))
         else:
             actions = [("profile", key)]
         if not actions:
@@ -131,6 +148,15 @@ def plan(selection, system, vendor, generation="Unknown", mode="fill"):
                 title=ref["title"] if ref else presets[key]["label"],
                 risk=ref["risk"] if ref else "profile",
             )
+            if method == "workflow":
+                work = WORK[key]
+                step.update(action=work["action"], manual=work["manual"], guide=work["guide"])
+            if method == "python":
+                step["source"] = (
+                    "https://download.pytorch.org/whl/xpu"
+                    if value == "torch-xpu"
+                    else "https://pypi.org/simple"
+                )
             if method == "profile":
                 profiles.append(value)
             elif method == "portable":

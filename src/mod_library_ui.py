@@ -68,6 +68,10 @@ def open_dialog(root):
     actions.pack(fill="x", pady=(9, 0))
     grid = ttk.Frame(body)
     grid.pack(fill="both", expand=True)
+    actions_only = tk.BooleanVar(win)
+    ttk.Checkbutton(
+        header, text=tr("Tutorial steps"), variable=actions_only, command=lambda: refresh()
+    ).pack(side="left")
     keys = ("id", "vendor", "title", "kind", "risk", "install", "scope")
     table = ttk.Treeview(grid, columns=keys, show="headings", selectmode="browse", height=6)
     for key, width in zip(keys, (82, 80, 265, 80, 77, 116, 235), strict=True):
@@ -94,8 +98,10 @@ def open_dialog(root):
                 text += "\n" + tr("Same source") + "   " + ", ".join(row["related"])
             for platform, steps in row["install"].items():
                 text += "\n" + platform + "   " + " · ".join(steps)
-            if not row["install"]:
-                text += "\n" + tr("Manual guide only")
+            if row["workflow"]["type"] == "reference":
+                text += "\n" + row["workflow"]["reason"]
+            elif row["workflow"]["type"] != "component":
+                text += "\n" + row["workflow"]["type"] + "  ·  " + row["workflow"]["action"]
             if row["guide"]:
                 text += "\n\n" + row["guide"]
         methods = (
@@ -104,9 +110,14 @@ def open_dialog(root):
         choices = ["all"]
         if "profile" in methods and len(methods) > 1:
             choices += ["profile", "package"]
+        guided = row and row["workflow"]["type"] in ("guided", "action")
+        if guided and methods:
+            choices += ["steps"]
+            if "package" not in choices and methods - {"profile", "registry"}:
+                choices += ["package"]
         part.configure(values=choices)
         part.current(0)
-        add_button.configure(state="normal" if methods else "disabled")
+        add_button.configure(state="normal" if methods or guided else "disabled")
         guide_button.configure(state="normal" if row and row["guide"] else "disabled")
         detail.configure(state="normal")
         detail.delete("1.0", "end")
@@ -136,6 +147,13 @@ def open_dialog(root):
                 for r in results
                 if (filters["system"] in r["install"] if "system" in filters else r["install"])
             ]
+        if actions_only.get():
+            results = [
+                r
+                for r in results
+                if r["workflow"].get("systems")
+                and ("system" not in filters or filters["system"] in r["workflow"]["systems"])
+            ]
         rows.clear()
         table.delete(*table.get_children())
         for row in results:
@@ -144,7 +162,10 @@ def open_dialog(root):
                 "",
                 "end",
                 iid=row["id"],
-                values=[" / ".join(row[k]) or "—" if k == "install" else row[k] for k in keys],
+                values=[
+                    (" / ".join(row[k]) or row["workflow"]["type"]) if k == "install" else row[k]
+                    for k in keys
+                ],
                 tags=(row["risk"],),
             )
         count.set(
@@ -162,6 +183,7 @@ def open_dialog(root):
         for box in boxes.values():
             box.current(0)
         installable.set(False)
+        actions_only.set(False)
         query.set("")
         field.focus_set()
 
@@ -187,7 +209,7 @@ def open_dialog(root):
 
     def add():
         row = selected()
-        if row and row["install"]:
+        if row and (row["install"] or row["workflow"]["type"] in ("guided", "action")):
             token = row["id"] + (":" + part.get() if part.get() != "all" else "")
             if token not in queue and len(queue) < 40:
                 queue.append(token)

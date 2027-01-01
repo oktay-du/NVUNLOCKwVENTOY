@@ -185,8 +185,12 @@ def approved(action, details, *, confirm=None):
         except BaseException:
             audit(folder, action, "incomplete - inspect the target before any retry")
             raise
-        audit(folder, action, "finished")
-        print("Finished. Job", folder.name)
+        state = "finished"
+        if action == "library" and (folder / "progress.json").is_file():
+            if json.loads((folder / "progress.json").read_bytes()).get("skipped"):
+                state = "finished with skips"
+        audit(folder, action, state)
+        print(state.capitalize() + ". Job", folder.name)
 
 
 def history():

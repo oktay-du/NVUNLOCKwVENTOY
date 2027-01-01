@@ -7,13 +7,14 @@ from urllib.parse import urlsplit
 
 from catalog import ROOT
 from library_bios import EXTRA_ROWS, GUIDES
+from library_steps import describe, WORK
 from library_plan import options
 
 VENDORS = ("NVIDIA", "AMD", "Intel")
 KINDS = ("Mod", "Config", "Fix", "Tutorial")
 RISKS = ("low", "medium", "high")
 SYSTEMS = ("Windows", "Linux", "macOS", "UEFI", "FreeBSD", "SteamOS", "Proxmox", "HiveOS")
-NOTICE = "Review components before installation. Installing a tool does not apply its tutorial, change firmware or guarantee compatibility."
+NOTICE = "Review each package, operation and manual checkpoint. A diagnostic report alone cannot confirm a modification. No tutorial flashes firmware."
 FILTERS = {"vendor": VENDORS, "kind": KINDS, "risk": RISKS, "system": SYSTEMS}
 
 
@@ -42,7 +43,8 @@ def entries():
         {
             **item,
             "install": options(item["id"]),
-            "guide": GUIDES.get(item["id"], ""),
+            "workflow": describe(item),
+            "guide": GUIDES.get(item["id"], WORK.get(item["id"], {}).get("guide", "")),
             "related": [key for key in sources[item["url"]] if key != item["id"]],
         }
         for item in items
@@ -70,7 +72,11 @@ def matches(query="", vendor=None, kind=None, risk=None, system=None, *, languag
             (vendor and item["vendor"] != vendor)
             or (kind and item["kind"] != kind)
             or (risk and item["risk"] != risk)
-            or (system and system not in item["scope"].split(",")[0])
+            or (
+                system
+                and system not in item["scope"].split(",")[0]
+                and system not in item["workflow"].get("systems", [])
+            )
         ):
             continue
         local = localized.get(item["id"], {})

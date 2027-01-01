@@ -145,6 +145,9 @@ def open_queue(parent, queue, changed, system):
                 f"{s['id']}  ·  {s['method']}  /  {s['value']}  [{s['risk']}]"
                 for s in plan["steps"]
             )
+            for step in plan["steps"]:
+                if step["method"] == "workflow":
+                    lines.extend(["", step["title"], step["guide"]])
             lines.extend(f"×  {s['id']}   {s['reason']}" for s in plan["skipped"])
             for c in plan["changes"]:
                 lines.extend(

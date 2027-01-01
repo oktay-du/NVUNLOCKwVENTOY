@@ -144,6 +144,8 @@ def main(argv=None):
             if a.selection is not None and a.action!="install":
                 raise ValueError("--selection requires --action install")
             if a.cmd=="manage":
+                import library_guide
+                library_guide.DESKTOP = a.hold
                 result=headless.main(a.action,a.selection,a.mode)
             else:
                 result=subprocess.call(remote_pc.manage_command(a.host,a.system,a.fleet,a.action,a.tmux,a.selection,a.mode))

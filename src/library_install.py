@@ -2,15 +2,16 @@
 
 import json
 import os
-from pathlib import Path
 import platform
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import catalog
 import gpu_mods
 import headless as op
+import library_guide as guide
 import library_plan as plans
 import mod_library
 
@@ -80,12 +81,12 @@ def preflight(step):
     elif method == "python":
         python_exe()
         print(
-            "New isolated environment from PyPI. Binary wheels and dependencies can require several GiB."
+            "New isolated environment from the displayed Python package source. Binary wheels and dependencies can require several GiB."
         )
     elif method == "registry":
         op.require_admin()
         step["script_hash"] = op.registry([value], preview=True)
-    elif method not in ("profile", "sdk"):
+    elif method not in ("profile", "sdk", "workflow"):
         raise ValueError("Unsupported method")
 
 
@@ -111,12 +112,14 @@ def python_package(value, job):
             *base,
             "install",
             "--index-url",
-            "https://pypi.org/simple",
+            "https://download.pytorch.org/whl/xpu"
+            if value == "torch-xpu"
+            else "https://pypi.org/simple",
             "--only-binary=:all:",
             "--no-cache-dir",
             "--report",
             folder / "installed.json",
-            value,
+            "torch" if value == "torch-xpu" else value,
         ],
         env=env,
     )
@@ -199,23 +202,30 @@ def menu(selection=None, mode="fill"):
     card, vendor, generation = target()
     if selection is None:
         query = input("Filter library by name or ID (Enter shows all available): ")
-        items = [r for r in mod_library.matches(query, vendor) if op.SYSTEM in r["install"]]
+        items = [
+            r
+            for r in mod_library.matches(query, vendor)
+            if op.SYSTEM in r["install"] or op.SYSTEM in r["workflow"].get("systems", [])
+        ]
         if not items:
             raise ValueError("No matching installation for this system")
         ordered = op.choose_ordered(
             "Select components in priority order",
             items,
-            lambda r: " | ".join([r["id"], r["title"], r["scope"], *r["install"][op.SYSTEM]]),
+            lambda r: " | ".join(
+                [
+                    r["id"],
+                    r["title"],
+                    r["scope"],
+                    *r["install"].get(op.SYSTEM, []),
+                    r["workflow"]["type"],
+                ]
+            ),
         )
         selection = ",".join(r["id"] for r in ordered)
         mode = op.pick("Priority", plans.MODES)
     result = plans.plan(selection, op.SYSTEM, vendor, generation, mode)
     print(mod_library.NOTICE)
-    for token in result["order"]:
-        key = token.partition(":")[0]
-        guide = mod_library.GUIDES.get(key)
-        if guide:
-            print(key, guide)
     print(json.dumps(result, indent=2))
     if not result["steps"]:
         raise ValueError("No applicable components")
@@ -224,8 +234,13 @@ def menu(selection=None, mode="fill"):
         "Package installations are not rolled back if another component fails."
     )
     result["adapter"] = card
+    skipped = []
+    failed = set()
+    attempts = []
     file_plan = {}
-    if result["files"]:
+
+    def prepare_files():
+        nonlocal folder, file_plan
         print(
             "Existing settings outside the selected keys are preserved. launch-options.txt is replaced after backup."
         )
@@ -240,31 +255,141 @@ def menu(selection=None, mode="fill"):
             for name, (old, new) in op.mod_plan(folder, result["files"]).items()
         }
         result["folder"] = str(folder.resolve())
+
+    folder = None
+
+    def skip(step, reason):
+        skipped.append(
+            dict(id=step["id"], method=step["method"], value=step["value"], reason=reason)
+        )
+        failed.add((step["method"], step["value"]))
+        print("Skipped", step["id"], reason, flush=True)
+
+    def blocked(step):
+        key, _, part = step["id"].partition(":")
+        if part:
+            return False
+        if ("workflow", key) in failed:
+            return True
+        return any(
+            (method, value) in failed
+            for method, value in plans.RECIPES.get(key, {}).get(op.SYSTEM, [])
+            if method != "profile"
+        )
+
+    def attempt(step, fn, check=lambda: None):
+        while True:
+            check()
+            try:
+                return fn()
+            except (op.Cancelled, EOFError):
+                raise
+            except guide.Skipped:
+                skip(step, "Skipped by user")
+                return
+            except Exception as exc:
+                reason = op.clean(f"{type(exc).__name__}: {exc}")[:500]
+                attempts.append(dict(id=step["id"], error=reason))
+                decision = guide.failure(step, exc)
+                if decision == "retry":
+                    continue
+                if decision != "skip":
+                    raise
+                skip(step, reason)
+                return
+
+    if result["files"]:
+        attempt(dict(id="profiles", method="profile", value="preview"), prepare_files)
+        if not file_plan:
+            for item in result["steps"]:
+                if item["method"] == "profile":
+                    skip(item, "Profile preview skipped")
     for step in result["steps"]:
-        preflight(step)
+        if step["method"] not in ("workflow", "profile"):
+            attempt(step, lambda step=step: preflight(step))
+    result["preflight_skips"] = list(skipped)
     with op.approved("library", result, confirm="INSTALL") as job:
         completed = []
 
         def record(current):
             op.profiles.write(
                 job / "progress.json",
-                json.dumps(dict(completed=completed, current=current), indent=2).encode(),
+                json.dumps(
+                    dict(completed=completed, current=current, skipped=skipped, errors=attempts),
+                    indent=2,
+                ).encode(),
             )
 
-        for step in result["steps"]:
-            if step["method"] == "profile":
-                continue
+        def check():
             if card not in catalog.detect():
                 raise ValueError("Target adapter changed")
+            if file_plan and str(folder.resolve()) != result["folder"]:
+                raise ValueError("Target folder changed")
+
+        previous = None
+
+        def run(step):
+            print("Running", step["id"], step["value"], flush=True)
+            if step["method"] == "workflow":
+                import tempfile
+
+                work = Path(tempfile.mkdtemp(prefix=step["value"] + "-", dir=job))
+                record({**step, "folder": str(work)})
+                return guide.execute(step, card, work, job, previous)
+            return {"id": step["id"], "installed": execute(step, job)}
+
+        record(None)
+        active = []
+        for step in result["steps"]:
+            if (step["method"], step["value"]) in failed:
+                continue
+            if step["method"] == "profile":
+                active.append(step)
+                continue
+            if step["method"] == "workflow" and blocked(step):
+                skip(step, "Prerequisite skipped")
+                record(None)
+                continue
             record(step)
-            print("Installing", step["id"], step["value"], flush=True)
-            completed.append({"id": step["id"], "installed": execute(step, job)})
+            while True:
+                outcome = attempt(step, lambda step=step: run(step), check)
+                if outcome is not None:
+                    if outcome.get("candidate"):
+                        previous = (Path(outcome["candidate"]), outcome["candidate_sha256"])
+                    completed.append(outcome)
+                    break
+                if (step["method"], step["value"]) in failed:
+                    break
             record(None)
-        if file_plan:
-            if card not in catalog.detect() or str(folder.resolve()) != result["folder"]:
-                raise ValueError("Target changed")
-            record("Application profiles")
-            op.install_mods(folder, file_plan, job)
-            completed.append({"files": list(file_plan)})
-            record(None)
-        print(json.dumps(completed, indent=2))
+        keep = []
+        for step in active:
+            if blocked(step):
+                skip(step, "Prerequisite skipped")
+            else:
+                keep.append(step["value"])
+        if keep:
+            final = dict(
+                id="profiles", method="profile", value="merged", title="Application profiles"
+            )
+            record(final)
+
+            def commit():
+                files = file_plan
+                if len(keep) != len(active):
+                    revised = plans.plan(",".join(keep), op.SYSTEM, vendor, generation, mode)[
+                        "files"
+                    ]
+                    print("Revised profile after skips", json.dumps(revised, indent=2))
+                    if input("Type APPLY for this reduced profile or Enter to skip: ") != "APPLY":
+                        raise guide.Skipped
+                    files = {
+                        name: (file_plan[name][0], merge(file_plan[name][0], text.encode(), name))
+                        for name, text in revised.items()
+                    }
+                check()
+                op.install_mods(folder, files, job)
+                completed.append({"files": list(files)})
+
+            attempt(final, commit, check)
+        record(None)
+        print(json.dumps({"completed": completed, "skipped": skipped}, indent=2))

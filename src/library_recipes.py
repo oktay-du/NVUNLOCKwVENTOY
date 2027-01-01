@@ -537,3 +537,31 @@ RECIPES["bios-004"]["Windows"].append(("portable", "hawaii-reader"))
 for key in ("bios-006", "bios-007", "bios-008"):
     for system in ("Windows", "Linux"):
         RECIPES[key][system].append(("portable", "editor"))
+
+# Components used by the guided and verified actions.
+register("Windows", "portable", {"polaris-editor": "a14"})
+register(
+    "Linux",
+    "apt",
+    {
+        "rocminfo": "a120 a121 a199",
+        "clinfo": "a189",
+        "rocm-device-libs-17": "a162",
+        "nvidia-cuda-samples": "n193",
+        "mesa-utils": "n52 a197",
+        "ffmpeg": "n120 n121 a118 i77 n117 a113",
+        "rocm-smi": "a198",
+        "vulkan-tools": "a59 a60",
+    },
+)
+register("Windows", "winget", {"Gyan.FFmpeg": "n120 n121 n117 a113 a118 i77"})
+for system in ("Linux", "Windows"):
+    register(system, "python", {"amd-quark": "a172", "nvidia-ml-py": "n199", "torch-xpu": "i70"})
+register("Linux", "portable", {"umu": "a67"})
+ASSETS["Linux", "umu"] = {
+    "repo": "Open-Wine-Components/umu-launcher",
+    "tag": "1.4.4",
+    "name": "umu-launcher-1.4.4-zipapp.tar",
+    "size": 430080,
+    "digest": "sha256:eb590691841f7fad3fc3ad8fd5db4ccb87849fe7948e62b28ece7a4ee48cc851",
+}

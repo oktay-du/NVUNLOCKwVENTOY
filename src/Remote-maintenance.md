@@ -24,7 +24,7 @@ The PowerShell wrapper accepts the same arguments when placed beside the Windows
 
 ## Installing library components
 
-Open **Mods → GPU mod library** and select **Installable only**. Add whole entries or choose the package or profile separately. Open the queue, change priority with the arrows and optionally add app presets. Pick the target OS. Enable SSH and enter an already verified alias for another PC. Choose **Review in terminal**. Studio only sends built-in IDs and the priority mode. The target independently identifies its adapter and asks for approval.
+Open **Mods → GPU mod library** and use **Tutorial steps** for workflows or **Installable only** for packages and settings. Add whole entries or select just the package, steps or profile. Open the queue, change priority with the arrows and optionally add app presets. Pick the target OS. Enable SSH and enter an already verified alias for another PC. Choose **Review in terminal**. Studio only sends built-in IDs and the priority mode. The target independently identifies its adapter and asks for approval.
 
 Example commands for the CLI and the PowerShell wrapper:
 
@@ -41,6 +41,18 @@ Example commands for the CLI and the PowerShell wrapper:
 - An entry may install a supporting tool only. Check the displayed component names. Editing guides operate on separate offline copies. The editor installation workflow never writes firmware.
 
 For RX 470, 480, 570 and 580 models, look up bios-001 through bios-003 in the library. Windows installs the portable Polaris BIOS Editor. Linux prepares Mono and Windows Forms via APT. Open the editor in a graphical session with mono PolarisBiosEditor.exe. The SSH installer never starts the editor. Use the Guide button to review each procedure before working with ROM copies.
+
+## Tutorial queue
+
+The [entry review](Library-review.md) covers the 278 previously unassigned entries. The full library contains 244 entries with component recipes and 265 with steps. They overlap. A total of 454 distinct entries can be queued on at least one platform. Use the same version of the target CLI on both machines.
+
+    nvunlock mod-plan bios-001,bios-002 --system Windows --vendor AMD --generation Polaris
+    nvunlock remote-manage my-linux-pc --system Linux --action install --selection amd-115,amd-065:steps
+
+- **all** schedules the available components and then the operation or manual checkpoint. **package** only prepares the tool. **steps** uses the existing target environment. Prerequisites such as a driver, running desktop session or working command on PATH may still be required. Each operation has its own folder under the target job. Driver inventory, encoder tests, generated project fragments and firmware backups each describe just that operation. Settings in another application may still require manual work.
+- **Studio** shows a scrollable instruction window. Select the original BIOS when requested. Supported desktop editors open after selection. Use **Copy working path** in the editor's Open dialog if needed. For other applications use **Open application** and choose a trusted local executable. Save the edited copy separately, exit the editor, select the saved file and choose **Done and continue**. **Previous ROM** copies the last completed candidate in this job. MPT exports are recorded separately. File length, identity and differences are checked for BIOS edits. Verify the board, memory and values independently. No tutorial writes GPU firmware.
+- **SSH** uses the interactive target terminal without a remote Studio session. Enter absolute paths on that computer. P accepts a previous candidate when offered. Use a graphical session or SFTP for manual editor work and provide the saved path on the target. D confirms completion, S skips, R retries after errors and an empty response cancels at checkpoints. Files stay on the target unless you transfer them yourself.
+- **Continue anyway** skips the current step and dependent operations. The queue continues with independent entries. Already installed packages and partial third-party changes can remain. Check before using **Retry**. A reduced profile needs its own approval. A changed device, lost session or cancelled approval stops the queue. Inspect progress.json for successful operations, manual confirmations, errors and skips. A skipped step is never recorded as an installed mod.
 
 ## GPU firmware
 

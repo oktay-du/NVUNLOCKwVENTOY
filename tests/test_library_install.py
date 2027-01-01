@@ -43,10 +43,12 @@ def test_every_install_path_is_reachable():
                 key, {"AMD": ["Polaris"], "Intel": ["Xe-HPG"], "NVIDIA": ["Ada"]}[item["vendor"]]
             )[0]
             steps = plans.plan(key, system, item["vendor"], generation)["steps"]
-            assert components == [s["method"] + "/" + s["value"] for s in steps], key
+            assert components == [
+                s["method"] + "/" + s["value"] for s in steps if s["method"] != "workflow"
+            ], key
             counts[key] = True
-    assert len(counts) == 230
-    assert len([key for key in counts if not key.startswith("bios-")]) == 223
+    assert len(counts) == 244
+    assert len([key for key in counts if not key.startswith("bios-")]) == 237
 
 
 def test_plan_mix_and_skip():
@@ -88,10 +90,10 @@ def test_order_profiles_and_packages():
     }
 
 
-def test_bios_is_editor_only():
+def test_bios_editor_shared_independent_steps():
     assert not plans.plan("amd-008", "Windows", "AMD", "RDNA3")["steps"]
     p = plans.plan("bios-001,bios-002,amd-008,amd-009", "Windows", "AMD", "Polaris")
-    assert len(p["steps"]) == 1 and p["steps"][0]["value"] == "polaris-editor"
+    assert len(p["steps"]) == 5 and p["steps"][0]["value"] == "polaris-editor"
     assert p["steps"][0]["bytes"] == 24759
     assert len(p["skipped"]) == 3 and not p["files"]
     assert "ONE CLICK TIMING PATCH" in mod_library.search("bios-001")["items"][0]["guide"]
@@ -100,13 +102,13 @@ def test_bios_is_editor_only():
 @pytest.mark.parametrize(
     "invalid",
     [
-        "amd-001",
+        "nv-102",
         "amd-042;whoami",
         "amd-042,amd-042",
         "-oProxyCommand",
         "amd-042:exe",
         "amd-042\n",
-        "bios-005",
+        "nv-141",
         "unknown",
         "../x",
     ],
@@ -175,7 +177,7 @@ def test_apt_dry_run_and_interruption(monkeypatch):
         return "Inst test [1.2] (1.3 unstable)"
 
     monkeypatch.setattr(install.subprocess, "check_output", simulate)
-    respond(monkeypatch, "1")
+    respond(monkeypatch, "1", "")
     with pytest.raises(ValueError, match="dependency"):
         install.menu("amd-041")
     assert calls == ["radeontop"] and not op.HOME.exists()
@@ -193,7 +195,7 @@ def test_stop_on_failed_component(monkeypatch):
         return step["value"]
 
     monkeypatch.setattr(install, "execute", execute)
-    respond(monkeypatch, "1", "INSTALL ABABAB")
+    respond(monkeypatch, "1", "INSTALL ABABAB", "")
     with pytest.raises(RuntimeError, match="fixture"):
         install.menu("amd-041,amd-043,amd-191")
     assert calls == ["radeontop", "goverlay"]
