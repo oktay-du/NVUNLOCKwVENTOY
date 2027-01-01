@@ -36,7 +36,8 @@ perf-alt=["msgspec"]
 dev=["ruff","mypy","bandit","vulture","radon","codespell","pip-audit",
      "pytest","pytest-cov","pytest-benchmark","hypothesis","mutmut","deptry"]
 [tool.pytest.ini_options]
-testpaths=["."]
+testpaths=["tests"]
+pythonpath=["src", "tests"]
 norecursedirs=["build", "build-venv", "dist", "Downloads", "Private", "Profiles", "Vault", "Backup", "UnlockerInstaller", "VentoyInstaller", "HANDOVER-*", ".*"]
 addopts="-q"
 

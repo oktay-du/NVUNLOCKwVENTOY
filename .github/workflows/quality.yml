@@ -40,8 +40,8 @@ jobs:
       - name: Run PowerShell 7 fixtures and Pester
         shell: pwsh
         run: |
-          ./Test-MediaFixtures.ps1
-          ./Test-LayoutFixtures.ps1
-          ./Test-OnceFixtures.ps1
-          ./Test-RecoveryFixtures.ps1
+          ./src/Test-MediaFixtures.ps1
+          ./src/Test-LayoutFixtures.ps1
+          ./src/Test-OnceFixtures.ps1
+          ./src/Test-RecoveryFixtures.ps1
           Invoke-Pester tests/pester -CI

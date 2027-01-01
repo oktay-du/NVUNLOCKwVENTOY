@@ -32,6 +32,8 @@ def inspect(name, data):
     path = PurePosixPath(name)
     if path.is_absolute() or "\\" in name or ".." in path.parts or PRIVATE.intersection(name.lower().split("/")):
         return "private or unsafe path"
+    if name.startswith("src/"):
+        name = name[4:]
     if name in MEDIA:
         if not data.startswith(b"\x89PNG\r\n\x1a\n" if name.endswith(".png") else b"GIF8"):
             return "unexpected media format"

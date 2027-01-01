@@ -91,3 +91,13 @@ venv/
 *.db
 *.ovmf
 /docs/de/history/
+
+/src/build/
+/src/dist/
+/src/Private/
+/src/Backups/
+/src/Downloads/
+/src/Profiles/
+/src/Vault/
+/src/LaptopPerformancePlus/Backup*/
+/src/LaptopPerformancePlus/Logs/

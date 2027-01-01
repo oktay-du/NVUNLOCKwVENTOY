@@ -9,11 +9,11 @@ with tempfile.TemporaryDirectory(prefix="nvunlock-") as temp:
     base=Path(temp)
     lib=base/"usr/lib/nvunlockwventoy"
     lib.mkdir(parents=True)
-    for file in [*Path(".").glob("*.py"), *map(Path,("catalog.json","models.json","boards.json","bundles.json","nvunlock","start.sh"))]:
+    for file in [*Path("src").glob("*.py"), *map(Path,("src/catalog.json","src/models.json","src/boards.json","src/bundles.json","nvunlock","start.sh"))]:
         if file.name.startswith("test_"):
             continue
         shutil.copyfile(file,lib/file.name)
-    shutil.copytree("locales",lib/"locales")
+    shutil.copytree("src/locales",lib/"locales")
     for name in ("nvunlock","start.sh"):
         (lib/name).chmod(0o755)
     for name in ("nvmod","nvunlock"):

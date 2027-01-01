@@ -12,7 +12,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 import front_image as g
 import maintenance_uki as uki
 from front_layout import MIB
