@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(prefix="nvunlock-") as temp:
     base=Path(temp)
     lib=base/"usr/lib/nvunlockwventoy"
     lib.mkdir(parents=True)
-    for file in [*Path("src").glob("*.py"), *map(Path,("src/catalog.json","src/models.json","src/boards.json","src/bundles.json","nvunlock","start.sh"))]:
+    for file in [*Path("src").glob("*.py"), *map(Path,("src/catalog.json","src/mod_library.json","src/models.json","src/boards.json","src/bundles.json","nvunlock","start.sh"))]:
         if file.name.startswith("test_"):
             continue
         shutil.copyfile(file,lib/file.name)
@@ -25,6 +25,7 @@ with tempfile.TemporaryDirectory(prefix="nvunlock-") as temp:
     doc.mkdir(parents=True)
     shutil.copyfile("LICENSE",doc/"copyright")
     shutil.copyfile("THIRD-PARTY.md",doc/"THIRD-PARTY.md")
+    shutil.copyfile("src/Remote-maintenance.md",doc/"Remote-maintenance.md")
     (base/"DEBIAN").mkdir()
     (base/"DEBIAN/control").write_text("""Package: nvunlockwventoy
 Version: 0.78.8

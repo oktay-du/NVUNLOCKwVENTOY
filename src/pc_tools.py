@@ -52,7 +52,7 @@ def open_dialog(parent):
         box.insert("1.0", data if isinstance(data,str) else json.dumps(data, indent=2, ensure_ascii=False))
         box.configure(state="disabled")
 
-    show(tr("Connect reads the selected PC's GPUs and drives. Remote drives cannot become local write targets.\n\nOn Windows, open Remote Desktop to work in Studio on the target PC. Check its disk selection there before writing. A firmware operation can disconnect your session. Keep a local recovery path available.\n\nFor Linux, inventory includes the PCI bus address and available AMD sensor readings. Temperature uses millidegrees Celsius and power uses microwatts."))
+    show(tr("Connect reads the selected PC's GPUs and drives. Remote drives cannot become local write targets.\n\nManage via SSH opens a terminal on the target. Its CLI must be on PATH. No Studio session is needed. Check the target name and device before confirming. Losing the connection during a flash can damage the card.\n\nFor Linux, inventory includes the PCI bus address and available AMD sensor readings. Temperature uses millidegrees Celsius and power uses microwatts."))
     pending = queue.Queue()
     busy = False
 
@@ -85,6 +85,13 @@ def open_dialog(parent):
                 if not re.fullmatch(remote.HOST, target):
                     raise ValueError("Enter the Windows hostname or IP address without a user name.")
                 subprocess.Popen([remote.system("mstsc.exe"), "/v:"+target])
+                return
+            if action in ("manage","resume"):
+                cmd = remote.manage_command(target,os_name,use_fleet,persist=action=="resume")
+                if remote.WIN:
+                    subprocess.Popen(cmd,creationflags=subprocess.CREATE_NEW_CONSOLE)
+                else:
+                    subprocess.Popen(["x-terminal-emulator","-e",*cmd])
                 return
             if action == "shell":
                 if not remote.WIN:
@@ -120,6 +127,12 @@ def open_dialog(parent):
     for key, title in (("nearby","Nearby"), ("trust","Verify SSH"), ("connect","Connect"),
                        ("shell","SSH terminal"), ("diagnose","SSDiag"),("mcp","Jarvis config"),("desktop","Remote Desktop")):
         ttk.Button(actions, text=tr(title), command=lambda k=key: launch(k)).pack(side="left", padx=3)
+
+    management = ttk.Frame(body)
+    management.pack(fill="x",pady=(0,10))
+    ttk.Button(management,text=tr("Manage via SSH"),command=lambda:launch("manage")).pack(side="left")
+    ttk.Button(management,text=tr("Linux tmux · open or resume"),command=lambda:launch("resume")).pack(side="left",padx=6)
+    ttk.Label(management,text=tr("Partitions · VBIOS · mods · registry · scripts")).pack(side="left")
 
     def compare():
         try:

@@ -1,0 +1,2502 @@
+{
+  "nv-001": {
+    "title": "NvStrapsReBar",
+    "effect": "Resizable BAR fuer Turing per UEFI-DXE-Driver",
+    "scope": "UEFI/Windows/Linux, GTX 1600/RTX 2000"
+  },
+  "nv-002": {
+    "title": "ReBarUEFI",
+    "effect": "Resizable BAR auf aelteren Mainboards per DXE-Modul",
+    "scope": "UEFI, RTX 3000/4000 u.a."
+  },
+  "nv-003": {
+    "title": "nv-uefi-unlocker",
+    "effect": "UEFI-Boot-App fuer GPU-Unlock/ReBAR-Kette vor OS-Start",
+    "scope": "UEFI, RTX 2000-5000/Laptop"
+  },
+  "nv-004": {
+    "title": "NV_30_DXE (RTX 3080 20GB ReBarFix)",
+    "effect": "BAR1-Erweiterung fuer speichergemoddete RTX 3080 20GB per DXE",
+    "scope": "UEFI, RTX 3080 20GB"
+  },
+  "nv-005": {
+    "title": "ada-unlock-uefi",
+    "effect": "UEFI-App fuer RTX 4090/L40 Server, BAR1-Option",
+    "scope": "UEFI/Linux, RTX 4090/L40"
+  },
+  "nv-006": {
+    "title": "UEFITool",
+    "effect": "Mainboard-UEFI-Image analysieren und DXE-Module einfuegen",
+    "scope": "Windows/Linux/macOS, alle"
+  },
+  "nv-007": {
+    "title": "EDK II",
+    "effect": "UEFI-DXE-Treiber selbst bauen (Basis fuer ReBAR-Module)",
+    "scope": "Linux/Windows, alle"
+  },
+  "nv-008": {
+    "title": "NVFlash",
+    "effect": "VBIOS sichern und flashen",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-009": {
+    "title": "GPU-Z VBIOS-Backup",
+    "effect": "VBIOS-Version, BAR-Groesse und Sensoren pruefen, ROM sichern",
+    "scope": "Windows, alle GeForce/Quadro"
+  },
+  "nv-010": {
+    "title": "TechPowerUp VGA BIOS Collection",
+    "effect": "Passendes Stock-/Partner-VBIOS zum Vergleich finden",
+    "scope": "Web, GTX 1000-RTX 5000/Quadro"
+  },
+  "nv-011": {
+    "title": "NVIDIA DisplayPort Firmware Update",
+    "effect": "DP-1.3/1.4-Blanking auf Pascal/Turing per GOP-Firmware-Fix",
+    "scope": "Windows, GTX 1000/1600, RTX 2000, Quadro"
+  },
+  "nv-012": {
+    "title": "Resizable BAR RTX-30-Aktivierung",
+    "effect": "VBIOS- plus Mainboard-BIOS-Update und Pruefung fuer ReBAR",
+    "scope": "Windows, RTX 3000"
+  },
+  "nv-013": {
+    "title": "Kepler BIOS Tweaker",
+    "effect": "VBIOS-Taktraten/Spannung/Luefter bei Kepler editieren",
+    "scope": "Windows, GTX 600/700/Quadro K"
+  },
+  "nv-014": {
+    "title": "Maxwell II BIOS Tweaker",
+    "effect": "VBIOS-Power-/Clock-Tabellen bei Maxwell editieren",
+    "scope": "Windows, GTX 900/Quadro M"
+  },
+  "nv-015": {
+    "title": "flashrom",
+    "effect": "SPI-Flash extern lesen/schreiben als Rettungsweg bei Brick",
+    "scope": "Linux/Windows, alle mit externem Programmer"
+  },
+  "nv-016": {
+    "title": "rEFInd Boot Manager",
+    "effect": "Boot-Kette Unlocker vor Windows/Linux grafisch steuern",
+    "scope": "UEFI, alle"
+  },
+  "nv-017": {
+    "title": "Ventoy Boot-Chain",
+    "effect": "Mehrere UEFI-Apps/ISOs von einem USB-Stick booten",
+    "scope": "UEFI, alle"
+  },
+  "nv-018": {
+    "title": "systemd-boot Eintraege",
+    "effect": "Kernel-Parameter wie pci=realloc fuer GPU-Boot setzen",
+    "scope": "Linux, alle"
+  },
+  "nv-019": {
+    "title": "GRUB Kernel-Parameter",
+    "effect": "iommu/pci/nvidia-Parameter dauerhaft in Bootloader setzen",
+    "scope": "Linux, alle"
+  },
+  "nv-020": {
+    "title": "Above 4G Decoding / CSM aus",
+    "effect": "UEFI-Voraussetzungen fuer grosses BAR1 und VFIO schaffen",
+    "scope": "UEFI, GTX 1000-RTX 5000"
+  },
+  "nv-021": {
+    "title": "NVCleanstall",
+    "effect": "Treiberpaket entschlacken, INF-Hardware-Support, MSI-Modus, Telemetrie aus",
+    "scope": "Windows, GTX 1000-RTX 5000/Quadro"
+  },
+  "nv-022": {
+    "title": "Display Driver Uninstaller (DDU)",
+    "effect": "Treiber reste-frei entfernen vor Neuinstallation/Rollback",
+    "scope": "Windows, alle"
+  },
+  "nv-023": {
+    "title": "NVIDIA Profile Inspector",
+    "effect": "Versteckte Treiberprofile, DLSS-Override, ReBAR-Flag, FPS-Limit pro Spiel",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-024": {
+    "title": "Profile Inspector Guide (DLSS/ReBAR)",
+    "effect": "DLSS-Preset, ReBAR und Fixes per Profil korrekt setzen",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-025": {
+    "title": "NVIDIA App Auto-OC/Overlay",
+    "effect": "Automatisches OC, Overlay, Treiber- und DLSS-Override-Verwaltung",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-026": {
+    "title": "Hardware-accelerated GPU Scheduling (HwSchMode)",
+    "effect": "HAGS ein/aus per Registry gegen Ruckler/Latenz testen",
+    "scope": "Windows 10/11, GTX 1000-RTX 5000"
+  },
+  "nv-027": {
+    "title": "TdrDelay Registry",
+    "effect": "Timeout-Erkennung bei langen CUDA-/Render-Kernels anpassen",
+    "scope": "Windows, alle"
+  },
+  "nv-028": {
+    "title": "MPO-Flicker-Fix (OverlayTestMode)",
+    "effect": "Multi-Plane-Overlay deaktivieren bei Flackern/Schwarzbild",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-029": {
+    "title": "MSI Utility v3",
+    "effect": "Message-Signaled Interrupts fuer GPU statt Line-IRQ setzen",
+    "scope": "Windows, alle"
+  },
+  "nv-030": {
+    "title": "Custom Resolution Utility (CRU)",
+    "effect": "EDID-Aufloesungen/Refreshraten ueberschreiben, FreeSync-Range editieren",
+    "scope": "Windows, alle"
+  },
+  "nv-031": {
+    "title": "Scaled Resolution Editor (SRE)",
+    "effect": "GPU-Skalierungs-Aufloesungen in EDID ergaenzen",
+    "scope": "Windows, alle"
+  },
+  "nv-032": {
+    "title": "NVIDIA Pixel Clock Patcher",
+    "effect": "Pixel-Clock-Limit fuer hohe Refreshraten/DL-DVI anheben",
+    "scope": "Windows, GTX 1000/1600/RTX 2000"
+  },
+  "nv-033": {
+    "title": "Blur Busters G-SYNC Settings Guide",
+    "effect": "G-SYNC plus V-SYNC plus FPS-Cap fuer minimale Latenz konfigurieren",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-034": {
+    "title": "Full-RGB-Range Fix",
+    "effect": "HDMI-Ausgabe von begrenzt auf vollen RGB-Bereich stellen",
+    "scope": "Windows, alle"
+  },
+  "nv-035": {
+    "title": "DLDSR-Konfiguration",
+    "effect": "Deep-Learning-DSR-Faktoren statt klassischem DSR aktivieren",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-036": {
+    "title": "RTX Video Super Resolution",
+    "effect": "Browser-Video per Tensor-Cores hochskalieren",
+    "scope": "Windows, RTX 3000/4000/5000"
+  },
+  "nv-037": {
+    "title": "NVIDIA Broadcast",
+    "effect": "KI-Rauschunterdrueckung, virtueller Hintergrund, Eye-Contact fuer Webcam",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-038": {
+    "title": "Special K",
+    "effect": "Frame-Pacing, HDR-Remaster, Textur-/Swapchain-Tweaks pro Spiel",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-039": {
+    "title": "ReShade",
+    "effect": "Shader-Postprocessing und Upscaling-Filter in Spiele injizieren",
+    "scope": "Windows/Linux, alle"
+  },
+  "nv-040": {
+    "title": "RTSS (RivaTuner Statistics Server)",
+    "effect": "FPS-Cap, Frame-Time-Graph, Scanline-Sync, OSD",
+    "scope": "Windows, alle"
+  },
+  "nv-041": {
+    "title": "CapFrameX",
+    "effect": "Frame-Time-Analyse und Overlay fuer GPU-Vergleiche",
+    "scope": "Windows, alle"
+  },
+  "nv-042": {
+    "title": "PresentMon",
+    "effect": "Praesentations-Latenz und Frame-Times messen (Intel-Tool, NVIDIA-tauglich)",
+    "scope": "Windows, alle"
+  },
+  "nv-043": {
+    "title": "Process Lasso GPU-Prioritaet",
+    "effect": "CPU-Affinitaet/Prioritaet fuer Spiele plus GPU-Workloads stabilisieren",
+    "scope": "Windows, alle"
+  },
+  "nv-044": {
+    "title": "G-Helper (ASUS Laptop GPU-Modi)",
+    "effect": "Hybrid/Ultimate-MUX, GPU-OC und Luefter ohne Armoury Crate",
+    "scope": "Windows, ASUS RTX-Laptops"
+  },
+  "nv-045": {
+    "title": "Lenovo Legion Toolkit",
+    "effect": "Hybrid-Modus, GPU-OC und Power-Modi auf Legion-Laptops",
+    "scope": "Windows, Lenovo RTX-Laptops"
+  },
+  "nv-046": {
+    "title": "Error 43 Fixer (eGPU/VM)",
+    "effect": "Code-43-Registry-Fix fuer eGPU- und VM-Setups",
+    "scope": "Windows, GTX 1000-RTX 4000"
+  },
+  "nv-047": {
+    "title": "DifferentSLIAuto",
+    "effect": "SLI mit unterschiedlichen Karten gleicher Architektur aktivieren",
+    "scope": "Windows, GTX 1000/RTX 2000"
+  },
+  "nv-048": {
+    "title": "NVIDIA Inspector (Legacy)",
+    "effect": "P-State- und Profil-Tweaks fuer aeltere Karten",
+    "scope": "Windows, GTX 700-1000"
+  },
+  "nv-049": {
+    "title": "Magpie Upscaler",
+    "effect": "Fenster-Upscaling per NIS/FSR/Anime4K fuer Spiele ohne DLSS",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-050": {
+    "title": "Lossless Scaling",
+    "effect": "Frame Generation und Upscaling fuer beliebige Spiele",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-051": {
+    "title": "ArchWiki NVIDIA (Haupt-Config)",
+    "effect": "Treiber, Early-KMS, Xorg/Wayland, Suspend-Fixes zentral konfigurieren",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-052": {
+    "title": "ArchWiki NVIDIA Optimus",
+    "effect": "Hybrid-Grafik, PRIME und Power-Management einrichten",
+    "scope": "Linux Laptop, GTX 1000-RTX 5000"
+  },
+  "nv-053": {
+    "title": "PRIME Render Offload",
+    "effect": "Apps gezielt auf dGPU rendern, iGPU zeigt an",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-054": {
+    "title": "EnvyControl",
+    "effect": "Integrated/Hybrid/NVIDIA-Modus plus RTD3 und Coolbits schalten",
+    "scope": "Linux Laptop, GTX 1600-RTX 5000"
+  },
+  "nv-055": {
+    "title": "optimus-manager",
+    "effect": "GPU-Modus-Wechsel mit Xorg-Konfiguration pro Modus",
+    "scope": "Linux Laptop, GTX 1000-RTX 4000"
+  },
+  "nv-056": {
+    "title": "supergfxctl",
+    "effect": "GPU-Switching-Daemon fuer Hybrid-Laptops (ASUS u.a.)",
+    "scope": "Linux Laptop, RTX 2000-5000"
+  },
+  "nv-057": {
+    "title": "switcheroo-control",
+    "effect": "Desktop-Integration Launch using Dedicated Graphics Card",
+    "scope": "Linux, alle Hybrid"
+  },
+  "nv-058": {
+    "title": "Bumblebee / bbswitch",
+    "effect": "Legacy-Optimus: dGPU per ACPI abschalten, optirun-Rendering",
+    "scope": "Linux, GTX 700-1000 Laptop"
+  },
+  "nv-059": {
+    "title": "system76-power Graphics Switching",
+    "effect": "Pop!_OS GPU-Modus Integrated/Hybrid/NVIDIA schalten",
+    "scope": "Linux Laptop, GTX 1000-RTX 4000"
+  },
+  "nv-060": {
+    "title": "LACT",
+    "effect": "OC/UV, Luefterkurven, Power-Limit und Profile unter Wayland/X11",
+    "scope": "Linux, GTX 1600-RTX 5000"
+  },
+  "nv-061": {
+    "title": "GreenWithEnvy (GWE)",
+    "effect": "Fan-Kurven, Clock-Offsets und Power-Limit per GTK-GUI",
+    "scope": "Linux X11, GTX 1000-RTX 4000"
+  },
+  "nv-062": {
+    "title": "TuxClocker",
+    "effect": "Clock-/Fan-/Power-Steuerung per Qt-GUI",
+    "scope": "Linux, GTX 1000-RTX 4000"
+  },
+  "nv-063": {
+    "title": "nvoclock",
+    "effect": "CLI-OC fuer NVIDIA unter Linux ohne Xorg-GUI",
+    "scope": "Linux, GTX 1000-RTX 3000"
+  },
+  "nv-064": {
+    "title": "Coolbits / nvidia-settings Xorg-Option",
+    "effect": "OC- und Fan-Steuerung in nvidia-settings freischalten",
+    "scope": "Linux X11, GTX 1000-RTX 5000"
+  },
+  "nv-065": {
+    "title": "ForceCompositionPipeline",
+    "effect": "Screen-Tearing unter X11 per Composition-Pipeline beheben",
+    "scope": "Linux X11, alle"
+  },
+  "nv-066": {
+    "title": "PreserveVideoMemoryAllocations",
+    "effect": "Suspend/Resume-Bildfehler durch VRAM-Erhalt beheben",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-067": {
+    "title": "nvidia-drm modeset/fbdev",
+    "effect": "DRM-KMS fuer Wayland und Flicker-free-Boot aktivieren",
+    "scope": "Linux, GTX 1600-RTX 5000"
+  },
+  "nv-068": {
+    "title": "Early KMS (mkinitcpio MODULES)",
+    "effect": "NVIDIA-Module frueh laden gegen Boot-Blackscreen",
+    "scope": "Linux, alle"
+  },
+  "nv-069": {
+    "title": "NVIDIA Open Kernel Modules",
+    "effect": "Offene Kernel-Module statt proprietaer, GSP-Firmware-Pfad",
+    "scope": "Linux, RTX 2000-5000/Quadro/Tesla"
+  },
+  "nv-070": {
+    "title": "egl-wayland",
+    "effect": "Wayland-EGL-External-Platform fuer NVIDIA-Treiber",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000"
+  },
+  "nv-071": {
+    "title": "egl-gbm",
+    "effect": "GBM-Backend fuer Wayland-Compositoren auf NVIDIA",
+    "scope": "Linux Wayland, RTX 2000-5000"
+  },
+  "nv-072": {
+    "title": "nvidia-vaapi-driver",
+    "effect": "VA-API ueber NVDEC fuer Browser-/Video-Hardwaredecode",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-073": {
+    "title": "Hyprland NVIDIA-Config",
+    "effect": "Multi-GPU, Cursor- und Sync-Fixes fuer Hyprland auf NVIDIA",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000"
+  },
+  "nv-074": {
+    "title": "KDE Plasma Wayland NVIDIA",
+    "effect": "Plasma-Wayland mit NVIDIA, Explicit-Sync und PRIME einrichten",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000"
+  },
+  "nv-075": {
+    "title": "Nouveau PowerManagement / Reclocking",
+    "effect": "Offener Treiber: pstate-Reclocking fuer alte Karten",
+    "scope": "Linux, GTX 700-1000"
+  },
+  "nv-076": {
+    "title": "envytools",
+    "effect": "NVIDIA-Hardware-Register und Firmware analysieren (Nouveau-Dev)",
+    "scope": "Linux, alle aelteren"
+  },
+  "nv-077": {
+    "title": "NVK (Mesa Vulkan)",
+    "effect": "Offener Vulkan-Treiber fuer Turing+ als Nouveau-Alternative",
+    "scope": "Linux, GTX 1600/RTX 2000-4000"
+  },
+  "nv-078": {
+    "title": "Zink OpenGL-auf-Vulkan",
+    "effect": "OpenGL-Apps ueber Vulkan/NVK oder proprietaeren Treiber fahren",
+    "scope": "Linux, alle"
+  },
+  "nv-079": {
+    "title": "DXVK",
+    "effect": "Direct3D 9-11 auf Vulkan, Async-/Config-Optionen fuer NVIDIA",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000"
+  },
+  "nv-080": {
+    "title": "VKD3D-Proton",
+    "effect": "Direct3D 12 auf Vulkan inkl. DLSS-/Reflex-Workarounds",
+    "scope": "Linux, RTX 2000-5000"
+  },
+  "nv-081": {
+    "title": "Proton (Valve)",
+    "effect": "Windows-Spiele mit NVIDIA-spezifischen Proton-Flags optimieren",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-082": {
+    "title": "GE-Proton",
+    "effect": "Proton-Fork mit Media-/FSR-/NVAPI-Patches",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-083": {
+    "title": "Gamescope",
+    "effect": "Micro-Compositor: Upscaling, FPS-Limit, HDR fuer Spiele-Session",
+    "scope": "Linux, GTX 1600-RTX 5000"
+  },
+  "nv-084": {
+    "title": "vkBasalt",
+    "effect": "Vulkan-Postprocessing: CAS-Schaerfe, FXAA, LUTs",
+    "scope": "Linux, alle"
+  },
+  "nv-085": {
+    "title": "MangoHud",
+    "effect": "Overlay fuer FPS, GPU-Last, Temp, VRAM, Frame-Times; Config-Datei",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-086": {
+    "title": "MSI Afterburner",
+    "effect": "OC/UV-Kurveneditor, Luefterkurve, Power-/Temp-Limit, OSD; Alternativen EVGA Precision X1 https://www.evga.com/precisionx1/ und ZOTAC FireStorm https://www.zotac.com/us/page/firestorm",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-087": {
+    "title": "NvidiaOverclocking Guide (LunarPSD)",
+    "effect": "UV/OC-Methodik, VBIOS-Flash-Ablauf und Stabilitaetstests",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-088": {
+    "title": "vfctl V/F-Kurven-CLI",
+    "effect": "Voltage-Frequency-Kurve per NVAPI ohne Afterburner schreiben",
+    "scope": "Windows, RTX 3000-5000"
+  },
+  "nv-089": {
+    "title": "HWiNFO GPU-Sensoren",
+    "effect": "Hotspot, GDDR6X-VRAM-Temp, Power und Throttling-Flags loggen",
+    "scope": "Windows, alle"
+  },
+  "nv-090": {
+    "title": "nvtop",
+    "effect": "htop-artiges GPU-Monitoring inkl. Jetson/Tegra",
+    "scope": "Linux, GTX 1000-RTX 5000/Jetson"
+  },
+  "nv-091": {
+    "title": "nvitop",
+    "effect": "Interaktiver NVIDIA-Prozess-Viewer plus CUDA-Device-Auswahl",
+    "scope": "Linux/Windows, alle CUDA-GPUs"
+  },
+  "nv-092": {
+    "title": "gpustat",
+    "effect": "Kompakte GPU-Statuszeile fuer Skripte und SSH-Sessions",
+    "scope": "Linux, alle CUDA-GPUs"
+  },
+  "nv-093": {
+    "title": "GPUUtil",
+    "effect": "Freie GPU per Python nach VRAM/Last auswaehlen",
+    "scope": "Linux/Windows, alle CUDA-GPUs"
+  },
+  "nv-094": {
+    "title": "btop GPU-Monitoring",
+    "effect": "Terminal-Monitor mit NVIDIA-GPU-Last, VRAM und Temp",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-095": {
+    "title": "Goverlay",
+    "effect": "MangoHud-/vkBasalt-Konfiguration per GUI erstellen",
+    "scope": "Linux, alle"
+  },
+  "nv-096": {
+    "title": "OCCT GPU-/VRAM-Test",
+    "effect": "Stabilitaets- und VRAM-Fehler-Test nach OC/UV",
+    "scope": "Windows, alle"
+  },
+  "nv-097": {
+    "title": "FurMark",
+    "effect": "Thermischer Stresstest fuer Kuehlung und Power-Limit",
+    "scope": "Windows/Linux, alle"
+  },
+  "nv-098": {
+    "title": "MSI Kombustor",
+    "effect": "GPU-Stresstest mit Artefakt-Scan",
+    "scope": "Windows, alle"
+  },
+  "nv-099": {
+    "title": "Unigine Superposition",
+    "effect": "Benchmark mit VRAM-/Temp-Protokoll fuer OC-Vergleich",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-100": {
+    "title": "memtest_vulkan",
+    "effect": "VRAM-Fehler unter Vulkan aufdecken (defekte/OC-Karten)",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-101": {
+    "title": "gpu-burn",
+    "effect": "CUDA-Stresstest mit Fehlerpruefung fuer Compute-Karten",
+    "scope": "Linux, Tesla/Quadro/RTX"
+  },
+  "nv-102": {
+    "title": "hashcat GPU-Tuning",
+    "effect": "Compute-Workload, Workload-Profile und Temp-Limits fuer CUDA/OpenCL",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-103": {
+    "title": "T-Rex Miner OC-Config",
+    "effect": "Mining-OC, LHR-/Power-Tuning und Watchdog pro GPU",
+    "scope": "Windows/Linux, RTX 2000-4000/CMP"
+  },
+  "nv-104": {
+    "title": "lolMiner Config",
+    "effect": "Mining-Algorithmen mit NVIDIA-OC- und Fan-Steuerung",
+    "scope": "Windows/Linux, GTX 1000-RTX 4000/CMP"
+  },
+  "nv-105": {
+    "title": "GMiner Config",
+    "effect": "Mining mit Power-/Temp-Limits und API-Monitoring",
+    "scope": "Windows/Linux, RTX 2000-4000/CMP"
+  },
+  "nv-106": {
+    "title": "NBMiner Config",
+    "effect": "Mining-OC und LHR-Unlock-Optionen historischer Treiber",
+    "scope": "Windows/Linux, RTX 3000/CMP"
+  },
+  "nv-107": {
+    "title": "ElmorLabs EVC2",
+    "effect": "Externe Spannungssteuerung fuer Extrem-OC (Hardware-Mod)",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-108": {
+    "title": "nvidia-smi Power-/Clock-Lock",
+    "effect": "Power-Limit, GPU-/Memory-Clock-Lock und Persistence setzen",
+    "scope": "Linux/Windows, Volta-RTX 5000/Tesla/Quadro"
+  },
+  "nv-109": {
+    "title": "NVIDIA Persistence Daemon",
+    "effect": "Treiberzustand halten, Start-Latenz und Reset-Probleme vermeiden",
+    "scope": "Linux, Tesla/Quadro/RTX"
+  },
+  "nv-110": {
+    "title": "DCGM (Data Center GPU Manager)",
+    "effect": "Health-Checks, Diagnose und Telemetrie fuer Server-GPUs",
+    "scope": "Linux, Tesla/Quadro/RTX Server"
+  },
+  "nv-111": {
+    "title": "keylase NVENC-Patch",
+    "effect": "Session-Limit fuer NVENC auf Consumer-Karten entfernen (Katalog, kein Detail)",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-112": {
+    "title": "keylase NvFBC-Patch",
+    "effect": "NvFBC-Capture auf Consumer-Karten freischalten (Katalog, kein Detail)",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-113": {
+    "title": "dartraiden NVIDIA-patcher (Windows)",
+    "effect": "3D-Beschleunigung fuer P10x/CMP-Mining-Karten und ES-Modelle",
+    "scope": "Windows, P106/P104/CMP 30HX-170HX"
+  },
+  "nv-114": {
+    "title": "dartraiden NVIDIA-patcher (Linux)",
+    "effect": "Mining-/ES-Karten unter Linux mit GSP-Optionen betreiben",
+    "scope": "Linux, P10x/CMP"
+  },
+  "nv-115": {
+    "title": "FFmpeg NVENC/NVDEC",
+    "effect": "Hardware-Encode/Decode H.264/HEVC/AV1 per ffmpeg konfigurieren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-116": {
+    "title": "NVEncC (rigaya)",
+    "effect": "Standalone-NVENC-Encoder mit Qualitaets-/Filter-Optionen",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-117": {
+    "title": "OBS Studio NVENC",
+    "effect": "Streaming/Recording mit NVENC-Presets und Psycho-Visual-Tuning",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-118": {
+    "title": "HandBrake NVEnc",
+    "effect": "Transcoding mit NVENC-Qualitaetsstufen konfigurieren",
+    "scope": "Windows/Linux/macOS, GTX 1000-RTX 5000"
+  },
+  "nv-119": {
+    "title": "StaxRip NVEnc",
+    "effect": "Encoding-Frontend mit NVEncC-, Filter- und Batch-Config",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-120": {
+    "title": "Jellyfin NVIDIA Hardware-Acceleration",
+    "effect": "NVDEC/NVENC-Transcoding im Medienserver einrichten",
+    "scope": "Linux/Windows Docker, GTX 1000-RTX 5000"
+  },
+  "nv-121": {
+    "title": "Plex Hardware-Transcoding",
+    "effect": "NVENC/NVDEC-Transcoding und Tonemapping konfigurieren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000/Quadro"
+  },
+  "nv-122": {
+    "title": "Tdarr GPU-Transcoding",
+    "effect": "Automatisierte Bibliotheks-Transcodes per NVENC-Plugins",
+    "scope": "Windows/Linux Docker, GTX 1000-RTX 5000"
+  },
+  "nv-123": {
+    "title": "Frigate NVDEC-Config",
+    "effect": "Kamera-Streams per NVDEC dekodieren, TensorRT-Detektor",
+    "scope": "Linux Docker, GTX 1000-RTX 4000/Jetson"
+  },
+  "nv-124": {
+    "title": "GStreamer nvcodec",
+    "effect": "nvh264enc/nvdec-Elemente fuer Pipelines konfigurieren",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson"
+  },
+  "nv-125": {
+    "title": "mpv hwdec=nvdec",
+    "effect": "Video-Playback mit NVDEC und GPU-Shadern konfigurieren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-126": {
+    "title": "Sunshine (Moonlight-Host)",
+    "effect": "Game-Streaming-Host mit NVENC/NvFBC-Capture",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-127": {
+    "title": "Apollo (Sunshine-Fork)",
+    "effect": "Streaming-Host mit virtuellem Display und HDR-Erweiterungen",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-128": {
+    "title": "Moonlight Qt Client",
+    "effect": "Streaming-Client: Bitrate, HDR, Frame-Pacing fuer NVENC-Hosts",
+    "scope": "Windows/Linux/macOS, alle"
+  },
+  "nv-129": {
+    "title": "Video Encode/Decode GPU Support Matrix",
+    "effect": "NVENC/NVDEC-Generationen und Codec-Support pro GPU pruefen",
+    "scope": "Web, GTX 1000-RTX 5000/Quadro/Tesla"
+  },
+  "nv-130": {
+    "title": "MAXINE VFX SDK",
+    "effect": "KI-Videoeffekte: Hintergrund, Denoise, Super-Resolution",
+    "scope": "Windows/Linux, RTX 2000-5000"
+  },
+  "nv-131": {
+    "title": "CUDA Installation Guide Linux",
+    "effect": "Toolkit, Treiber-Matching und Post-Install-Config",
+    "scope": "Linux, alle CUDA-GPUs/Jetson"
+  },
+  "nv-132": {
+    "title": "CUDA Compatibility / Forward-Compat",
+    "effect": "Neueres CUDA auf aelterem Treiber per Compat-Paket fahren",
+    "scope": "Linux, Tesla/Quadro/RTX"
+  },
+  "nv-133": {
+    "title": "CUDA_VISIBLE_DEVICES / Env-Vars",
+    "effect": "GPUs fuer Prozesse maskieren und Reihenfolge festlegen",
+    "scope": "Linux/Windows, Multi-GPU alle"
+  },
+  "nv-134": {
+    "title": "NVIDIA Container Toolkit",
+    "effect": "GPUs in Docker/Podman mit Runtime- und CDI-Config",
+    "scope": "Linux, GTX 1000-RTX 5000/Tesla/Jetson"
+  },
+  "nv-135": {
+    "title": "Docker GPU Resource Constraints",
+    "effect": "Container-GPU-Zugriff per --gpus und Device-Requests",
+    "scope": "Linux/Windows WSL, alle CUDA-GPUs"
+  },
+  "nv-136": {
+    "title": "WSL CUDA User Guide",
+    "effect": "CUDA in WSL2 mit Windows-Treiber einrichten",
+    "scope": "Windows WSL2, GTX 1000-RTX 5000"
+  },
+  "nv-137": {
+    "title": "Kubernetes GPU Operator",
+    "effect": "Treiber, Toolkit und DCGM als Cluster-Operator verwalten",
+    "scope": "Linux K8s, Tesla/Quadro/RTX Server"
+  },
+  "nv-138": {
+    "title": "MIG User Guide",
+    "effect": "A100/H100/RTX-Server-GPU in isolierte Instanzen teilen",
+    "scope": "Linux, A100/H100/RTX 6000 Ada u.a."
+  },
+  "nv-139": {
+    "title": "CUDA MPS",
+    "effect": "Mehrere Prozesse parallel auf einer GPU mit Quoten fahren",
+    "scope": "Linux, Tesla/Quadro/RTX"
+  },
+  "nv-140": {
+    "title": "vGPU User Guide",
+    "effect": "Virtuelle GPUs fuer Hypervisor konfigurieren und lizenzieren",
+    "scope": "Linux/Windows Hypervisor, Tesla/Quadro/RTX Server"
+  },
+  "nv-141": {
+    "title": "vgpu_unlock-rs",
+    "effect": "vGPU-Funktionen auf Consumer-/Quadro-Karten katalogisieren (kein Detail)",
+    "scope": "Linux, GTX 1000-RTX 3000/Quadro"
+  },
+  "nv-142": {
+    "title": "Fabric Manager (NVSwitch)",
+    "effect": "NVLink-Fabric auf DGX/HGX-Systemen initialisieren",
+    "scope": "Linux, A100/H100 NVSwitch"
+  },
+  "nv-143": {
+    "title": "GPUDirect Storage",
+    "effect": "NVMe-zu-GPU-Datenpfad ohne CPU-Kopie konfigurieren",
+    "scope": "Linux, RTX 3000-5000/Tesla/Quadro"
+  },
+  "nv-144": {
+    "title": "Xid Errors Doku",
+    "effect": "GPU-Fehlercodes diagnostizieren und Massnahmen ableiten",
+    "scope": "Linux, Tesla/Quadro/RTX"
+  },
+  "nv-145": {
+    "title": "TensorRT",
+    "effect": "Modelle als optimierte Engines mit FP16/INT8/FP8 bauen",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson"
+  },
+  "nv-146": {
+    "title": "TensorRT-LLM",
+    "effect": "LLM-Inference mit Quantisierung und Paged KV-Cache",
+    "scope": "Linux, RTX 3000-5000/Tesla"
+  },
+  "nv-147": {
+    "title": "llama.cpp CUDA-Backend",
+    "effect": "GGUF-LLMs mit CUDA, Flash-Attention und MoE-Offload fahren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000/Jetson"
+  },
+  "nv-148": {
+    "title": "whisper.cpp CUDA",
+    "effect": "Speech-to-Text mit CUDA-Beschleunigung konfigurieren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-149": {
+    "title": "stable-diffusion.cpp CUDA",
+    "effect": "Bildgenerierung lokal mit CUDA-Backend und Quantisierung",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-150": {
+    "title": "ComfyUI CUDA-Config",
+    "effect": "Node-Workflows, VRAM-Management und Low-VRAM-Modi",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-151": {
+    "title": "vLLM GPU-Config",
+    "effect": "LLM-Serving mit PagedAttention, Tensor-Parallel und Quantisierung",
+    "scope": "Linux, RTX 3000-5000/Tesla"
+  },
+  "nv-152": {
+    "title": "ExLlamaV2",
+    "effect": "GPTQ/EXL2-LLM-Inference optimiert fuer Consumer-RTX",
+    "scope": "Windows/Linux, RTX 2000-5000"
+  },
+  "nv-153": {
+    "title": "FlashAttention",
+    "effect": "Speichereffiziente Attention-Kernel fuer Training/Inference",
+    "scope": "Linux, RTX 3000-5000/Tesla"
+  },
+  "nv-154": {
+    "title": "bitsandbytes",
+    "effect": "8-/4-Bit-Quantisierung und paged Optimizer auf CUDA",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000"
+  },
+  "nv-155": {
+    "title": "PyTorch CUDA Semantics",
+    "effect": "Allocator, Streams und Speicher-Fragmentierung konfigurieren",
+    "scope": "Linux/Windows, alle CUDA-GPUs"
+  },
+  "nv-156": {
+    "title": "ONNX Runtime CUDA EP",
+    "effect": "CUDA-Execution-Provider mit Arena-/Stream-Optionen",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson"
+  },
+  "nv-157": {
+    "title": "jetson-containers",
+    "effect": "Modulare CUDA-/ML-Container fuer Jetson/JetPack bauen",
+    "scope": "Jetson Orin/Xavier/Nano"
+  },
+  "nv-158": {
+    "title": "jetson_stats (jtop)",
+    "effect": "Jetson GPU/CPU/Power-Monitoring und nvpmodel-Steuerung",
+    "scope": "Jetson alle"
+  },
+  "nv-159": {
+    "title": "jetson-inference",
+    "effect": "TensorRT-Inference-Tutorials fuer Jetson-Kameras/Modelle",
+    "scope": "Jetson alle"
+  },
+  "nv-160": {
+    "title": "JetPack Install Guide",
+    "effect": "JetPack/L4T flashen und CUDA/TensorRT-Stack einrichten",
+    "scope": "Jetson Orin/Xavier/Nano"
+  },
+  "nv-161": {
+    "title": "OptiScaler",
+    "effect": "Upscaler/Frame-Gen in Spielen tauschen: DLSS/FSR/XeSS-Bridge",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-162": {
+    "title": "DLSS Swapper",
+    "effect": "DLSS-/FSR-/XeSS-DLL-Versionen pro Spiel verwalten",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-163": {
+    "title": "DLSSTweaks",
+    "effect": "DLSS-Skalierungsfaktoren, DLAA-Forcing und Presets pro Spiel",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-164": {
+    "title": "dlssg-to-fsr3 (Nukem)",
+    "effect": "DLSS Frame Generation durch FSR3-FG ersetzen fuer RTX 2000/3000",
+    "scope": "Windows, RTX 2000/3000"
+  },
+  "nv-165": {
+    "title": "DLSS SDK",
+    "effect": "DLSS Super Resolution/Ray Reconstruction in eigene Apps integrieren",
+    "scope": "Windows/Linux, RTX 2000-5000"
+  },
+  "nv-166": {
+    "title": "NVIDIA Image Scaling SDK (NIS)",
+    "effect": "Spatial-Upscaling plus Schaerfung als Shader integrieren",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000"
+  },
+  "nv-167": {
+    "title": "Streamline SDK",
+    "effect": "DLSS/Reflex/Frame-Gen einheitlich in Spiele integrieren",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-168": {
+    "title": "RTX Remix",
+    "effect": "Klassische Spiele mit Path-Tracing und DLSS remastern",
+    "scope": "Windows, RTX 3000-5000"
+  },
+  "nv-169": {
+    "title": "RTX HDR / Dynamic Vibrance Config",
+    "effect": "SDR-zu-HDR und Farb-Boost per NVIDIA App/Treiberprofil",
+    "scope": "Windows, RTX 2000-5000"
+  },
+  "nv-170": {
+    "title": "Reflex Low Latency Config",
+    "effect": "Reflex/Ultra-Low-Latency und FPS-Cap fuer minimale Eingabelatenz",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-171": {
+    "title": "Ansel / Freestyle Filter",
+    "effect": "Foto-Modus und Post-Filter in unterstuetzten Spielen",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-172": {
+    "title": "ShadowPlay / NVIDIA Overlay Aufnahme",
+    "effect": "NVENC-Aufnahme, Instant Replay und Highlights konfigurieren",
+    "scope": "Windows, GTX 1000-RTX 5000"
+  },
+  "nv-173": {
+    "title": "Lutris NVIDIA-Config",
+    "effect": "Wine-/Proton-Laeufer mit NVAPI/DLSS-Optionen pro Spiel",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-174": {
+    "title": "Heroic Games Launcher",
+    "effect": "Epic/GOG-Spiele mit Proton und GPU-Optionen verwalten",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000"
+  },
+  "nv-175": {
+    "title": "Bottles GPU-Config",
+    "effect": "Wine-Prefixe mit DXVK/VKD3D und GPU-Auswahl konfigurieren",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-176": {
+    "title": "Steam Linux NVIDIA-Config",
+    "effect": "Steam/Proton mit PRIME-Offload und Shader-Pre-Caching",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-177": {
+    "title": "External GPU (eGPU) ArchWiki",
+    "effect": "Thunderbolt/OCuLink-eGPU unter Linux einrichten",
+    "scope": "Linux, GTX 1000-RTX 5000 eGPU"
+  },
+  "nv-178": {
+    "title": "eGPU.io Builds-Forum",
+    "effect": "Konkrete eGPU-Builds, Fehlercodes und Loesungen pro Laptop",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000 eGPU"
+  },
+  "nv-179": {
+    "title": "Mosaic / Surround Multi-Display",
+    "effect": "Mehrere Monitore als eine Flaeche (Quadro Mosaic / GeForce Surround)",
+    "scope": "Windows/Linux, Quadro/RTX"
+  },
+  "nv-180": {
+    "title": "PhysX Dedicated GPU",
+    "effect": "Zweite Karte als dedizierte PhysX-/Compute-Karte zuweisen",
+    "scope": "Windows, GTX 1000-RTX 4000 Multi-GPU"
+  },
+  "nv-181": {
+    "title": "PCI Passthrough via OVMF (ArchWiki)",
+    "effect": "GPU per VFIO an VM durchreichen inkl. IOMMU-Gruppen",
+    "scope": "Linux Host, GTX 1000-RTX 5000"
+  },
+  "nv-182": {
+    "title": "Proxmox PCI Passthrough",
+    "effect": "GPU-Passthrough in Proxmox VE mit OVMF und ROM-File",
+    "scope": "Linux Proxmox, GTX 1000-RTX 5000/Quadro/Tesla"
+  },
+  "nv-183": {
+    "title": "Looking Glass",
+    "effect": "VM-Framebuffer per Shared Memory latenzarm auf Host anzeigen",
+    "scope": "Linux Host/Windows Guest, GTX 1000-RTX 5000"
+  },
+  "nv-184": {
+    "title": "Looking Glass Doku (kvmfr/IDD)",
+    "effect": "kvmfr-Modul, IVSHMEM-Groesse und IDD-Treiber konfigurieren",
+    "scope": "Linux/Windows VM, alle Passthrough-GPUs"
+  },
+  "nv-185": {
+    "title": "vfio-pci Binding / Driver Override",
+    "effect": "GPU beim Boot an vfio-pci statt nvidia binden",
+    "scope": "Linux, alle Passthrough-GPUs"
+  },
+  "nv-186": {
+    "title": "KVM Hidden State / Hypervisor-Flag",
+    "effect": "Code 43 in VM durch versteckten Hypervisor beheben",
+    "scope": "Linux Host/Windows Guest, GTX 1000-RTX 4000"
+  },
+  "nv-187": {
+    "title": "ACS Override Patch (Katalog)",
+    "effect": "IOMMU-Gruppen auftrennen fuer Passthrough ohne ACS (kein Detail)",
+    "scope": "Linux, alle Passthrough-GPUs"
+  },
+  "nv-188": {
+    "title": "ROM-File / VBIOS-Dump fuer Passthrough",
+    "effect": "GPU-ROM fuer VM-Boot bereitstellen, Header bereinigen",
+    "scope": "Linux Host, GTX 1000-RTX 5000"
+  },
+  "nv-189": {
+    "title": "Single-GPU Passthrough Hooks",
+    "effect": "Display-Manager stoppen, GPU an VM geben, danach zurueckholen",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "nv-190": {
+    "title": "Nsight Systems",
+    "effect": "CUDA-/CPU-Timeline profilieren und Bottlenecks finden",
+    "scope": "Windows/Linux, alle CUDA-GPUs"
+  },
+  "nv-191": {
+    "title": "Nsight Compute",
+    "effect": "Kernel-Level-Profiling: Occupancy, Memory-Throughput, Warp-Stalls",
+    "scope": "Windows/Linux, Volta-RTX 5000"
+  },
+  "nv-192": {
+    "title": "nvbandwidth",
+    "effect": "Host-Device- und NVLink-Kopierbandbreite messen",
+    "scope": "Linux, RTX 3000-5000/Tesla"
+  },
+  "nv-193": {
+    "title": "cuda-samples deviceQuery",
+    "effect": "CUDA-Faehigkeit, Compute-Capability und Treiber-Match pruefen",
+    "scope": "Windows/Linux, alle CUDA-GPUs"
+  },
+  "nv-194": {
+    "title": "DCGM Exporter / Prometheus",
+    "effect": "GPU-Metriken fuer Prometheus/Grafana exportieren",
+    "scope": "Linux, Tesla/Quadro/RTX Server"
+  },
+  "nv-195": {
+    "title": "gpu-monitoring-tools (dcgm/dcgmi Legacy)",
+    "effect": "Legacy-Monitoring und Health-Checks fuer Tesla-Karten",
+    "scope": "Linux, Tesla/Quadro"
+  },
+  "nv-196": {
+    "title": "ECC ein/aus per nvidia-smi",
+    "effect": "ECC fuer VRAM-Kapazitaet vs. Zuverlaessigkeit umschalten",
+    "scope": "Linux/Windows, RTX 4000/5000/Tesla/Quadro"
+  },
+  "nv-197": {
+    "title": "GPU Reset / Row Remapping",
+    "effect": "GPU nach Xid-Fehler zuruecksetzen, defekte VRAM-Zeilen remappen",
+    "scope": "Linux, Tesla/Quadro/RTX Server"
+  },
+  "nv-198": {
+    "title": "Tesla/Quadro Treiber-Branch-Config",
+    "effect": "Production-/New-Feature-Branch fuer Workstation/Server waehlen",
+    "scope": "Linux/Windows, Quadro/Tesla/RTX Server"
+  },
+  "nv-199": {
+    "title": "NVML API Doku",
+    "effect": "Eigene Monitoring-/Steuer-Tools per NVML bauen",
+    "scope": "Windows/Linux, alle"
+  },
+  "nv-200": {
+    "title": "Secure Boot MOK-Signing fuer DKMS",
+    "effect": "NVIDIA-DKMS-Modul fuer Secure Boot signieren statt SB abschalten",
+    "scope": "Linux, GTX 1000-RTX 5000"
+  },
+  "amd-001": {
+    "title": "MorePowerTool (MPT)",
+    "effect": "SoftPowerPlayTable in Registry: Powerlimit, Spannungen, Takte, Luefter ueber WattMan-Limits",
+    "scope": "Windows, RDNA1-4/Navi"
+  },
+  "amd-002": {
+    "title": "Red BIOS Editor (RBE)",
+    "effect": "MPT-PowerPlay-Werte direkt ins VBIOS schreiben, flashbares ROM erzeugen",
+    "scope": "Windows, RX 5600/5700 XT"
+  },
+  "amd-003": {
+    "title": "MorePowerTool Guide",
+    "effect": "MPT-Setup, SPPT schreiben, Mining/Gaming-Profile",
+    "scope": "Windows, RDNA1-3"
+  },
+  "amd-004": {
+    "title": "RX 5700 XT BIOS-Mod Manual",
+    "effect": "RBE+MPT VBIOS-Mod mit Timings, Power- und Fan-Werten",
+    "scope": "Windows/HiveOS, RX 5700 XT"
+  },
+  "amd-005": {
+    "title": "RX 5700 Unlock via MPT",
+    "effect": "RX 5700 auf XT-Power/Taktlimits per SPPT oder VBIOS anheben",
+    "scope": "Windows, RX 5700"
+  },
+  "amd-006": {
+    "title": "R.ID / Radeon-ID Community Driver",
+    "effect": "Mod-Treiber: neue Adrenalin-Komponenten, SAM/ReBAR, Features fuer alte GPUs",
+    "scope": "Windows, Polaris/Vega/RDNA1-2, FirePro/APU"
+  },
+  "amd-007": {
+    "title": "NimeZ Noise Suppression Mod",
+    "effect": "AMD Noise Suppression auf Pre-RDNA2 freischalten",
+    "scope": "Windows, GCN/Polaris/Vega"
+  },
+  "amd-008": {
+    "title": "Polaris BIOS Editor",
+    "effect": "VBIOS-Timings, Power, Takte, One-Click Timing Patch, RX 580 2048SP",
+    "scope": "Windows/Linux Mono, RX 460-590"
+  },
+  "amd-009": {
+    "title": "Polaris BIOS Editor Releases",
+    "effect": "Fertige PBE-Builds fuer RX400/500 VBIOS-Mods",
+    "scope": "Windows, RX400/500"
+  },
+  "amd-010": {
+    "title": "AMD Memory Tweak (amdmemtweak)",
+    "effect": "VRAM-Timings live aendern ohne Flash",
+    "scope": "Linux/Windows, Polaris/Vega"
+  },
+  "amd-011": {
+    "title": "amdmemtweak Polaris/Vega Settings",
+    "effect": "Getestete Timing-Profile und Support-Thread",
+    "scope": "HiveOS/Linux, RX470-580/Vega56/64"
+  },
+  "amd-012": {
+    "title": "RX 480/580 Conversion BIOS Mod",
+    "effect": "RX470/480 zu 570/580 konvertieren, GOP/Checksum-Fix",
+    "scope": "Windows, RX470/480/570/580"
+  },
+  "amd-013": {
+    "title": "RX 580 2048SP zu RX 580 Mod",
+    "effect": "Device-ID/GOP-VBIOS-Mod fuer 2048SP-Karten, macOS/Windows-Erkennung",
+    "scope": "Windows/macOS, RX580 2048SP"
+  },
+  "amd-014": {
+    "title": "VBIOS Mod Guide GCN4",
+    "effect": "ATIFlash-Workflow, Powerlimit/Takt-Maxima, Dual-BIOS-Rettung",
+    "scope": "Windows, HD2000-RX580"
+  },
+  "amd-015": {
+    "title": "AMDVBFlash / ATIFlash",
+    "effect": "VBIOS sichern, flashen, wiederherstellen",
+    "scope": "Windows, RX400-RDNA4/FirePro"
+  },
+  "amd-016": {
+    "title": "TechPowerUp VGA BIOS Collection",
+    "effect": "Original-/Partner-VBIOS als Mod-Basis und Rettungs-ROM",
+    "scope": "Windows, alle Radeon/FirePro"
+  },
+  "amd-017": {
+    "title": "GPU-Z VBIOS Dump",
+    "effect": "GPU-Daten auslesen und VBIOS vor Mod sichern",
+    "scope": "Windows, alle Radeon"
+  },
+  "amd-018": {
+    "title": "Display Driver Uninstaller (DDU)",
+    "effect": "Treiber reste-frei entfernen vor Mod-Treiber/Wechsel",
+    "scope": "Windows, alle Radeon"
+  },
+  "amd-019": {
+    "title": "AMD Cleanup Utility",
+    "effect": "Offizielles Entfernen aller AMD-Treiberkomponenten",
+    "scope": "Windows, Radeon/APU"
+  },
+  "amd-020": {
+    "title": "MSI Afterburner AMD OC/UV",
+    "effect": "Takt, Spannung, Powerlimit, Luefterkurve, ULPS-Schalter",
+    "scope": "Windows, RX400-RDNA4"
+  },
+  "amd-021": {
+    "title": "OverdriveNTool",
+    "effect": "WattMan-Profile per CLI/GUI fuer Polaris/Vega/Navi setzen",
+    "scope": "Windows, RX400/500/Vega/RDNA1"
+  },
+  "amd-022": {
+    "title": "Custom Resolution Utility (CRU)",
+    "effect": "EDID: Custom-Aufloesungen, FreeSync-Range, Refresh-Overclock",
+    "scope": "Windows, Radeon/APU"
+  },
+  "amd-023": {
+    "title": "AMD/ATI Pixel Clock Patcher",
+    "effect": "Pixel-Clock-Limit fuer hohe Aufloesung/Hz und modifizierte Treiber",
+    "scope": "Windows, GCN/Polaris/Vega"
+  },
+  "amd-024": {
+    "title": "HWiNFO AMD Sensoren",
+    "effect": "Hotspot, VRAM-Temp, Power, Throttling-Gruende auslesen",
+    "scope": "Windows, RX400-RDNA4/APU"
+  },
+  "amd-025": {
+    "title": "LibreHardwareMonitor",
+    "effect": "Open-Source Sensoren fuer Radeon-Takt/Temp/Power einbinden",
+    "scope": "Windows, Radeon/APU"
+  },
+  "amd-026": {
+    "title": "FanControl",
+    "effect": "Luefterkurven nach GPU-Hotspot/VRAM statt nur Core steuern",
+    "scope": "Windows, Radeon"
+  },
+  "amd-027": {
+    "title": "CapFrameX",
+    "effect": "Frametime-/Stutter-Analyse fuer OC/UV- und Treiber-Vergleiche",
+    "scope": "Windows, Radeon"
+  },
+  "amd-028": {
+    "title": "PresentMon",
+    "effect": "Frame-Praesentation, Latenz, GPU-Busy messen",
+    "scope": "Windows, Radeon"
+  },
+  "amd-029": {
+    "title": "OCAT Overlay",
+    "effect": "AMD Performance-Overlay und Capture-Analyse",
+    "scope": "Windows, Radeon"
+  },
+  "amd-030": {
+    "title": "Memtest Vulkan",
+    "effect": "VRAM-Fehler nach OC/Timing-Mod unter Vulkan pruefen",
+    "scope": "Windows/Linux, RX400-RDNA4"
+  },
+  "amd-031": {
+    "title": "LACT",
+    "effect": "OC/UV, Power-Cap, Fan-Curve, Profile, Monitoring per Daemon",
+    "scope": "Linux, Polaris-RDNA4/APU"
+  },
+  "amd-032": {
+    "title": "LACT Releases",
+    "effect": "Fertige DEB/RPM-Pakete fuer LACT",
+    "scope": "Linux, Polaris-RDNA4"
+  },
+  "amd-033": {
+    "title": "CoreCtrl",
+    "effect": "WattMan-artige Profile, Takte, Spannung, Luefter pro Anwendung",
+    "scope": "Linux, RX400-RX9000/APU"
+  },
+  "amd-034": {
+    "title": "CoreCtrl Wiki",
+    "effect": "Setup, ppfeaturemask, Profil- und Helper-Konfiguration",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-035": {
+    "title": "TuxClocker",
+    "effect": "Qt-OC-Tool fuer AMD-Takte, Spannung, Luefter",
+    "scope": "Linux, Polaris-RDNA3"
+  },
+  "amd-036": {
+    "title": "WattmanGTK",
+    "effect": "GTK-WattMan fuer amdgpu Overdrive-Sysfs",
+    "scope": "Linux, Vega/RDNA1-2"
+  },
+  "amd-037": {
+    "title": "amdgpu-clocks",
+    "effect": "DPM-Stufen und Spannungen per Script/Sysfs fixieren",
+    "scope": "Linux, Vega/RDNA1"
+  },
+  "amd-038": {
+    "title": "amdctl",
+    "effect": "AMD CPU/GPU P-State-Spannungen unter Linux anpassen",
+    "scope": "Linux, Ryzen APU"
+  },
+  "amd-039": {
+    "title": "radeon-profile",
+    "effect": "Profile, Takte, Luefter, Power fuer radeon/amdgpu",
+    "scope": "Linux, GCN/Polaris/Vega"
+  },
+  "amd-040": {
+    "title": "amdgpu_top",
+    "effect": "Detail-Monitoring: Engine, VRAM, Power, Throttling, Prozesse",
+    "scope": "Linux, Polaris-RDNA4/APU/Instinct"
+  },
+  "amd-041": {
+    "title": "radeontop",
+    "effect": "GPU-Auslastung und VRAM im Terminal",
+    "scope": "Linux, GCN-RDNA"
+  },
+  "amd-042": {
+    "title": "MangoHud",
+    "effect": "Overlay plus FPS-Limit, VSync, GPU-Stats, Logging",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-043": {
+    "title": "GOverlay",
+    "effect": "GUI fuer MangoHud- und vkBasalt-Configs",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-044": {
+    "title": "vkBasalt",
+    "effect": "Vulkan-Postprocessing: CAS-Schaerfe, SMAA, FXAA, LUT",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-045": {
+    "title": "gamescope",
+    "effect": "Micro-Compositor: FSR-Upscaling, Frame-Limit, HDR, VRR",
+    "scope": "Linux/SteamOS, Radeon/APU"
+  },
+  "amd-046": {
+    "title": "Arch Wiki AMDGPU",
+    "effect": "amdgpu-Parameter, Overdrive ppfeaturemask, Power, Firmware",
+    "scope": "Linux, GCN1.2-RDNA4/APU"
+  },
+  "amd-047": {
+    "title": "Arch Wiki ATI/Radeon",
+    "effect": "radeon-Treiber, Legacy-GCN, DPM und Fixes",
+    "scope": "Linux, HD2000-RX500/FirePro alt"
+  },
+  "amd-048": {
+    "title": "Arch Wiki PRIME",
+    "effect": "Hybrid-Grafik APU+dGPU, Offload und Render-Config",
+    "scope": "Linux, Ryzen APU+Radeon"
+  },
+  "amd-049": {
+    "title": "Arch Wiki PCI Passthrough OVMF",
+    "effect": "VFIO, IOMMU-Gruppen, GPU-Passthrough-Setup",
+    "scope": "Linux Host, Radeon/APU"
+  },
+  "amd-050": {
+    "title": "Gentoo Wiki AMDGPU",
+    "effect": "Kernel-Config, Firmware, USE-Flags fuer amdgpu",
+    "scope": "Linux, Polaris-RDNA4/APU"
+  },
+  "amd-051": {
+    "title": "Gentoo Wiki Radeon",
+    "effect": "Legacy-radeon, Firmware und Xorg-Config",
+    "scope": "Linux, GCN/FirePro alt"
+  },
+  "amd-052": {
+    "title": "Gentoo Wiki ROCm",
+    "effect": "ROCm-Pakete und Compute-Setup unter Gentoo",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-053": {
+    "title": "Debian AtiHowTo",
+    "effect": "AMD-Grafiktreiber und Firmware unter Debian einrichten",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-054": {
+    "title": "openSUSE AMD Graphics Drivers",
+    "effect": "amdgpu/radeon, Mesa und proprietaerer Stack",
+    "scope": "Linux, Radeon/APU/FirePro"
+  },
+  "amd-055": {
+    "title": "FreeBSD AMD GPU Matrix",
+    "effect": "Welche Radeon/APU mit drm-kmod laeuft, Firmware-Stand",
+    "scope": "FreeBSD, GCN-RDNA2/APU"
+  },
+  "amd-056": {
+    "title": "Mesa (RADV/ACO/radeonsi)",
+    "effect": "OpenGL/Vulkan-Treiber, ACO-Shadercompiler, RADV-Optionen",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-057": {
+    "title": "Mesa RADV Doku",
+    "effect": "RADV-Umgebungsvariablen, Debug, Perf-Optionen",
+    "scope": "Linux, Vega-RDNA4"
+  },
+  "amd-058": {
+    "title": "Mesa RadeonSI Doku",
+    "effect": "radeonsi-Optionen, Shader-Cache, Debug-Flags",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-059": {
+    "title": "Mesa ACO Doku",
+    "effect": "ACO-Compiler-Optionen und RADV-Anbindung",
+    "scope": "Linux, Vega-RDNA4"
+  },
+  "amd-060": {
+    "title": "AMDVLK Open Vulkan Driver",
+    "effect": "Alternativer Vulkan-Treiber statt RADV, PAL-basiert",
+    "scope": "Linux, Polaris-RDNA4/APU"
+  },
+  "amd-061": {
+    "title": "AMD PAL Platform Abstraction",
+    "effect": "Basis von AMDVLK/Windows-Treiber, Build-Config",
+    "scope": "Linux/Windows, RDNA"
+  },
+  "amd-062": {
+    "title": "linux-firmware AMDGPU Blobs",
+    "effect": "Aktuelle GPU-Firmware fuer Boot, Power, Video-Engine",
+    "scope": "Linux, Polaris-RDNA4/APU/Instinct"
+  },
+  "amd-063": {
+    "title": "DXVK",
+    "effect": "Direct3D9-11 auf Vulkan, Async/Config fuer Radeon",
+    "scope": "Linux/Windows, GCN-RDNA4"
+  },
+  "amd-064": {
+    "title": "VKD3D-Proton",
+    "effect": "Direct3D12 auf Vulkan mit RADV-Optimierungen",
+    "scope": "Linux, Vega-RDNA4/APU"
+  },
+  "amd-065": {
+    "title": "Proton",
+    "effect": "Steam-Play-Kompatibilitaet, AMD-spezifische Game-Fixes",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-066": {
+    "title": "GE-Proton",
+    "effect": "Proton-Fork mit Media-/FSR-/Game-Patches",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-067": {
+    "title": "umu-launcher",
+    "effect": "Proton ausserhalb Steam mit Prefix-Config nutzen",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-068": {
+    "title": "Lutris AMD Config",
+    "effect": "Runner-, DXVK-, FSR- und GPU-Optionen pro Spiel",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-069": {
+    "title": "Heroic Games Launcher",
+    "effect": "Epic/GOG mit Proton, FSR und GPU-Auswahl",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-070": {
+    "title": "Bottles",
+    "effect": "Wine-Prefixe mit DXVK/VKD3D und GPU-Optionen",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-071": {
+    "title": "vendor-reset",
+    "effect": "AMD Reset-Bug bei VFIO: GPU nach VM-Shutdown zuruecksetzen",
+    "scope": "Linux Host, Polaris/Vega/Navi"
+  },
+  "amd-072": {
+    "title": "Looking Glass",
+    "effect": "VFIO-Frame direkt auf Host anzeigen, niedrige Latenz",
+    "scope": "Linux Host/Windows Gast, Radeon"
+  },
+  "amd-073": {
+    "title": "Ryzen APU Passthrough Proxmox",
+    "effect": "780M/Phoenix iGPU-Passthrough, VBIOS/GOP, Reset-Fix",
+    "scope": "Proxmox, Ryzen 7040/8040 APU"
+  },
+  "amd-074": {
+    "title": "Raphael iGPU Reset Hook",
+    "effect": "Libvirt-Hook gegen weissen Screen/IO_PAGE_FAULT nach VM-Neustart",
+    "scope": "Linux, Ryzen 7000 Raphael iGPU"
+  },
+  "amd-075": {
+    "title": "RDNA4 VFIO Dynamic Binding",
+    "effect": "RX9070 Reset-Bug: dynamisches vfio-pci-Binding statt Boot-Binding",
+    "scope": "Linux, RDNA4 RX9070"
+  },
+  "amd-076": {
+    "title": "Proxmox 780M Passthrough Thread",
+    "effect": "8945HS/780M Code43- und Reset-Loesung im Detail",
+    "scope": "Proxmox/Windows Gast, Radeon 780M"
+  },
+  "amd-077": {
+    "title": "Single GPU Passthrough",
+    "effect": "Einzige Radeon an VM durchreichen und zurueckholen",
+    "scope": "Linux Host, RX400-RDNA3"
+  },
+  "amd-078": {
+    "title": "GPU Passthrough Manager",
+    "effect": "VFIO-Binding und IOMMU-Gruppen per GUI verwalten",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-079": {
+    "title": "RyzenAdj",
+    "effect": "APU Powerlimit, STAPM, Temperatur, iGPU-Takt per CLI",
+    "scope": "Windows/Linux, Ryzen APU Vega/RDNA2-3"
+  },
+  "amd-080": {
+    "title": "Universal x86 Tuning Utility",
+    "effect": "APU/CPU Power-, Temp- und iGPU-Profile mit Auto-Apply",
+    "scope": "Windows, Ryzen APU"
+  },
+  "amd-081": {
+    "title": "AMD APU Tuning Utility",
+    "effect": "Vorgaenger-Tool fuer Ryzen-APU Powerlimits und Presets",
+    "scope": "Windows, Ryzen APU"
+  },
+  "amd-082": {
+    "title": "Ryzen Controller",
+    "effect": "APU TDP/Temp-Profile fuer Laptops",
+    "scope": "Windows/Linux, Ryzen 2000-5000 APU"
+  },
+  "amd-083": {
+    "title": "Handheld Daemon (HHD)",
+    "effect": "TDP, GPU-Takt, Fan und Controller fuer AMD-Handhelds",
+    "scope": "Linux, Ryzen Z1/7840U APU"
+  },
+  "amd-084": {
+    "title": "Decky Loader",
+    "effect": "Plugin-System fuer Steam Deck GPU/TDP-Tools",
+    "scope": "SteamOS, Van Gogh APU RDNA2"
+  },
+  "amd-085": {
+    "title": "PowerTools Decky Plugin",
+    "effect": "CPU/GPU-Takte, SMT, TDP auf Steam Deck steuern",
+    "scope": "SteamOS, Van Gogh APU"
+  },
+  "amd-086": {
+    "title": "SimpleDeckyTDP",
+    "effect": "TDP- und GPU-Clock-Profile pro Spiel auf Steam Deck",
+    "scope": "SteamOS, Van Gogh/Sephiroth APU"
+  },
+  "amd-087": {
+    "title": "Bazzite AMD Config",
+    "effect": "SteamOS-artiges System mit Mesa, gamescope, Handheld-Fixes",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-088": {
+    "title": "ChimeraOS",
+    "effect": "Console-OS mit AMD-GPU/gamescope-Config fuer Wohnzimmer-PC",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-089": {
+    "title": "HoloISO",
+    "effect": "SteamOS-Image fuer generische AMD-APU/GPU-Hardware",
+    "scope": "Linux, Ryzen APU/Radeon"
+  },
+  "amd-090": {
+    "title": "NootedRed",
+    "effect": "Vega-APU-Grafikbeschleunigung unter macOS per Kext-Patch",
+    "scope": "macOS, Raven/Renoir/Cezanne APU"
+  },
+  "amd-091": {
+    "title": "NootRX",
+    "effect": "RDNA2 Navi22 unter macOS freischalten per Kext-Patch",
+    "scope": "macOS, RX6700/6750 XT"
+  },
+  "amd-092": {
+    "title": "WhateverGreen",
+    "effect": "AMD-GPU-Patches: agdpmod=pikera, Connector, DRM-Fixes macOS",
+    "scope": "macOS, Polaris/Vega/RDNA1-2"
+  },
+  "amd-093": {
+    "title": "AMD Vanilla Kernel Patches",
+    "effect": "Ryzen/APU-Kernel-Patches fuer OpenCore/macOS",
+    "scope": "macOS, Ryzen APU"
+  },
+  "amd-094": {
+    "title": "Dortania AMD GPU Guide",
+    "effect": "Welche Radeon unter macOS laeuft, Spoofing und Boot-Args",
+    "scope": "macOS, RX400-RDNA2"
+  },
+  "amd-095": {
+    "title": "OpenCorePkg",
+    "effect": "Bootloader-Config fuer AMD-GPU/APU Hackintosh",
+    "scope": "macOS, Radeon/APU"
+  },
+  "amd-096": {
+    "title": "OptiScaler",
+    "effect": "DLSS/XeSS-Eingang auf FSR2/3/4 ausgeben, Frame Generation nachruesten",
+    "scope": "Windows, RDNA1-4/APU"
+  },
+  "amd-097": {
+    "title": "dlssg-to-fsr3",
+    "effect": "DLSS Frame Generation durch FSR3 Frame Generation ersetzen",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-098": {
+    "title": "Magpie",
+    "effect": "Fenster-Upscaling mit FSR/CAS fuer Spiele ohne Upscaler",
+    "scope": "Windows, GCN-RDNA4/APU"
+  },
+  "amd-099": {
+    "title": "FidelityFX SDK",
+    "effect": "FSR Upscaling/FrameGen, CAS, SSSR in eigene Engine einbauen",
+    "scope": "Windows/Linux, RDNA1-4"
+  },
+  "amd-100": {
+    "title": "FidelityFX FSR2",
+    "effect": "FSR2 Temporal Upscaling Quellcode und Samples",
+    "scope": "Windows, GCN5-RDNA4"
+  },
+  "amd-101": {
+    "title": "FidelityFX CAS",
+    "effect": "Contrast Adaptive Sharpening Shader einbauen",
+    "scope": "Windows/Linux, GCN-RDNA4"
+  },
+  "amd-102": {
+    "title": "FidelityFX SSSR",
+    "effect": "Stochastic Screen Space Reflections fuer Radeon optimiert",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-103": {
+    "title": "FidelityFX Denoiser",
+    "effect": "Raytracing-Denoiser fuer RDNA2-4 einbauen",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-104": {
+    "title": "FidelityFX SSAO",
+    "effect": "Ambient Occlusion Effekt fuer AMD-GPUs",
+    "scope": "Windows, GCN-RDNA4"
+  },
+  "amd-105": {
+    "title": "FidelityFX LPM",
+    "effect": "Tone/Gamut-Mapping fuer HDR-Ausgabe",
+    "scope": "Windows, RDNA"
+  },
+  "amd-106": {
+    "title": "OpenFSR3 Unity URP",
+    "effect": "FSR3.1 Upscaling plus FrameGen in Unity6 nachruesten",
+    "scope": "Windows, RDNA1-4/APU"
+  },
+  "amd-107": {
+    "title": "Granblue Relink FSR Upscaler",
+    "effect": "FSR3.1 statt TAA in Granblue Fantasy Relink",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-108": {
+    "title": "EDPE Elite Dangerous FSR Mod",
+    "effect": "FSR3.1/4 Upscaling und FrameGen in Elite Dangerous",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-109": {
+    "title": "DynamicShaderFrameGen Skyrim",
+    "effect": "FSR3.1 Frame Generation in Skyrim SE per SKSE",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-110": {
+    "title": "ReShade",
+    "effect": "Post-Processing, CAS/SMAA-Shader auf Radeon anwenden",
+    "scope": "Windows/Linux, GCN-RDNA4"
+  },
+  "amd-111": {
+    "title": "Special K",
+    "effect": "Frame-Pacing, HDR, Texture-/Swapchain-Fixes fuer Radeon",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-112": {
+    "title": "AMF SDK",
+    "effect": "Hardware-Encode/Decode H264/HEVC/AV1 ueber AMF einbauen",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU"
+  },
+  "amd-113": {
+    "title": "OBS Studio AMF Encoder",
+    "effect": "AMF-Streaming/Recording-Settings fuer Radeon",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU"
+  },
+  "amd-114": {
+    "title": "HandBrake VCE/VAAPI",
+    "effect": "Hardware-Transcoding mit AMD VCE/VAAPI konfigurieren",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU"
+  },
+  "amd-115": {
+    "title": "FFmpeg VAAPI Guide",
+    "effect": "VAAPI Encode/Decode auf amdgpu, Filter und Codec-Config",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-116": {
+    "title": "FFmpeg AMF Guide",
+    "effect": "AMF-Encoder in FFmpeg unter Windows nutzen",
+    "scope": "Windows, Polaris-RDNA4"
+  },
+  "amd-117": {
+    "title": "mpv VAAPI Config",
+    "effect": "Hardware-Decoding und GPU-Next Rendering auf Radeon",
+    "scope": "Linux/Windows, GCN-RDNA4/APU"
+  },
+  "amd-118": {
+    "title": "Jellyfin AMD Transcoding",
+    "effect": "VAAPI/AMF Hardware-Transcoding fuer Medienserver",
+    "scope": "Linux/Windows, Polaris-RDNA4/APU"
+  },
+  "amd-119": {
+    "title": "Sunshine AMF Streaming",
+    "effect": "Game-Streaming-Host mit AMF-Encoder und HDR",
+    "scope": "Windows/Linux, RDNA2-4/APU"
+  },
+  "amd-120": {
+    "title": "ROCm Meta-Repo",
+    "effect": "Compute-Stack: HIP, Bibliotheken, Treiber-Komponenten",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-121": {
+    "title": "ROCm Doku Installation",
+    "effect": "ROCm installieren, GPU-Kompatibilitaet, Container-Setup",
+    "scope": "Linux, RX6000-9000/Instinct/APU"
+  },
+  "amd-122": {
+    "title": "HIP Programming",
+    "effect": "CUDA-aehnliche GPU-Programmierung auf Radeon/Instinct",
+    "scope": "Linux/Windows, Vega-RDNA4/Instinct"
+  },
+  "amd-123": {
+    "title": "AMDMIGraphX",
+    "effect": "ONNX-Inferenz-Optimierung auf ROCm",
+    "scope": "Linux, RDNA/Instinct"
+  },
+  "amd-124": {
+    "title": "MIOpen",
+    "effect": "Deep-Learning Primitives fuer ROCm optimieren",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-125": {
+    "title": "rocBLAS",
+    "effect": "BLAS-Bibliothek fuer Instinct/Radeon Compute",
+    "scope": "Linux, Vega-RDNA/Instinct"
+  },
+  "amd-126": {
+    "title": "rocFFT",
+    "effect": "FFT-Bibliothek fuer ROCm",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-127": {
+    "title": "RCCL",
+    "effect": "Multi-GPU Collective Communication fuer Instinct",
+    "scope": "Linux, Instinct MI200/MI300"
+  },
+  "amd-128": {
+    "title": "ROCm SMI / amd-smi",
+    "effect": "Instinct/Radeon Power, Temp, ECC, Partitionen verwalten",
+    "scope": "Linux, Instinct/Radeon Pro"
+  },
+  "amd-129": {
+    "title": "ROCm Validation Suite",
+    "effect": "GPU-Compute, Bandbreite und Fehlerdiagnose fuer Instinct",
+    "scope": "Linux, Instinct/Radeon Pro"
+  },
+  "amd-130": {
+    "title": "AMD GPU Operator",
+    "effect": "Kubernetes: Treiber, Device Plugin, Metrics fuer Instinct/Radeon",
+    "scope": "Linux/K8s, Instinct/Radeon"
+  },
+  "amd-131": {
+    "title": "K8s Device Plugin AMD",
+    "effect": "AMD-GPUs als Kubernetes-Ressource bereitstellen",
+    "scope": "Linux/K8s, Instinct/Radeon"
+  },
+  "amd-132": {
+    "title": "Device Metrics Exporter",
+    "effect": "Prometheus-Metriken fuer Instinct-GPUs exportieren",
+    "scope": "Linux/K8s, Instinct"
+  },
+  "amd-133": {
+    "title": "Instinct GPU Operator Doku",
+    "effect": "Device Plugin, DRA, Treiber-Installation im Cluster",
+    "scope": "Linux/K8s, Instinct MI300"
+  },
+  "amd-134": {
+    "title": "MxGPU Virtualization (GIM)",
+    "effect": "SR-IOV GPU-Virtualisierung fuer FirePro/Instinct",
+    "scope": "Linux Host, FirePro S7150/Instinct"
+  },
+  "amd-135": {
+    "title": "llama.cpp HIP/Vulkan",
+    "effect": "LLM-Inferenz auf Radeon via HIP oder Vulkan, Quantisierung",
+    "scope": "Linux/Windows, Vega-RDNA4/APU"
+  },
+  "amd-136": {
+    "title": "hipBLAS",
+    "effect": "BLAS-Wrapper fuer HIP auf Radeon/Instinct, LLM-Matrizen",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-137": {
+    "title": "vLLM ROCm",
+    "effect": "LLM-Serving auf Instinct/Radeon mit ROCm",
+    "scope": "Linux, Instinct/RDNA3-4"
+  },
+  "amd-138": {
+    "title": "ComfyUI ROCm",
+    "effect": "Bildgenerierung auf Radeon, PyTorch-ROCm-Setup",
+    "scope": "Linux/Windows, RDNA2-4/APU"
+  },
+  "amd-139": {
+    "title": "Stable Diffusion WebUI ROCm",
+    "effect": "WebUI auf Radeon, Half-Precision-Workarounds",
+    "scope": "Linux, Vega/RDNA2-3"
+  },
+  "amd-140": {
+    "title": "PyTorch ROCm",
+    "effect": "PyTorch-Build fuer Radeon/Instinct, HIP-Backend",
+    "scope": "Linux, Vega-RDNA/Instinct"
+  },
+  "amd-141": {
+    "title": "ONNX Runtime MIGraphX EP",
+    "effect": "ONNX-Inferenz ueber MIGraphX auf Radeon beschleunigen",
+    "scope": "Linux/Windows, RDNA/Instinct"
+  },
+  "amd-142": {
+    "title": "Ryzen AI Software",
+    "effect": "NPU+iGPU Inferenz auf Ryzen AI APUs einrichten",
+    "scope": "Windows/Linux, Phoenix/Hawk/Strix APU"
+  },
+  "amd-143": {
+    "title": "AMD XDNA Driver",
+    "effect": "Linux-Treiber fuer Ryzen AI NPU (XDNA) bauen/nutzen",
+    "scope": "Linux, Phoenix/Strix APU"
+  },
+  "amd-144": {
+    "title": "Radeon Developer Tool Suite",
+    "effect": "GPU-Trace, Shader-Analyse, Memory Visualizer fuer RDNA",
+    "scope": "Windows/Linux, RDNA1-4"
+  },
+  "amd-145": {
+    "title": "Radeon GPU Analyzer",
+    "effect": "Shader auf RDNA-ISA analysieren und optimieren",
+    "scope": "Windows/Linux, GCN-RDNA4"
+  },
+  "amd-146": {
+    "title": "Radeon Memory Visualizer",
+    "effect": "VRAM-Belegung und Fragmentierung analysieren",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-147": {
+    "title": "Compressonator",
+    "effect": "Textur-Kompression fuer AMD-GPUs, BCn/ASTC optimieren",
+    "scope": "Windows/Linux, GCN-RDNA4"
+  },
+  "amd-148": {
+    "title": "Cauldron Framework",
+    "effect": "FidelityFX-Sample-Framework fuer eigene RDNA-Effekte",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-149": {
+    "title": "flashrom",
+    "effect": "VBIOS-Chip extern per SPI-Programmer lesen/schreiben (Rettung)",
+    "scope": "Linux/Windows, RX400/500/FirePro"
+  },
+  "amd-150": {
+    "title": "GOPupd UEFI GOP Update",
+    "effect": "UEFI-GOP-Modul im VBIOS aktualisieren fuer CSM-freien Boot",
+    "scope": "Windows, GCN/Polaris/Vega"
+  },
+  "amd-151": {
+    "title": "UEFITool",
+    "effect": "VBIOS/UEFI-Module inspizieren und GOP ersetzen",
+    "scope": "Windows/Linux, Radeon/FirePro"
+  },
+  "amd-152": {
+    "title": "TeamRedMiner Vega Tuning",
+    "effect": "Vega/Polaris Timing- und Compute-Tuning-Doku",
+    "scope": "Linux/Windows, RX470-580/Vega"
+  },
+  "amd-153": {
+    "title": "vkmark",
+    "effect": "Vulkan-Benchmark fuer RADV/AMDVLK-Vergleich",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-154": {
+    "title": "glmark2",
+    "effect": "OpenGL-Benchmark und Treiber-Regressionstest",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-155": {
+    "title": "lm-sensors Fancontrol",
+    "effect": "Lueftersteuerung nach GPU/CPU-Temperatur unter Linux",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-156": {
+    "title": "steamtinkerlaunch",
+    "effect": "Proton-Optionen, MangoHud, FSR pro Spiel konfigurieren",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-157": {
+    "title": "ProtonUp-Qt",
+    "effect": "GE-Proton/Wine-Versionen fuer AMD-Gaming verwalten",
+    "scope": "Linux, Radeon/APU"
+  },
+  "amd-158": {
+    "title": "Wine Staging",
+    "effect": "Wine-Patches fuer Spiele auf Radeon/Mesa",
+    "scope": "Linux, GCN-RDNA4"
+  },
+  "amd-159": {
+    "title": "Arch Multihead/Eyefinity",
+    "effect": "Multi-Monitor, Eyefinity-artige Gruppen unter Linux konfigurieren",
+    "scope": "Linux, RX400-RDNA4/FirePro"
+  },
+  "amd-160": {
+    "title": "Arch Xrandr Custom Modes",
+    "effect": "Custom-Aufloesungen, VSR-Downsampling, Refresh-Raten setzen",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-161": {
+    "title": "ROCm HIPIFY",
+    "effect": "CUDA-Code automatisch auf HIP/ROCm portieren",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-162": {
+    "title": "ROCm Device Libs",
+    "effect": "GPU-Device-Bibliotheken fuer HIP/OpenCL-Compiler",
+    "scope": "Linux, Vega-RDNA/Instinct"
+  },
+  "amd-163": {
+    "title": "AOMP LLVM OpenMP Offload",
+    "effect": "OpenMP GPU-Offload auf Radeon/Instinct bauen",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-164": {
+    "title": "rocThrust",
+    "effect": "Thrust-Parallelalgorithmen fuer ROCm",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-165": {
+    "title": "rocRAND",
+    "effect": "Zufallszahlen-Bibliothek fuer ROCm-Compute",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-166": {
+    "title": "rocSOLVER",
+    "effect": "Lineare Algebra Solver fuer Instinct/Radeon",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-167": {
+    "title": "rocSPARSE",
+    "effect": "Sparse-Matrix-Bibliothek fuer ROCm",
+    "scope": "Linux, Vega/RDNA/Instinct"
+  },
+  "amd-168": {
+    "title": "Composable Kernel",
+    "effect": "Hand-optimierte GEMM/Attention-Kernel fuer Instinct",
+    "scope": "Linux, Instinct MI200/MI300/RDNA3"
+  },
+  "amd-169": {
+    "title": "Triton AMD Backend",
+    "effect": "Triton-Kernel auf ROCm/RDNA/Instinct ausfuehren",
+    "scope": "Linux, RDNA3-4/Instinct"
+  },
+  "amd-170": {
+    "title": "IREE AMD GPU Backend",
+    "effect": "ML-Compiler mit ROCm/Vulkan-Backend fuer Radeon",
+    "scope": "Linux, RDNA/Instinct/APU"
+  },
+  "amd-171": {
+    "title": "SHARK / nod.ai AMD AI",
+    "effect": "Stable Diffusion/LLM-Optimierung fuer Radeon/APU",
+    "scope": "Linux/Windows, RDNA2-4/APU"
+  },
+  "amd-172": {
+    "title": "AMD Quark Quantization",
+    "effect": "Modelle fuer Ryzen AI/Radeon quantisieren und deployen",
+    "scope": "Windows/Linux, Strix APU/RDNA"
+  },
+  "amd-173": {
+    "title": "GAIA Ryzen AI Agents",
+    "effect": "Lokale LLM-Agenten auf Ryzen AI APU/iGPU",
+    "scope": "Windows, Phoenix/Strix APU"
+  },
+  "amd-174": {
+    "title": "FidelityFX Brixelizer",
+    "effect": "GI-Beschleunigung fuer RDNA2-4 Raytracing",
+    "scope": "Windows, RDNA2-4"
+  },
+  "amd-175": {
+    "title": "FidelityFX SPD",
+    "effect": "Single Pass Downsampler fuer Mip-Generierung auf RDNA",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-176": {
+    "title": "FidelityFX Blur",
+    "effect": "Compute-Blur-Effekt fuer AMD-GPUs",
+    "scope": "Windows, GCN-RDNA4"
+  },
+  "amd-177": {
+    "title": "FidelityFX Depth of Field",
+    "effect": "DoF-Effekt fuer RDNA optimiert einbauen",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-178": {
+    "title": "RDNA Performance Guide",
+    "effect": "Shader-/Occupancy-Optimierung fuer RDNA2-4",
+    "scope": "Windows/Linux, RDNA2-4"
+  },
+  "amd-179": {
+    "title": "AGS SDK",
+    "effect": "AMD GPU Services: Eyefinity, Shader-Extensions, GPU-Info abfragen",
+    "scope": "Windows, GCN-RDNA4/FirePro"
+  },
+  "amd-180": {
+    "title": "D3D12 Memory Allocator AMD",
+    "effect": "VRAM-Allokation fuer D3D12 auf Radeon optimieren",
+    "scope": "Windows, RDNA1-4"
+  },
+  "amd-181": {
+    "title": "Vulkan Memory Allocator",
+    "effect": "VRAM-Allokation fuer Vulkan/RADV optimieren",
+    "scope": "Linux/Windows, GCN-RDNA4"
+  },
+  "amd-182": {
+    "title": "Radeon Rays",
+    "effect": "Raytracing-Bibliothek fuer GCN/RDNA Compute",
+    "scope": "Windows/Linux, Vega/RDNA1-2"
+  },
+  "amd-183": {
+    "title": "Radeon ProRender",
+    "effect": "Physikalischer Renderer mit Radeon/OpenCL/Metal",
+    "scope": "Windows/Linux/macOS, Vega/RDNA/FirePro"
+  },
+  "amd-184": {
+    "title": "Blender Cycles HIP",
+    "effect": "Cycles GPU-Rendering auf Radeon via HIP einrichten",
+    "scope": "Windows/Linux, Vega-RDNA4/APU"
+  },
+  "amd-185": {
+    "title": "Kdenlive VAAPI Rendering",
+    "effect": "Hardware-Encoding mit VAAPI auf amdgpu",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-186": {
+    "title": "GStreamer VAAPI AMD",
+    "effect": "VAAPI-Elemente fuer Encode/Decode auf Radeon",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-187": {
+    "title": "Arch Hardware Video Acceleration",
+    "effect": "VAAPI/VDPAU-Setup, Codec-Matrix pro Radeon-Generation",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-188": {
+    "title": "Arch Vulkan AMD",
+    "effect": "RADV vs AMDVLK Auswahl und ICD-Config",
+    "scope": "Linux, GCN-RDNA4/APU"
+  },
+  "amd-189": {
+    "title": "Arch GPGPU AMD",
+    "effect": "ROCm-OpenCL vs Mesa Rusticl fuer Radeon einrichten",
+    "scope": "Linux, GCN-RDNA4/Instinct"
+  },
+  "amd-190": {
+    "title": "Mesa Rusticl OpenCL",
+    "effect": "OpenCL 3.0 auf radeonsi/RADV statt ROCm nutzen",
+    "scope": "Linux, Polaris-RDNA4/APU"
+  },
+  "amd-191": {
+    "title": "clinfo AMD Diagnose",
+    "effect": "OpenCL-Geraete, Treiber und Erweiterungen pruefen",
+    "scope": "Linux/Windows, GCN-RDNA4/Instinct"
+  },
+  "amd-192": {
+    "title": "vulkaninfo RADV Diagnose",
+    "effect": "Vulkan-Geraet, Extensions, ReBAR-Heap pruefen",
+    "scope": "Linux/Windows, Vega-RDNA4"
+  },
+  "amd-193": {
+    "title": "FurMark GPU Stresstest",
+    "effect": "Stabilitaet/Temperatur nach OC/UV und VBIOS-Mod testen",
+    "scope": "Windows/Linux, RX400-RDNA4"
+  },
+  "amd-194": {
+    "title": "OCCT GPU/VRAM Test",
+    "effect": "Fehlererkennung fuer GPU/VRAM nach Timing-Mod",
+    "scope": "Windows, RX400-RDNA4/APU"
+  },
+  "amd-195": {
+    "title": "Unigine Superposition",
+    "effect": "GPU-Benchmark fuer UV/OC-Stabilitaet und Temps",
+    "scope": "Windows/Linux, RX400-RDNA4"
+  },
+  "amd-196": {
+    "title": "Radeon Software Slimmer",
+    "effect": "Adrenalin-Installer abspecken, Komponenten abwaehlen",
+    "scope": "Windows, RX400-RDNA4/APU"
+  },
+  "amd-197": {
+    "title": "Arch Hybrid Graphics AMD",
+    "effect": "APU+dGPU Umschaltung, PRIME Offload und Power-Fixes",
+    "scope": "Linux, Ryzen APU+Radeon"
+  },
+  "amd-198": {
+    "title": "ROCm amd-smi Doku",
+    "effect": "amd-smi Befehle fuer Power, ECC, XGMI, Partitionen",
+    "scope": "Linux, Instinct/Radeon Pro"
+  },
+  "amd-199": {
+    "title": "ROCm Compatibility Matrix",
+    "effect": "Welche Radeon/Instinct/APU mit welcher ROCm-Version laeuft",
+    "scope": "Linux, RX6000-9000/Instinct/APU"
+  },
+  "amd-200": {
+    "title": "MxGPU Virtualization Wiki",
+    "effect": "SR-IOV Virtual GPUs fuer VDI auf FirePro/Instinct einrichten",
+    "scope": "Linux Host, FirePro S7150/Instinct"
+  },
+  "intel-001": {
+    "title": "Arc Power",
+    "effect": "OC/UV, Power-Limit, Luefterkurven, Overlay und Auto-Tuning fuer Arc",
+    "scope": "Windows, Arc A3/A5/A7 Alchemist und B570/B580 Battlemage"
+  },
+  "intel-002": {
+    "title": "Intel Arc Pro Fan Control (xe-gpu-gui)",
+    "effect": "Custom-Luefterkurven, Power-/Clock-Tuning und VF-Kurve per xe_gt_oc-Patch",
+    "scope": "Linux, Arc Pro B60/B70 Battlemage"
+  },
+  "intel-003": {
+    "title": "Arc Pro Overclocking-Doku (xe_gt_oc)",
+    "effect": "86-Punkte-VF-Kurve lesen/offsetten, VRAM-Takt und Temp-Limit per sysfs setzen",
+    "scope": "Linux, Arc Pro B60/B70"
+  },
+  "intel-004": {
+    "title": "ArcTune",
+    "effect": "Undervolt und Power-Limit-Slider fuer mehr Leistung bei gleichem Power-Budget",
+    "scope": "Linux, Arc Pro B70/B60/B50"
+  },
+  "intel-005": {
+    "title": "Resizable BAR aktivieren (Intel-Anleitung)",
+    "effect": "Above 4G Decoding + Re-Size BAR + CSM aus, Pflicht fuer volle Arc-Leistung",
+    "scope": "Windows/BIOS, Arc A/B-Serie"
+  },
+  "intel-006": {
+    "title": "Resizable BAR Check/Fix (Board-Hersteller)",
+    "effect": "ReBAR auf ASUS/MSI/Gigabyte/ASRock pruefen, CSM/MBR/GPT-Fehler beheben",
+    "scope": "Windows/BIOS, Arc Alchemist/Battlemage"
+  },
+  "intel-007": {
+    "title": "Arc B70 eGPU Thunderbolt-5 ReBAR-Patches",
+    "effect": "Kernel-ReBAR-Cap plus compute-runtime-Patches fuer 2-GB-BAR, Level Zero/OpenCL ueber TB5",
+    "scope": "Linux, Arc Pro B70 eGPU"
+  },
+  "intel-008": {
+    "title": "Intel Compute Runtime NEO",
+    "effect": "OpenCL 3.0 und Level Zero fuer HD/UHD/Iris Xe/Arc/Data-Center, inkl. Celestial/Crescent-Island-Vorab-Support",
+    "scope": "Linux/WSL, Gen8 bis Battlemage/Celestial"
+  },
+  "intel-009": {
+    "title": "Intel Media Driver (iHD)",
+    "effect": "VAAPI-Backend fuer QuickSync Decode/Encode/VPP, AV1 auf Arc",
+    "scope": "Linux, Broadwell bis Battlemage"
+  },
+  "intel-010": {
+    "title": "Intel VAAPI Driver (i965)",
+    "effect": "VAAPI fuer alte HD-Graphics vor Broadwell, QuickSync-Legacy",
+    "scope": "Linux, HD 2000-4600/Iris Pro"
+  },
+  "intel-011": {
+    "title": "libva",
+    "effect": "VA-API-Library, Driver-Auswahl iHD/i965 per LIBVA_DRIVER_NAME",
+    "scope": "Linux, alle Intel-GPUs"
+  },
+  "intel-012": {
+    "title": "libva-utils (vainfo)",
+    "effect": "vainfo prueft QuickSync-Profile/Codecs und Low-Power-Encode",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-013": {
+    "title": "libvpl (oneVPL Dispatcher)",
+    "effect": "QuickSync-API-Dispatcher, waehlt MediaSDK- oder GPU-Runtime",
+    "scope": "Linux/Windows, Gen12+/Arc"
+  },
+  "intel-014": {
+    "title": "vpl-gpu-rt (oneVPL GPU Runtime)",
+    "effect": "QuickSync-Runtime mit AV1-Encode auf Arc, HEVC/VP9/H.264",
+    "scope": "Linux, Tiger Lake/Iris Xe/Arc"
+  },
+  "intel-015": {
+    "title": "Intel Media SDK (Legacy)",
+    "effect": "QuickSync fuer aeltere HD/UHD-Generationen vor oneVPL",
+    "scope": "Linux/Windows, Haswell bis Comet Lake"
+  },
+  "intel-016": {
+    "title": "gmmlib",
+    "effect": "Graphics Memory Management fuer Media-Driver und Compute-Runtime, Buffer-Allokation",
+    "scope": "Linux, Gen8 bis Battlemage"
+  },
+  "intel-017": {
+    "title": "Intel Graphics Compiler (IGC)",
+    "effect": "Shader-/Kernel-Compiler fuer OpenCL/Level Zero/Vulkan, neue GPU-Enablement inkl. Celestial",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center"
+  },
+  "intel-018": {
+    "title": "VC Intel Graphics Compiler",
+    "effect": "Vector-Compiler-Backend fuer Gen-ISA, Compute-Kernel-Optimierung",
+    "scope": "Linux, Xe/Arc/Data Center GPU Max"
+  },
+  "intel-019": {
+    "title": "Level Zero Loader/Spec",
+    "effect": "oneAPI Level-Zero-API, Sysman fuer Power/Frequenz/Temp",
+    "scope": "Linux/Windows, Iris Xe/Arc/Flex/Max"
+  },
+  "intel-020": {
+    "title": "IGT GPU Tools",
+    "effect": "intel_gpu_top, intel_gpu_frequency, Tests und Perf-Counter fuer i915/xe",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-021": {
+    "title": "intel_gpu_top Manpage",
+    "effect": "Engine-Auslastung, Power, Frequenz, Multi-GPU-Auswahl per sys/drm/pci-Filter",
+    "scope": "Linux, i915-GPUs"
+  },
+  "intel-022": {
+    "title": "nvtop (Intel-Backend)",
+    "effect": "Prozess-Monitoring, VRAM/Temp/Power ueber i915/xe fdinfo",
+    "scope": "Linux, UHD/Iris Xe/Arc A/B"
+  },
+  "intel-023": {
+    "title": "Mesa (ANV/Iris/Crocus)",
+    "effect": "Vulkan ANV, OpenGL Iris/Crocus, laufende Arc-/Battlemage-/Celestial-Fixes",
+    "scope": "Linux, Gen4 bis Xe3"
+  },
+  "intel-024": {
+    "title": "Mesa ANV Vulkan-Doku",
+    "effect": "ANV-Env-Variablen, Debug-Optionen, Treiber-Overrides fuer Arc/Iris Xe",
+    "scope": "Linux, Gen7 bis Battlemage"
+  },
+  "intel-025": {
+    "title": "Mesa Iris OpenGL-Doku",
+    "effect": "Iris-Gallium-Treiber fuer Broadwell bis Arc, MESA_LOADER_DRIVER_OVERRIDE",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-026": {
+    "title": "Mesa Crocus OpenGL-Doku",
+    "effect": "OpenGL fuer alte Gen4-Gen7 HD-Graphics ohne Iris-Support",
+    "scope": "Linux, GMA/HD 2000-4000"
+  },
+  "intel-027": {
+    "title": "Mesa Zink (OpenGL auf Vulkan)",
+    "effect": "OpenGL ueber ANV-Vulkan, Workaround fuer Iris-Bugs/fehlende Extensions",
+    "scope": "Linux, Iris Xe/Arc"
+  },
+  "intel-028": {
+    "title": "Mesa Rusticl (OpenCL)",
+    "effect": "OpenCL ueber Mesa, Alternative zu NEO fuer aeltere iGPUs",
+    "scope": "Linux, HD/UHD/Iris"
+  },
+  "intel-029": {
+    "title": "mesa-git NixOS (Bleeding Edge)",
+    "effect": "Mesa-main mit neuesten ANV/Iris-Fixes vor Distro-Release, Intel-Preset",
+    "scope": "Linux/NixOS, Iris Xe/Arc/Battlemage"
+  },
+  "intel-030": {
+    "title": "ArchWiki Intel Graphics (GuC/HuC/FBC)",
+    "effect": "enable_guc=2/3, enable_fbc, fastboot, xe-force_probe, PSR-Fixes",
+    "scope": "Linux, Skylake bis Battlemage"
+  },
+  "intel-031": {
+    "title": "ArchWiki Intel GVT-g",
+    "effect": "Mediated Passthrough vGPU, enable_gvt=1, mdev-Typen, GuC-Konflikt beachten",
+    "scope": "Linux, Broadwell bis Comet Lake HD/UHD"
+  },
+  "intel-032": {
+    "title": "Kernel-Doku drm/i915",
+    "effect": "i915-Parameter, GuC/HuC/DMC-Firmware, Perf, GVT-g Host/Guest",
+    "scope": "Linux, GMA bis Alder Lake/Arc A"
+  },
+  "intel-033": {
+    "title": "Kernel-Doku drm/xe",
+    "effect": "Neuer xe-Treiber, force_probe-Wechsel i915/xe, VM_BIND, Frequenz-Management",
+    "scope": "Linux, Tiger Lake/Iris Xe/Arc/Battlemage"
+  },
+  "intel-034": {
+    "title": "linux-firmware i915/xe Blobs",
+    "effect": "GuC/HuC/DMC/GSC-Firmware-Dateien manuell aktualisieren",
+    "scope": "Linux, Gen9 bis Battlemage"
+  },
+  "intel-035": {
+    "title": "i915-sriov-dkms",
+    "effect": "SR-IOV-VFs fuer iGPU, bis 7 VFs an VMs durchreichen, i915- und xe-Variante",
+    "scope": "Linux/Proxmox, UHD 730/770/Iris Xe/Arc-iGPU"
+  },
+  "intel-036": {
+    "title": "i915 SR-IOV auf 13th Gen (Level1Techs)",
+    "effect": "Proxmox-Schritte, Kernel-Parameter intel_iommu/enable_guc/max_vfs",
+    "scope": "Linux/Proxmox, UHD 770 Raptor Lake"
+  },
+  "intel-037": {
+    "title": "Arc SR-IOV Plex-Transcoding Proxmox",
+    "effect": "SR-IOV-VFs fuer Hardware-Transcoding in VMs, force_probe/Blacklist-xe-Config",
+    "scope": "Linux/Proxmox, Arc-iGPU Arrow Lake"
+  },
+  "intel-038": {
+    "title": "i915ovmfPkg (VBIOS fuer VFIO)",
+    "effect": "UEFI-VBIOS/OpRegion fuer GVT-g/GVT-d, Boot-Bild in VM",
+    "scope": "Linux/QEMU, Skylake bis Comet Lake HD/UHD"
+  },
+  "intel-039": {
+    "title": "Intel GVT-linux (archiviert)",
+    "effect": "Original GVT-g-Quellen/Patches, Referenz fuer vGPU-Implementierung",
+    "scope": "Linux, Broadwell bis Comet Lake"
+  },
+  "intel-040": {
+    "title": "Arc A310 Proxmox renderD128-Fix",
+    "effect": "enable_guc=3, enable_dc=0, pcie_aspm=off gegen verschwindendes Render-Device",
+    "scope": "Linux/Proxmox, Arc A310 Alchemist"
+  },
+  "intel-041": {
+    "title": "PHDGD Modded Driver Guide",
+    "effect": "Mod-INF, Registry-Flags, Fake-VRAM fuer Legacy-HD, Testsigning-Install",
+    "scope": "Windows 10/11, GMA/HD 2000-520"
+  },
+  "intel-042": {
+    "title": "Intel iGPU Modded Drivers Uebersicht",
+    "effect": "PHDGD/Chell/Leshcat-Vergleich, OpenGL/OpenCL-Fixes, Switchable-Graphics-Fix",
+    "scope": "Windows 10/11, GMA bis HD 4600"
+  },
+  "intel-043": {
+    "title": "save-legacy-intel-graphics",
+    "effect": "Win81RTMVersionLie-Shims, OpenGL/OpenCL/QuickSync auf Win10 fuer Pre-Ivy-Bridge",
+    "scope": "Windows 10, GMA/HD 2000/3000"
+  },
+  "intel-044": {
+    "title": "mesa-dist-win",
+    "effect": "Mesa-OpenGL/Vulkan/zink/d3d12 per App oder systemweit, GL-Version-Override",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-045": {
+    "title": "DXVK",
+    "effect": "D3D8-11 auf Vulkan/ANV, dxvk.conf-Overrides, HUD",
+    "scope": "Linux/Wine/Windows, Iris Xe/Arc"
+  },
+  "intel-046": {
+    "title": "DXVK Fallout-3 Arc PCI-Override",
+    "effect": "customVendorId/DeviceId in dxvk.conf gegen Crash auf Arc",
+    "scope": "Linux/Proton, Arc A770 Alchemist"
+  },
+  "intel-047": {
+    "title": "VKD3D-Proton",
+    "effect": "D3D12 auf Vulkan/ANV, Descriptor-Buffer-Optimierung fuer Arc",
+    "scope": "Linux/Proton, Iris Xe/Arc A/B"
+  },
+  "intel-048": {
+    "title": "Proton",
+    "effect": "Steam-Play-Kompatibilitaet, DXVK/VKD3D-Configs und Launch-Optionen fuer Intel",
+    "scope": "Linux, UHD/Iris Xe/Arc"
+  },
+  "intel-049": {
+    "title": "GE-Proton",
+    "effect": "Community-Proton mit neueren DXVK/VKD3D/Media-Fixes fuer Arc-Spiele",
+    "scope": "Linux, Iris Xe/Arc"
+  },
+  "intel-050": {
+    "title": "gamescope",
+    "effect": "Wayland-Compositor, FSR/Upscaling, Frame-Limit, HDR fuer Intel-GPUs",
+    "scope": "Linux, Iris Xe/Arc"
+  },
+  "intel-051": {
+    "title": "MangoHud",
+    "effect": "FPS/Frametime/GPU-Overlay, Intel-Metriken ueber i915/xe",
+    "scope": "Linux, UHD/Iris Xe/Arc"
+  },
+  "intel-052": {
+    "title": "vkBasalt",
+    "effect": "Vulkan-Postprocessing CAS/SMAA/FXAA fuer Spiele auf ANV",
+    "scope": "Linux, Iris Xe/Arc"
+  },
+  "intel-053": {
+    "title": "OptiScaler",
+    "effect": "XeSS/FSR/DLSS-Upscaler und Frame-Gen in Spiele injizieren",
+    "scope": "Windows, Arc Alchemist/Battlemage/Iris Xe"
+  },
+  "intel-054": {
+    "title": "Intel XeSS SDK",
+    "effect": "XeSS-SR, XeSS-FG und XeLL DLLs austauschen/integrieren, XMX-Pfad",
+    "scope": "Windows, Arc A/B und Core Ultra iGPU"
+  },
+  "intel-055": {
+    "title": "XeSS Unreal Plugin",
+    "effect": "XeSS-SR/FG/XeLL in Unreal Engine einbauen",
+    "scope": "Windows, Arc/Iris Xe"
+  },
+  "intel-056": {
+    "title": "XeSS Inspector",
+    "effect": "XeSS-Integration debuggen, API-Calls und Frame-Dumps pruefen",
+    "scope": "Windows, Arc A/B"
+  },
+  "intel-057": {
+    "title": "PresentMon",
+    "effect": "Frame-Present-Timing, GPU-Busy, Latenz-Messung fuer Arc-Tuning",
+    "scope": "Windows, UHD/Iris Xe/Arc"
+  },
+  "intel-058": {
+    "title": "OpenVINO Toolkit",
+    "effect": "Inferenz auf Intel-GPU-Plugin, INT8/FP16, XMX-Nutzung",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center"
+  },
+  "intel-059": {
+    "title": "OpenVINO GenAI",
+    "effect": "LLM/VLM-Inferenz auf Arc/iGPU mit OpenVINO-Runtime",
+    "scope": "Linux/Windows, Arc A/B/Iris Xe"
+  },
+  "intel-060": {
+    "title": "Optimum-Intel",
+    "effect": "Hugging-Face-Modelle mit OpenVINO auf Intel-GPU beschleunigen/quantisieren",
+    "scope": "Linux/Windows, Iris Xe/Arc"
+  },
+  "intel-061": {
+    "title": "Intel Extension for PyTorch (IPEX)",
+    "effect": "PyTorch-XPU-Backend, oneDNN-Graph, Arc-Training/Inferenz",
+    "scope": "Linux/Windows, Arc/Data Center GPU Max"
+  },
+  "intel-062": {
+    "title": "IPEX-LLM",
+    "effect": "LLM-Inferenz/Quantisierung auf Arc/iGPU, Ollama-Portable-Builds",
+    "scope": "Linux/Windows, Iris Xe/Arc A/B"
+  },
+  "intel-063": {
+    "title": "llama.cpp SYCL-Backend",
+    "effect": "llama.cpp mit oneAPI/SYCL/Level-Zero bauen, Env-Tuning fuer Arc",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center"
+  },
+  "intel-064": {
+    "title": "Intel LLVM / DPC++",
+    "effect": "SYCL-Compiler fuer Intel-GPUs, Kernel-Optimierung und Debug",
+    "scope": "Linux/Windows, Xe/Arc/Data Center"
+  },
+  "intel-065": {
+    "title": "SYCLomatic",
+    "effect": "CUDA-Code nach SYCL migrieren fuer Arc/Data-Center-GPUs",
+    "scope": "Linux/Windows, Arc/Flex/Max"
+  },
+  "intel-066": {
+    "title": "oneDNN",
+    "effect": "Matmul/Conv/Attention-Primitives mit XMX, SYCL/OpenCL-GPU-Engine",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center"
+  },
+  "intel-067": {
+    "title": "oneCCL",
+    "effect": "Collective-Communication fuer Multi-GPU-Training auf Data-Center-GPUs",
+    "scope": "Linux, Flex/Max/Arc Pro"
+  },
+  "intel-068": {
+    "title": "oneMKL Interfaces",
+    "effect": "BLAS/FFT/RNG auf Intel-GPU via SYCL",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center"
+  },
+  "intel-069": {
+    "title": "oneAPI Samples",
+    "effect": "SYCL/Level-Zero/ oneDNN-Beispiele und GPU-Optimierungs-Patterns",
+    "scope": "Linux/Windows, Xe/Arc/Data Center"
+  },
+  "intel-070": {
+    "title": "PyTorch XPU Get Started",
+    "effect": "torch.xpu-Setup, Treiber-/oneAPI-Voraussetzungen fuer Arc",
+    "scope": "Linux/Windows, Arc/Data Center"
+  },
+  "intel-071": {
+    "title": "ONNX Runtime OpenVINO EP",
+    "effect": "ONNX-Modelle auf Intel-GPU, Device-/Precision-Config",
+    "scope": "Linux/Windows, Iris Xe/Arc"
+  },
+  "intel-072": {
+    "title": "Intel Neural Compressor",
+    "effect": "INT8/FP8-Quantisierung fuer OpenVINO/PyTorch auf Intel-GPU",
+    "scope": "Linux/Windows, Arc/Data Center"
+  },
+  "intel-073": {
+    "title": "Intel B70 AI Toolboxes",
+    "effect": "Container fuer llama.cpp SYCL/Vulkan/OpenVINO und vLLM auf Arc Pro B70",
+    "scope": "Linux, Arc Pro B70/Battlemage"
+  },
+  "intel-074": {
+    "title": "Intel XPU Manager / xpu-smi",
+    "effect": "Monitoring, Power-/Freq-Limits, ECC, Firmware-Update, Prometheus-Exporter",
+    "scope": "Linux/Windows Server, Data Center Flex/Max/Arc B"
+  },
+  "intel-075": {
+    "title": "Intel Device Plugins for Kubernetes",
+    "effect": "GPU-Plugin i915/xe-Ressourcen, SR-IOV-VFs an Pods, Monitoring",
+    "scope": "Linux/Kubernetes, iGPU/Arc/Data Center"
+  },
+  "intel-076": {
+    "title": "fwupd Intel GSC Plugin",
+    "effect": "Graphics-System-Controller-Firmware (GFX/OpROM) per LVFS aktualisieren",
+    "scope": "Linux, Arc Alchemist/Battlemage"
+  },
+  "intel-077": {
+    "title": "Jellyfin Intel HWA Tutorial",
+    "effect": "QSV/VAAPI-Transcoding, Tone-Mapping, AV1-Encode, Docker /dev/dri-Config",
+    "scope": "Linux/Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-078": {
+    "title": "FFmpeg VAAPI Wiki",
+    "effect": "VAAPI Decode/Encode/Filter-Befehle, Low-Power-Modus, Device-Auswahl",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-079": {
+    "title": "FFmpeg QuickSync Wiki",
+    "effect": "h264_qsv/hevc_qsv/av1_qsv, global_quality, VPP-Filter",
+    "scope": "Linux/Windows, QuickSync-iGPU/Arc"
+  },
+  "intel-080": {
+    "title": "HandBrake QSV-Doku",
+    "effect": "QuickSync-Encoder-Presets, Low-Power, Hyper-Encode mit iGPU+Arc",
+    "scope": "Windows/Linux, UHD/Iris Xe/Arc"
+  },
+  "intel-081": {
+    "title": "Sunshine (QuickSync-Encode)",
+    "effect": "Game-Streaming-Host mit QSV/VAAPI-Encode statt CPU",
+    "scope": "Windows/Linux, UHD/Iris Xe/Arc"
+  },
+  "intel-082": {
+    "title": "GStreamer VA-Plugins",
+    "effect": "vah264enc/vah265enc/vaav1enc und VPP-Elemente fuer QuickSync-Pipelines",
+    "scope": "Linux, Gen9 bis Battlemage"
+  },
+  "intel-083": {
+    "title": "intel-undervolt",
+    "effect": "CPU/iGPU-Spannungs-Offset per MSR, Temp-/Power-Reduktion",
+    "scope": "Linux, HD/UHD/Iris iGPU-Systeme"
+  },
+  "intel-084": {
+    "title": "undervolt (georgewhewell)",
+    "effect": "Alternative MSR-Undervolt-Config fuer Core/iGPU, Persistenz per Service",
+    "scope": "Linux, Haswell bis Comet Lake UHD"
+  },
+  "intel-085": {
+    "title": "PowerTOP",
+    "effect": "Idle-/Runtime-PM-Tuning, i915-Display-Power und Wakeups analysieren",
+    "scope": "Linux, HD/UHD/Iris Xe-Laptops"
+  },
+  "intel-086": {
+    "title": "ThrottleStop",
+    "effect": "iGPU-/CPU-Voltage, Power-Limits, BD-PROCHOT auf Intel-Laptops",
+    "scope": "Windows, HD/UHD/Iris Xe"
+  },
+  "intel-087": {
+    "title": "GPU-Z",
+    "effect": "ReBAR-Status, VBIOS, Sensoren und Arc-/iGPU-Details pruefen",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-088": {
+    "title": "LibreHardwareMonitor",
+    "effect": "Intel-GPU-Sensoren Temp/Clock/Power auslesen und loggen",
+    "scope": "Windows, UHD/Iris Xe/Arc"
+  },
+  "intel-089": {
+    "title": "FanControl",
+    "effect": "Luefterkurven nach GPU-Temp, Custom-Sensoren fuer Arc-Systeme",
+    "scope": "Windows, Arc/iGPU-Systeme"
+  },
+  "intel-090": {
+    "title": "Display Driver Uninstaller (DDU)",
+    "effect": "Intel-Treiberreste im Safe-Mode entfernen vor sauberer Neuinstallation",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-091": {
+    "title": "WhateverGreen",
+    "effect": "Intel-HD-Framebuffer-, HDMI-, Backlight- und GuC-Patches fuer macOS",
+    "scope": "macOS/Hackintosh, HD/UHD/Iris Plus"
+  },
+  "intel-092": {
+    "title": "WhateverGreen Iris-Xe-Fork",
+    "effect": "Tiger/Alder-Lake-Iris-Xe-Framebuffer-Spoofing und Blackscreen-Fixes",
+    "scope": "macOS/Hackintosh, Iris Xe Gen11/12"
+  },
+  "intel-093": {
+    "title": "OpenCore Intel GPU Patching",
+    "effect": "ig-platform-id, Connector-Patches, DVMT-/Framebuffer-Config",
+    "scope": "macOS/Hackintosh, HD/UHD/Iris"
+  },
+  "intel-094": {
+    "title": "coreboot libgfxinit",
+    "effect": "Native Intel-iGPU-Initialisierung ohne VBIOS/GOP, Display-Config",
+    "scope": "Firmware/Linux, HD/UHD/Iris"
+  },
+  "intel-095": {
+    "title": "Intel GPU macOS Driver (Arc B580)",
+    "effect": "xe-artiger Kernel-Treiber plus Mesa-ANV/Metal-auf-Vulkan fuer Arc unter macOS",
+    "scope": "macOS, Arc B570/B580/Pro B50/B60"
+  },
+  "intel-096": {
+    "title": "ArchWiki Hardware Video Acceleration",
+    "effect": "VAAPI/QSV-Pakete, Firefox/Chromium/mpv-Flags, vainfo-Check",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-097": {
+    "title": "Gentoo Intel-Grafik-Wiki",
+    "effect": "Kernel-Config i915/xe, Firmware, Mesa-USE-Flags fuer Intel",
+    "scope": "Linux/Gentoo, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-098": {
+    "title": "clinfo",
+    "effect": "OpenCL-Plattformen/Geraete pruefen, NEO- vs Rusticl-Auswahl verifizieren",
+    "scope": "Linux/Windows, HD/UHD/Iris Xe/Arc"
+  },
+  "intel-099": {
+    "title": "Blender Cycles oneAPI GPU",
+    "effect": "Cycles-Rendering auf Arc/iGPU per oneAPI, Tile-/Denoise-Config",
+    "scope": "Windows/Linux, Iris Xe/Arc/Data Center"
+  },
+  "intel-100": {
+    "title": "Custom Resolution Utility (CRU)",
+    "effect": "EDID-Override, Custom-Aufloesung/Refresh fuer Intel-iGPU/Arc-Displays",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc"
+  }
+}

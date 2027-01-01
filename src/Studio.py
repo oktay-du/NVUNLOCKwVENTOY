@@ -62,7 +62,7 @@ def main(smoke=False):
     root.minsize(820,540);root.geometry(f"{min(1140,root.winfo_screenwidth()-80)}x{min(740,root.winfo_screenheight()-120)}")  # fits without full screen, scroll pages
     # Unified header: one row, grouped (Mods | Tools | Help), clear labels, tooltips.
     from header_nav import build_header
-    import gpu_mod_ui, pc_tools
+    import gpu_mod_ui, pc_tools, mod_library_ui
 
     def rescue_rehearsal():
         import subprocess
@@ -86,6 +86,7 @@ def main(smoke=False):
         'diagnostic_label':diagnostics.label,
         'programs':lambda:programs_window(),
         'app_mods':lambda:gpu_mod_ui.open_dialog(root, " ".join((current().family,current().variant,models.get(current().dev,""))),osbox.get()),
+        'library':lambda:mod_library_ui.open_dialog(root),
         'voice':rescue_rehearsal,
         'remote':lambda:pc_tools.open_dialog(root),
         'overview':lambda:overview_window(),

@@ -1,6 +1,6 @@
 param([string]$Letter='',[int]$DiskNumber=-1,[double]$NtfsGib=0,[switch]$Ntfs,[string]$GpuFamily='40',[string]$ProfileLetter='E',
       [string]$AppDir=$PSScriptRoot,[string]$ExpectedId,[long]$ExpectedSize,
-      [switch]$RecreateConfirmed,[switch]$PreserveConfirmed,[switch]$PauseParagon,[switch]$PlanOnly,[switch]$SeparateDisk,
+      [switch]$RecreateConfirmed,[switch]$RequireEmpty,[switch]$PreserveConfirmed,[switch]$PauseParagon,[switch]$PlanOnly,[switch]$SeparateDisk,
       [long]$NeedBytes,[string]$ExpectedPartition,[long]$ExpectedPartSize,[long]$ExpectedAfter)
 . "$PSScriptRoot\UsbMedia.ps1"
 . "$PSScriptRoot\MediaMaintenance.ps1"
@@ -21,6 +21,18 @@ function Get-ConfirmedLayout {
         throw 'Partition or resize plan changed after confirmation.'
     }
     $check
+}
+function Assert-NvBlank {
+    if (!$RequireEmpty) {return}
+    $targetDisk=Get-Disk -Number $DiskNumber -ErrorAction Stop
+    if (!$RecreateConfirmed -or $targetDisk.PartitionStyle -notin 'RAW','GPT' -or
+        $targetDisk.NumberOfPartitions -ne 0 -or $targetDisk.IsClustered -or
+        $targetDisk.HealthStatus -ne 'Healthy' -or
+        @(Get-Partition -DiskNumber $DiskNumber -ErrorAction SilentlyContinue).Count -or
+        $DiskNumber -eq (Get-Partition -DriveLetter $env:SystemDrive[0] -ErrorAction Stop).DiskNumber -or
+        @(Get-Disk | Where-Object UniqueId -eq $ExpectedId).Count -ne 1) {
+        throw 'Headless initialization requires a unique empty non-system disk.'
+    }
 }
 function Assert-NvDisk {
     $current = Get-Disk -Number $DiskNumber -ErrorAction Stop
@@ -61,6 +73,7 @@ try{
  else{throw 'DiskNumber or Letter required.'}
  $DiskNumber=$disk.Number
  Assert-NvDisk
+ Assert-NvBlank
  if($disk.IsSystem -or $disk.IsBoot){throw 'System-/Boot disk is never formatted.'}
  if(!$SeparateDisk -and $disk.BusType -notin 'USB','SD','MMC'){throw "Only USB/SD allowed, BusType=$($disk.BusType)"}
  if ($PreserveConfirmed) {
@@ -174,6 +187,7 @@ try{
     $vargs+='/NoUSBCheck'
     Assert-NvDisk
  }
+ Assert-NvBlank
  $vp=Start-Process -FilePath $exe.FullName -ArgumentList $vargs -WorkingDirectory $ventoyDir -Wait -PassThru
  $code=if (Test-Path -LiteralPath $done) { (Get-Content -LiteralPath $done -Raw).Trim() } else { 'missing' }
  if ($code -ne '0' -or $vp.ExitCode -ne 0) {

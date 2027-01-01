@@ -4,6 +4,7 @@ Planning tools plus optional paired Studio control."""
 import sys
 import perf
 import gpu_mods
+import mod_library
 import json
 from studio_control import CONTROL, CONTROL_TOOLS, ROUTES, StudioLink, tool, validate_args
 
@@ -75,6 +76,11 @@ TEXT = {"type": "string", "minLength": 1, "maxLength": 32000}
 TOOLS += [
     tool("gpu_compare", "Compare baseline and candidate measurement JSON strings without accessing files.",
          {"before":TEXT, "after":TEXT}, ["before","after"]),
+    tool("mod_library","Search offline GPU references. External sources are unverified. No installation.",
+         {"query":{"type":"string","maxLength":256},
+          **{key:{"type":"string","enum":list(values)} for key,values in mod_library.FILTERS.items()},
+          "offset":{"type":"integer","minimum":0,"maximum":10000},
+          "limit":{"type":"integer","minimum":1,"maximum":50}}),
     tool("gpu_mods", "List application mods, or preview files for comma-separated IDs in priority order. No writes.",
          {"vendor":{"type":"string","enum":list(gpu_mods.GENERATIONS)},
           "generation":{"type":"string","maxLength":40},
@@ -140,6 +146,8 @@ def call(name, args):
     if name == "gpu_compare":
         import gpu_bench
         return gpu_bench.compare(**args)
+    if name == "mod_library":
+        return mod_library.search(**args)
     if name == "gpu_mods":
         return gpu_mods.plan(**args)
     if name == "capabilities":

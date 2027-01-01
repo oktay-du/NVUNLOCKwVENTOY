@@ -1,0 +1,5002 @@
+[
+  {
+    "id": "nv-001",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NvStrapsReBar",
+    "scope": "UEFI/Windows/Linux, GTX 1600/RTX 2000",
+    "effect": "Resizable BAR for older GeForce cards",
+    "url": "https://github.com/terminatorul/nvstrapsrebar"
+  },
+  {
+    "id": "nv-002",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "ReBarUEFI",
+    "scope": "UEFI, RTX 3000/4000 and others",
+    "effect": "UEFI support for large PCI memory windows",
+    "url": "https://github.com/xCuri0/ReBarUEFI"
+  },
+  {
+    "id": "nv-003",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "nv-uefi-unlocker",
+    "scope": "UEFI, RTX 2000-5000/Laptop",
+    "effect": "UEFI GPU initialization project",
+    "url": "https://github.com/physicsdolphin/nv-uefi-unlocker"
+  },
+  {
+    "id": "nv-004",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NV_30_DXE (RTX 3080 20GB ReBarFix)",
+    "scope": "UEFI, RTX 3080 20GB",
+    "effect": "Resizable BAR for modified 20 GB cards",
+    "url": "https://github.com/favabean13/NV_30_DXE"
+  },
+  {
+    "id": "nv-005",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "ada-unlock-uefi",
+    "scope": "UEFI/Linux, RTX 4090/L40",
+    "effect": "Ada firmware compatibility project",
+    "url": "https://github.com/Duanyll/ada-unlock-uefi"
+  },
+  {
+    "id": "nv-006",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "high",
+    "title": "UEFITool",
+    "scope": "Windows/Linux/macOS, all",
+    "effect": "Inspect firmware volumes and modules",
+    "url": "https://github.com/LongSoft/UEFITool"
+  },
+  {
+    "id": "nv-007",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "EDK II",
+    "scope": "Linux/Windows, all",
+    "effect": "Build UEFI components",
+    "url": "https://github.com/tianocore/edk2"
+  },
+  {
+    "id": "nv-008",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NVFlash",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Save and restore NVIDIA board firmware",
+    "url": "https://www.techpowerup.com/download/nvidia-nvflash/"
+  },
+  {
+    "id": "nv-009",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "GPU-Z VBIOS-Backup",
+    "scope": "Windows, all GeForce/Quadro",
+    "effect": "Save a copy of the installed board firmware",
+    "url": "https://www.techpowerup.com/gpuz/"
+  },
+  {
+    "id": "nv-010",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "TechPowerUp VGA BIOS Collection",
+    "scope": "Web, GTX 1000-RTX 5000/Quadro",
+    "effect": "Compare archived ROM versions by board",
+    "url": "https://www.techpowerup.com/vgabios/"
+  },
+  {
+    "id": "nv-011",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "NVIDIA DisplayPort Firmware Update",
+    "scope": "Windows, GTX 1000/1600, RTX 2000, Quadro",
+    "effect": "Check DisplayPort boot display compatibility",
+    "url": "https://www.nvidia.com/en-us/drivers/nv-uefi-update-x64/"
+  },
+  {
+    "id": "nv-012",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Resizable BAR RTX 30 activation",
+    "scope": "Windows, RTX 3000",
+    "effect": "Review RTX 30 Resizable BAR requirements",
+    "url": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/"
+  },
+  {
+    "id": "nv-013",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Kepler BIOS Tweaker",
+    "scope": "Windows, GTX 600/700/Quadro K",
+    "effect": "Inspect legacy Kepler firmware settings",
+    "url": "https://www.guru3d.com/download/kepler-bios-tweaker-download/"
+  },
+  {
+    "id": "nv-014",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Maxwell II BIOS Tweaker",
+    "scope": "Windows, GTX 900/Quadro M",
+    "effect": "Inspect Maxwell firmware parameters",
+    "url": "https://www.guru3d.com/download/maxwell-ii-bios-tweaker-download/"
+  },
+  {
+    "id": "nv-015",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "flashrom",
+    "scope": "Linux/Windows, all with external programmer",
+    "effect": "External flash chip access",
+    "url": "https://github.com/flashrom/flashrom"
+  },
+  {
+    "id": "nv-016",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "rEFInd Boot Manager",
+    "scope": "UEFI, all",
+    "effect": "Select EFI boot entries",
+    "url": "https://www.rodsbooks.com/refind/"
+  },
+  {
+    "id": "nv-017",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Ventoy Boot-Chain",
+    "scope": "UEFI, all",
+    "effect": "Chainload another boot target",
+    "url": "https://www.ventoy.net/en/doc_start.html"
+  },
+  {
+    "id": "nv-018",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "systemd-boot entries",
+    "scope": "Linux, all",
+    "effect": "Manage boot menu entries",
+    "url": "https://wiki.archlinux.org/title/Systemd-boot"
+  },
+  {
+    "id": "nv-019",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GRUB Kernel-Parameter",
+    "scope": "Linux, all",
+    "effect": "Set boot-time driver options",
+    "url": "https://wiki.archlinux.org/title/GRUB"
+  },
+  {
+    "id": "nv-020",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Above 4G Decoding / CSM off",
+    "scope": "UEFI, GTX 1000-RTX 5000",
+    "effect": "Check UEFI memory mapping requirements",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Setting_up_IOMMU"
+  },
+  {
+    "id": "nv-021",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "NVCleanstall",
+    "scope": "Windows, GTX 1000-RTX 5000/Quadro",
+    "effect": "Select driver components",
+    "url": "https://www.techpowerup.com/download/techpowerup-nvcleanstall/"
+  },
+  {
+    "id": "nv-022",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Display Driver Uninstaller (DDU)",
+    "scope": "Windows, all",
+    "effect": "Clean up old display drivers",
+    "url": "https://www.guru3d.com/download/display-driver-uninstaller-download/"
+  },
+  {
+    "id": "nv-023",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "NVIDIA Profile Inspector",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Edit individual driver profiles",
+    "url": "https://github.com/Orbmu2k/nvidiaProfileInspector"
+  },
+  {
+    "id": "nv-024",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Profile Inspector Guide (DLSS/ReBAR)",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Review per-game DLSS and BAR settings",
+    "url": "https://framesgames.com/nvidia-profile-inspector-guide/"
+  },
+  {
+    "id": "nv-025",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "NVIDIA App Auto-OC/Overlay",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Control automatic tuning and overlays",
+    "url": "https://www.nvidia.com/en-us/software/nvidia-app/"
+  },
+  {
+    "id": "nv-026",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Hardware-accelerated GPU Scheduling (HwSchMode)",
+    "scope": "Windows 10/11, GTX 1000-RTX 5000",
+    "effect": "Windows scheduling preference",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/hardware-accelerated-gpu-scheduling"
+  },
+  {
+    "id": "nv-027",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "TdrDelay Registry",
+    "scope": "Windows, all",
+    "effect": "Review graphics timeout settings",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/tdr-registry-keys"
+  },
+  {
+    "id": "nv-028",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "MPO-Flicker-Fix (OverlayTestMode)",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Investigate flicker with hardware overlays",
+    "url": "https://nvidia.custhelp.com/app/answers/detail/a_id/5157/"
+  },
+  {
+    "id": "nv-029",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "MSI Utility v3",
+    "scope": "Windows, all",
+    "effect": "Inspect interrupt mode",
+    "url": "https://forums.guru3d.com/threads/msi-utility-v3.378044/"
+  },
+  {
+    "id": "nv-030",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Custom Resolution Utility (CRU)",
+    "scope": "Windows, all",
+    "effect": "Edit display timings and EDID overrides",
+    "url": "https://www.monitortests.com/forum/Thread-Custom-Resolution-Utility-CRU"
+  },
+  {
+    "id": "nv-031",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Scaled Resolution Editor (SRE)",
+    "scope": "Windows, all",
+    "effect": "Adjust scaled display modes",
+    "url": "https://www.monitortests.com/forum/Thread-Scaled-Resolution-Editor-SRE"
+  },
+  {
+    "id": "nv-032",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NVIDIA Pixel Clock Patcher",
+    "scope": "Windows, GTX 1000/1600/RTX 2000",
+    "effect": "Legacy display timing limits",
+    "url": "https://www.monitortests.com/forum/Thread-NVIDIA-Pixel-Clock-Patcher"
+  },
+  {
+    "id": "nv-033",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Blur Busters G-SYNC Settings Guide",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Coordinate refresh rate, sync and frame caps",
+    "url": "https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/14/"
+  },
+  {
+    "id": "nv-034",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "Full-RGB-Range Fix",
+    "scope": "Windows, all",
+    "effect": "Check full-range monitor colors",
+    "url": "https://pcmonitors.info/articles/correcting-hdmi-colour-on-nvidia-and-amd-gpus/"
+  },
+  {
+    "id": "nv-035",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "DLDSR configuration",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Render at higher resolution and downsample",
+    "url": "https://www.nvidia.com/en-us/geforce/news/god-of-war-game-ready-driver/"
+  },
+  {
+    "id": "nv-036",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "RTX Video Super Resolution",
+    "scope": "Windows, RTX 3000/4000/5000",
+    "effect": "Upscale video playback",
+    "url": "https://www.nvidia.com/en-us/geforce/news/rtx-video-super-resolution/"
+  },
+  {
+    "id": "nv-037",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "NVIDIA Broadcast",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "GPU-assisted camera and microphone effects",
+    "url": "https://www.nvidia.com/en-us/geforce/broadcasting/broadcast-app/"
+  },
+  {
+    "id": "nv-038",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Special K",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Manage game presentation and frame pacing",
+    "url": "https://github.com/Kaldaien/SpecialK"
+  },
+  {
+    "id": "nv-039",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "ReShade",
+    "scope": "Windows/Linux, all",
+    "effect": "Apply post-processing shaders",
+    "url": "https://github.com/crosire/reshade"
+  },
+  {
+    "id": "nv-040",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "RTSS (RivaTuner Statistics Server)",
+    "scope": "Windows, all",
+    "effect": "Limit frame rates and display metrics",
+    "url": "https://www.guru3d.com/download/rtss-rivatuner-statistics-server-download/"
+  },
+  {
+    "id": "nv-041",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "CapFrameX",
+    "scope": "Windows, all",
+    "effect": "Analyze frame times",
+    "url": "https://github.com/DevTechProfile/CapFrameX"
+  },
+  {
+    "id": "nv-042",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "PresentMon",
+    "scope": "Windows, all",
+    "effect": "Capture presentation timing",
+    "url": "https://github.com/GameTechDev/PresentMon"
+  },
+  {
+    "id": "nv-043",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Process Lasso GPU priority",
+    "scope": "Windows, all",
+    "effect": "Set application priorities",
+    "url": "https://bitsum.com/processlasso/"
+  },
+  {
+    "id": "nv-044",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "G-Helper (ASUS Laptop GPU modes)",
+    "scope": "Windows, ASUS RTX-Laptops",
+    "effect": "Select laptop graphics modes",
+    "url": "https://github.com/seerge/g-helper"
+  },
+  {
+    "id": "nv-045",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Lenovo Legion Toolkit",
+    "scope": "Windows, Lenovo RTX-Laptops",
+    "effect": "Manage laptop GPU and power modes",
+    "url": "https://github.com/BartoszCichecki/LenovoLegionToolkit"
+  },
+  {
+    "id": "nv-046",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Error 43 Fixer (eGPU/VM)",
+    "scope": "Windows, GTX 1000-RTX 4000",
+    "effect": "Investigate external GPU startup errors",
+    "url": "https://github.com/skarim/nvidia-error43-fixer"
+  },
+  {
+    "id": "nv-047",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "DifferentSLIAuto",
+    "scope": "Windows, GTX 1000/RTX 2000",
+    "effect": "Legacy mixed GPU rendering",
+    "url": "https://github.com/EmberVulpix/DifferentSLIAuto"
+  },
+  {
+    "id": "nv-048",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "NVIDIA Inspector (Legacy)",
+    "scope": "Windows, GTX 700-1000",
+    "effect": "Inspect older driver parameters",
+    "url": "https://www.guru3d.com/download/nvidia-inspector-download/"
+  },
+  {
+    "id": "nv-049",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Magpie Upscaler",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Upscale a window",
+    "url": "https://github.com/Blinue/Magpie"
+  },
+  {
+    "id": "nv-050",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Lossless Scaling",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Scale games and generate frames",
+    "url": "https://store.steampowered.com/app/993090/Lossless_Scaling/"
+  },
+  {
+    "id": "nv-051",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "ArchWiki NVIDIA (main configuration)",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Review Linux driver setup",
+    "url": "https://wiki.archlinux.org/title/NVIDIA"
+  },
+  {
+    "id": "nv-052",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "ArchWiki NVIDIA Optimus",
+    "scope": "Linux Laptop, GTX 1000-RTX 5000",
+    "effect": "Configure hybrid graphics",
+    "url": "https://wiki.archlinux.org/title/NVIDIA_Optimus"
+  },
+  {
+    "id": "nv-053",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "PRIME Render Offload",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Run selected applications on a discrete GPU",
+    "url": "https://wiki.archlinux.org/title/PRIME"
+  },
+  {
+    "id": "nv-054",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "EnvyControl",
+    "scope": "Linux Laptop, GTX 1600-RTX 5000",
+    "effect": "Switch laptop graphics modes",
+    "url": "https://github.com/bayasdev/envycontrol"
+  },
+  {
+    "id": "nv-055",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "optimus-manager",
+    "scope": "Linux Laptop, GTX 1000-RTX 4000",
+    "effect": "Choose an Xorg GPU session",
+    "url": "https://github.com/Askannz/optimus-manager"
+  },
+  {
+    "id": "nv-056",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "supergfxctl",
+    "scope": "Linux Laptop, RTX 2000-5000",
+    "effect": "Manage supported hybrid graphics laptops",
+    "url": "https://gitlab.com/asus-linux/supergfxctl"
+  },
+  {
+    "id": "nv-057",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "switcheroo-control",
+    "scope": "Linux, all Hybrid",
+    "effect": "Expose per-app graphics switching",
+    "url": "https://gitlab.freedesktop.org/hadess/switcheroo-control"
+  },
+  {
+    "id": "nv-058",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Bumblebee / bbswitch",
+    "scope": "Linux, GTX 700-1000 Laptop",
+    "effect": "Manage older hybrid laptop GPUs",
+    "url": "https://github.com/Bumblebee-Project/Bumblebee"
+  },
+  {
+    "id": "nv-059",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "system76-power Graphics Switching",
+    "scope": "Linux Laptop, GTX 1000-RTX 4000",
+    "effect": "Switch System76 graphics modes",
+    "url": "https://github.com/pop-os/system76-power"
+  },
+  {
+    "id": "nv-060",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "LACT",
+    "scope": "Linux, GTX 1600-RTX 5000",
+    "effect": "Monitor and tune supported GPUs",
+    "url": "https://github.com/ilya-zlobintsev/LACT"
+  },
+  {
+    "id": "nv-061",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GreenWithEnvy (GWE)",
+    "scope": "Linux X11, GTX 1000-RTX 4000",
+    "effect": "Review NVIDIA clocks and fan controls",
+    "url": "https://gitlab.com/leinardi/gwe"
+  },
+  {
+    "id": "nv-062",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "TuxClocker",
+    "scope": "Linux, GTX 1000-RTX 4000",
+    "effect": "Manage clocks and voltages",
+    "url": "https://github.com/TuxClocker/TuxClocker"
+  },
+  {
+    "id": "nv-063",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "nvoclock",
+    "scope": "Linux, GTX 1000-RTX 3000",
+    "effect": "Adjust clock offsets",
+    "url": "https://github.com/arcnmx/nvoclock"
+  },
+  {
+    "id": "nv-064",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Coolbits / nvidia-settings Xorg-Option",
+    "scope": "Linux X11, GTX 1000-RTX 5000",
+    "effect": "Expose Xorg tuning controls",
+    "url": "https://wiki.archlinux.org/title/NVIDIA#Overclocking_and_cooling"
+  },
+  {
+    "id": "nv-065",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "ForceCompositionPipeline",
+    "scope": "Linux X11, all",
+    "effect": "Investigate screen tearing",
+    "url": "https://wiki.archlinux.org/title/NVIDIA#Avoid_screen_tearing"
+  },
+  {
+    "id": "nv-066",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "PreserveVideoMemoryAllocations",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Preserve GPU memory over suspend",
+    "url": "https://wiki.archlinux.org/title/NVIDIA#Preserve_video_memory_after_suspend"
+  },
+  {
+    "id": "nv-067",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "nvidia-drm modeset/fbdev",
+    "scope": "Linux, GTX 1600-RTX 5000",
+    "effect": "Configure DRM display initialization",
+    "url": "https://wiki.archlinux.org/title/NVIDIA#DRM_kernel_mode_setting"
+  },
+  {
+    "id": "nv-068",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Early KMS (mkinitcpio MODULES)",
+    "scope": "Linux, all",
+    "effect": "Load graphics modules earlier during boot",
+    "url": "https://wiki.archlinux.org/title/NVIDIA#Early_loading"
+  },
+  {
+    "id": "nv-069",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "NVIDIA Open Kernel Modules",
+    "scope": "Linux, RTX 2000-5000/Quadro/Tesla",
+    "effect": "Review supported open driver modules",
+    "url": "https://github.com/NVIDIA/open-gpu-kernel-modules"
+  },
+  {
+    "id": "nv-070",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "egl-wayland",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000",
+    "effect": "Wayland EGL integration",
+    "url": "https://github.com/NVIDIA/egl-wayland"
+  },
+  {
+    "id": "nv-071",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "egl-gbm",
+    "scope": "Linux Wayland, RTX 2000-5000",
+    "effect": "GBM EGL integration",
+    "url": "https://github.com/NVIDIA/egl-gbm"
+  },
+  {
+    "id": "nv-072",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "nvidia-vaapi-driver",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Use NVIDIA decoding via VA-API",
+    "url": "https://github.com/elFarto/nvidia-vaapi-driver"
+  },
+  {
+    "id": "nv-073",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Hyprland NVIDIA-Config",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000",
+    "effect": "Set compositor options",
+    "url": "https://wiki.hypr.land/Nvidia/"
+  },
+  {
+    "id": "nv-074",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "KDE Plasma Wayland NVIDIA",
+    "scope": "Linux Wayland, GTX 1000-RTX 5000",
+    "effect": "Check Plasma display compatibility",
+    "url": "https://community.kde.org/Plasma/Wayland/Nvidia"
+  },
+  {
+    "id": "nv-075",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Nouveau PowerManagement / Reclocking",
+    "scope": "Linux, GTX 700-1000",
+    "effect": "Review power states on the open driver",
+    "url": "https://nouveau.freedesktop.org/PowerManagement.html"
+  },
+  {
+    "id": "nv-076",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "high",
+    "title": "envytools",
+    "scope": "Linux, all older GPUs",
+    "effect": "Inspect legacy GPU registers",
+    "url": "https://github.com/envytools/envytools"
+  },
+  {
+    "id": "nv-077",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "NVK (Mesa Vulkan)",
+    "scope": "Linux, GTX 1600/RTX 2000-4000",
+    "effect": "Mesa Vulkan driver support",
+    "url": "https://docs.mesa3d.org/drivers/nvk.html"
+  },
+  {
+    "id": "nv-078",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Zink OpenGL on Vulkan",
+    "scope": "Linux, all",
+    "effect": "Run OpenGL over Vulkan",
+    "url": "https://docs.mesa3d.org/drivers/zink.html"
+  },
+  {
+    "id": "nv-079",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "DXVK",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000",
+    "effect": "Translate Direct3D 9 to 11 to Vulkan",
+    "url": "https://github.com/doitsujin/dxvk"
+  },
+  {
+    "id": "nv-080",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "VKD3D-Proton",
+    "scope": "Linux, RTX 2000-5000",
+    "effect": "Translate Direct3D 12 to Vulkan",
+    "url": "https://github.com/HansKristian-Work/vkd3d-proton"
+  },
+  {
+    "id": "nv-081",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Proton (Valve)",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Run Windows games on Linux",
+    "url": "https://github.com/ValveSoftware/Proton"
+  },
+  {
+    "id": "nv-082",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "GE-Proton",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Use community compatibility builds",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom"
+  },
+  {
+    "id": "nv-083",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Gamescope",
+    "scope": "Linux, GTX 1600-RTX 5000",
+    "effect": "Control resolution and frame pacing",
+    "url": "https://github.com/ValveSoftware/gamescope"
+  },
+  {
+    "id": "nv-084",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "vkBasalt",
+    "scope": "Linux, all",
+    "effect": "Apply Vulkan post-processing",
+    "url": "https://github.com/DadSchoorse/vkBasalt"
+  },
+  {
+    "id": "nv-085",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "MangoHud",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Display frame times and GPU metrics",
+    "url": "https://github.com/flightlessmango/MangoHud"
+  },
+  {
+    "id": "nv-086",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "MSI Afterburner",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Adjust clock and fan profiles",
+    "url": "https://www.msi.com/Landing/afterburner/graphics-cards"
+  },
+  {
+    "id": "nv-087",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "NvidiaOverclocking Guide (LunarPSD)",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Review GPU tuning concepts",
+    "url": "https://github.com/LunarPSD/NvidiaOverclocking/blob/main/Nvidia%20Overclocking.md"
+  },
+  {
+    "id": "nv-088",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "vfctl V/F curve CLI",
+    "scope": "Windows, RTX 3000-5000",
+    "effect": "Manage voltage and frequency curves",
+    "url": "https://erfi.dev/reference/vfctl-gpu-curve-tool/"
+  },
+  {
+    "id": "nv-089",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "HWiNFO GPU sensors",
+    "scope": "Windows, all",
+    "effect": "Read temperatures and counters",
+    "url": "https://www.hwinfo.com/download/"
+  },
+  {
+    "id": "nv-090",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "nvtop",
+    "scope": "Linux, GTX 1000-RTX 5000/Jetson",
+    "effect": "Monitor GPU processes in a terminal",
+    "url": "https://github.com/Syllo/nvtop"
+  },
+  {
+    "id": "nv-091",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "nvitop",
+    "scope": "Linux/Windows, all CUDA-GPUs",
+    "effect": "Inspect NVIDIA processes and memory",
+    "url": "https://github.com/XuehaiPan/nvitop"
+  },
+  {
+    "id": "nv-092",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "gpustat",
+    "scope": "Linux, all CUDA-GPUs",
+    "effect": "Summarize card usage",
+    "url": "https://github.com/wookayin/gpustat"
+  },
+  {
+    "id": "nv-093",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "GPUUtil",
+    "scope": "Linux/Windows, all CUDA-GPUs",
+    "effect": "Query utilization in applications",
+    "url": "https://github.com/anderskm/gputil"
+  },
+  {
+    "id": "nv-094",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "btop GPU-Monitoring",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Include GPU usage in system monitoring",
+    "url": "https://github.com/aristocratos/btop"
+  },
+  {
+    "id": "nv-095",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Goverlay",
+    "scope": "Linux, all",
+    "effect": "Configure Linux graphics overlays",
+    "url": "https://github.com/benjamimgois/goverlay"
+  },
+  {
+    "id": "nv-096",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "OCCT GPU-/VRAM-Test",
+    "scope": "Windows, all",
+    "effect": "Check graphics and video memory stability",
+    "url": "https://www.ocbase.com/download"
+  },
+  {
+    "id": "nv-097",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "FurMark",
+    "scope": "Windows/Linux, all",
+    "effect": "Apply sustained rendering load",
+    "url": "https://geeks3d.com/furmark/"
+  },
+  {
+    "id": "nv-098",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "MSI Kombustor",
+    "scope": "Windows, all",
+    "effect": "Test graphics stability",
+    "url": "https://geeks3d.com/kombustor/"
+  },
+  {
+    "id": "nv-099",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Unigine Superposition",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Compare rendering benchmarks",
+    "url": "https://benchmark.unigine.com/superposition"
+  },
+  {
+    "id": "nv-100",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "memtest_vulkan",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Test memory using Vulkan",
+    "url": "https://github.com/GpuZelenograd/memtest_vulkan"
+  },
+  {
+    "id": "nv-101",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "gpu-burn",
+    "scope": "Linux, Tesla/Quadro/RTX",
+    "effect": "Stress GPU compute workloads",
+    "url": "https://github.com/wilicc/gpu-burn"
+  },
+  {
+    "id": "nv-102",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "hashcat GPU-Tuning",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Third-party compute reference",
+    "url": "https://github.com/hashcat/hashcat"
+  },
+  {
+    "id": "nv-103",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "T-Rex Miner OC-Config",
+    "scope": "Windows/Linux, RTX 2000-4000/CMP",
+    "effect": "Miner clock settings",
+    "url": "https://github.com/trex-miner/T-Rex"
+  },
+  {
+    "id": "nv-104",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "lolMiner Config",
+    "scope": "Windows/Linux, GTX 1000-RTX 4000/CMP",
+    "effect": "Miner configuration reference",
+    "url": "https://github.com/Lolliedieb/lolMiner-releases"
+  },
+  {
+    "id": "nv-105",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GMiner Config",
+    "scope": "Windows/Linux, RTX 2000-4000/CMP",
+    "effect": "Miner device settings",
+    "url": "https://github.com/develsoftware/GMinerRelease"
+  },
+  {
+    "id": "nv-106",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "NBMiner Config",
+    "scope": "Windows/Linux, RTX 3000/CMP",
+    "effect": "Miner performance settings",
+    "url": "https://github.com/NebuTech/NBMiner"
+  },
+  {
+    "id": "nv-107",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "ElmorLabs EVC2",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "External hardware monitoring and control",
+    "url": "https://elmorlabs.com/product/elmorlabs-evc2sx/"
+  },
+  {
+    "id": "nv-108",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "nvidia-smi Power-/Clock-Lock",
+    "scope": "Linux/Windows, Volta-RTX 5000/Tesla/Quadro",
+    "effect": "Review power and clock limits",
+    "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+  },
+  {
+    "id": "nv-109",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "NVIDIA Persistence Daemon",
+    "scope": "Linux, Tesla/Quadro/RTX",
+    "effect": "Keep driver state between workloads",
+    "url": "https://docs.nvidia.com/deploy/driver-persistence/index.html"
+  },
+  {
+    "id": "nv-110",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "DCGM (Data Center GPU Manager)",
+    "scope": "Linux, Tesla/Quadro/RTX Server",
+    "effect": "Monitor data center GPUs",
+    "url": "https://github.com/NVIDIA/DCGM"
+  },
+  {
+    "id": "nv-111",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "keylase NVENC-Patch",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Third-party encoder project",
+    "url": "https://github.com/keylase/nvidia-patch"
+  },
+  {
+    "id": "nv-112",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "keylase NvFBC-Patch",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Third-party capture project",
+    "url": "https://github.com/keylase/nvidia-patch/blob/master/patch-fbc.sh"
+  },
+  {
+    "id": "nv-113",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "dartraiden NVIDIA-patcher (Windows)",
+    "scope": "Windows, P106/P104/CMP 30HX-170HX",
+    "effect": "Windows driver project",
+    "url": "https://github.com/dartraiden/NVIDIA-patcher/blob/master/docs/README-WINDOWS.md"
+  },
+  {
+    "id": "nv-114",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "dartraiden NVIDIA-patcher (Linux)",
+    "scope": "Linux, P10x/CMP",
+    "effect": "Linux driver project",
+    "url": "https://github.com/dartraiden/NVIDIA-patcher/blob/master/docs/README-LINUX.md"
+  },
+  {
+    "id": "nv-115",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "FFmpeg NVENC/NVDEC",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Encode and decode video",
+    "url": "https://trac.ffmpeg.org/wiki/HWAccelIntro"
+  },
+  {
+    "id": "nv-116",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "NVEncC (rigaya)",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Select encoder parameters",
+    "url": "https://github.com/rigaya/NVEnc"
+  },
+  {
+    "id": "nv-117",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "OBS Studio NVENC",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Set the streaming encoder",
+    "url": "https://github.com/obsproject/obs-studio"
+  },
+  {
+    "id": "nv-118",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "HandBrake NVEnc",
+    "scope": "Windows/Linux/macOS, GTX 1000-RTX 5000",
+    "effect": "Transcode video using the GPU",
+    "url": "https://handbrake.fr/docs/en/latest/technical/video-nvenc.html"
+  },
+  {
+    "id": "nv-119",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "StaxRip NVEnc",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Configure video conversion jobs",
+    "url": "https://github.com/staxrip/staxrip"
+  },
+  {
+    "id": "nv-120",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Jellyfin NVIDIA Hardware-Acceleration",
+    "scope": "Linux/Windows Docker, GTX 1000-RTX 5000",
+    "effect": "Accelerate media server conversion",
+    "url": "https://jellyfin.org/docs/general/administration/hardware-acceleration/nvidia/"
+  },
+  {
+    "id": "nv-121",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Plex Hardware-Transcoding",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000/Quadro",
+    "effect": "Use hardware transcoding",
+    "url": "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/"
+  },
+  {
+    "id": "nv-122",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Tdarr GPU-Transcoding",
+    "scope": "Windows/Linux Docker, GTX 1000-RTX 5000",
+    "effect": "Schedule GPU media conversion",
+    "url": "https://github.com/HaveAGitGat/Tdarr"
+  },
+  {
+    "id": "nv-123",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Frigate NVDEC-Config",
+    "scope": "Linux Docker, GTX 1000-RTX 4000/Jetson",
+    "effect": "Decode camera streams",
+    "url": "https://docs.frigate.video/configuration/hardware_acceleration_video/"
+  },
+  {
+    "id": "nv-124",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "GStreamer nvcodec",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson",
+    "effect": "Build accelerated video pipelines",
+    "url": "https://gstreamer.freedesktop.org/documentation/nvcodec/index.html"
+  },
+  {
+    "id": "nv-125",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "mpv hwdec=nvdec",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Use hardware decoding for playback",
+    "url": "https://mpv.io/manual/master/#options-hwdec"
+  },
+  {
+    "id": "nv-126",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Sunshine (Moonlight-Host)",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Stream games from a PC",
+    "url": "https://github.com/LizardByte/Sunshine"
+  },
+  {
+    "id": "nv-127",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Apollo (Sunshine-Fork)",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Host a remote gaming session",
+    "url": "https://github.com/ClassicOldSong/Apollo"
+  },
+  {
+    "id": "nv-128",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Moonlight Qt Client",
+    "scope": "Windows/Linux/macOS, all",
+    "effect": "Receive a game stream",
+    "url": "https://github.com/moonlight-stream/moonlight-qt"
+  },
+  {
+    "id": "nv-129",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Video Encode/Decode GPU Support Matrix",
+    "scope": "Web, GTX 1000-RTX 5000/Quadro/Tesla",
+    "effect": "Look up hardware codec support",
+    "url": "https://developer.nvidia.com/video-encode-decode-gpu-support-matrix"
+  },
+  {
+    "id": "nv-130",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "MAXINE VFX SDK",
+    "scope": "Windows/Linux, RTX 2000-5000",
+    "effect": "GPU video effects",
+    "url": "https://github.com/NVIDIA/MAXINE-VFX-SDK"
+  },
+  {
+    "id": "nv-131",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "CUDA Installation Guide Linux",
+    "scope": "Linux, all CUDA-GPUs/Jetson",
+    "effect": "Check toolkit installation requirements",
+    "url": "https://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html"
+  },
+  {
+    "id": "nv-132",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "CUDA Compatibility / Forward-Compat",
+    "scope": "Linux, Tesla/Quadro/RTX",
+    "effect": "Compare driver and toolkit versions",
+    "url": "https://docs.nvidia.com/deploy/cuda-compatibility/index.html"
+  },
+  {
+    "id": "nv-133",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "CUDA_VISIBLE_DEVICES / Env-Vars",
+    "scope": "Linux/Windows, Multi-GPU all",
+    "effect": "Select visible compute devices",
+    "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#env-vars"
+  },
+  {
+    "id": "nv-134",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "NVIDIA Container Toolkit",
+    "scope": "Linux, GTX 1000-RTX 5000/Tesla/Jetson",
+    "effect": "Expose GPUs to containers",
+    "url": "https://github.com/NVIDIA/nvidia-container-toolkit"
+  },
+  {
+    "id": "nv-135",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Docker GPU Resource Constraints",
+    "scope": "Linux/Windows WSL, all CUDA-GPUs",
+    "effect": "Assign devices to container jobs",
+    "url": "https://docs.docker.com/engine/containers/resource_constraints/#gpu"
+  },
+  {
+    "id": "nv-136",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "WSL CUDA User Guide",
+    "scope": "Windows WSL2, GTX 1000-RTX 5000",
+    "effect": "Run GPU workloads under WSL",
+    "url": "https://docs.nvidia.com/cuda/wsl-user-guide/index.html"
+  },
+  {
+    "id": "nv-137",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Kubernetes GPU Operator",
+    "scope": "Linux K8s, Tesla/Quadro/RTX Server",
+    "effect": "Manage cluster GPU drivers",
+    "url": "https://github.com/NVIDIA/gpu-operator"
+  },
+  {
+    "id": "nv-138",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "MIG User Guide",
+    "scope": "Linux, A100/H100/RTX 6000 Ada and others",
+    "effect": "Review hardware partitioning support",
+    "url": "https://docs.nvidia.com/datacenter/tesla/mig-user-guide/"
+  },
+  {
+    "id": "nv-139",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "CUDA MPS",
+    "scope": "Linux, Tesla/Quadro/RTX",
+    "effect": "Share CUDA resources between processes",
+    "url": "https://docs.nvidia.com/deploy/mps/index.html"
+  },
+  {
+    "id": "nv-140",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "vGPU User Guide",
+    "scope": "Linux/Windows Hypervisor, Tesla/Quadro/RTX Server",
+    "effect": "Review supported virtual GPU deployment",
+    "url": "https://docs.nvidia.com/grid/latest/grid-vgpu-user-guide/index.html"
+  },
+  {
+    "id": "nv-141",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "vgpu_unlock-rs",
+    "scope": "Linux, GTX 1000-RTX 3000/Quadro",
+    "effect": "Virtual GPU project reference",
+    "url": "https://github.com/mbilker/vgpu_unlock-rs"
+  },
+  {
+    "id": "nv-142",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Fabric Manager (NVSwitch)",
+    "scope": "Linux, A100/H100 NVSwitch",
+    "effect": "Manage NVSwitch systems",
+    "url": "https://docs.nvidia.com/datacenter/tesla/fabric-manager-user-guide/"
+  },
+  {
+    "id": "nv-143",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GPUDirect Storage",
+    "scope": "Linux, RTX 3000-5000/Tesla/Quadro",
+    "effect": "Transfer storage data to GPU memory",
+    "url": "https://docs.nvidia.com/gpudirect-storage/"
+  },
+  {
+    "id": "nv-144",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "Xid Errors documentation",
+    "scope": "Linux, Tesla/Quadro/RTX",
+    "effect": "Interpret driver error reports",
+    "url": "https://docs.nvidia.com/deploy/xid-errors/index.html"
+  },
+  {
+    "id": "nv-145",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "TensorRT",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson",
+    "effect": "Optimize inference engines",
+    "url": "https://github.com/NVIDIA/TensorRT"
+  },
+  {
+    "id": "nv-146",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "TensorRT-LLM",
+    "scope": "Linux, RTX 3000-5000/Tesla",
+    "effect": "Serve language models",
+    "url": "https://github.com/NVIDIA/TensorRT-LLM"
+  },
+  {
+    "id": "nv-147",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "llama.cpp CUDA-Backend",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000/Jetson",
+    "effect": "Run language models on CUDA",
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+    "id": "nv-148",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "whisper.cpp CUDA",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Accelerate speech recognition",
+    "url": "https://github.com/ggml-org/whisper.cpp"
+  },
+  {
+    "id": "nv-149",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "stable-diffusion.cpp CUDA",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Generate images on CUDA",
+    "url": "https://github.com/leejet/stable-diffusion.cpp"
+  },
+  {
+    "id": "nv-150",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ComfyUI CUDA-Config",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Configure image generation workflows",
+    "url": "https://github.com/comfyanonymous/ComfyUI"
+  },
+  {
+    "id": "nv-151",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "vLLM GPU-Config",
+    "scope": "Linux, RTX 3000-5000/Tesla",
+    "effect": "Manage inference memory and parallelism",
+    "url": "https://github.com/vllm-project/vllm"
+  },
+  {
+    "id": "nv-152",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "ExLlamaV2",
+    "scope": "Windows/Linux, RTX 2000-5000",
+    "effect": "Run quantized language models",
+    "url": "https://github.com/turboderp/exllamav2"
+  },
+  {
+    "id": "nv-153",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FlashAttention",
+    "scope": "Linux, RTX 3000-5000/Tesla",
+    "effect": "Review attention kernel support",
+    "url": "https://github.com/Dao-AILab/flash-attention"
+  },
+  {
+    "id": "nv-154",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "bitsandbytes",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000",
+    "effect": "Use lower-precision model operations",
+    "url": "https://github.com/bitsandbytes-foundation/bitsandbytes"
+  },
+  {
+    "id": "nv-155",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "PyTorch CUDA Semantics",
+    "scope": "Linux/Windows, all CUDA-GPUs",
+    "effect": "Understand device and stream behavior",
+    "url": "https://pytorch.org/docs/stable/notes/cuda.html"
+  },
+  {
+    "id": "nv-156",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ONNX Runtime CUDA EP",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000/Jetson",
+    "effect": "Choose CUDA execution for ONNX models",
+    "url": "https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html"
+  },
+  {
+    "id": "nv-157",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "jetson-containers",
+    "scope": "Jetson Orin/Xavier/Nano",
+    "effect": "Run Jetson container workloads",
+    "url": "https://github.com/dusty-nv/jetson-containers"
+  },
+  {
+    "id": "nv-158",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "jetson_stats (jtop)",
+    "scope": "Jetson all",
+    "effect": "Inspect embedded GPU metrics",
+    "url": "https://github.com/rbonghi/jetson_stats"
+  },
+  {
+    "id": "nv-159",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "jetson-inference",
+    "scope": "Jetson all",
+    "effect": "Run embedded inference samples",
+    "url": "https://github.com/dusty-nv/jetson-inference"
+  },
+  {
+    "id": "nv-160",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "JetPack Install Guide",
+    "scope": "Jetson Orin/Xavier/Nano",
+    "effect": "Install the embedded platform SDK",
+    "url": "https://docs.nvidia.com/jetson/jetpack/install-jetpack/index.html"
+  },
+  {
+    "id": "nv-161",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "OptiScaler",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Select game upscaling technologies",
+    "url": "https://github.com/optiscaler/OptiScaler"
+  },
+  {
+    "id": "nv-162",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "DLSS Swapper",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Manage game upscaler versions",
+    "url": "https://github.com/beeradmoore/dlss-swapper"
+  },
+  {
+    "id": "nv-163",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "DLSSTweaks",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Override DLSS settings per game",
+    "url": "https://github.com/emoose/DLSSTweaks"
+  },
+  {
+    "id": "nv-164",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "dlssg-to-fsr3 (Nukem)",
+    "scope": "Windows, RTX 2000/3000",
+    "effect": "Review frame generation compatibility",
+    "url": "https://github.com/Nukem9/dlssg-to-fsr3"
+  },
+  {
+    "id": "nv-165",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "DLSS SDK",
+    "scope": "Windows/Linux, RTX 2000-5000",
+    "effect": "Integrate neural upscaling",
+    "url": "https://github.com/NVIDIA/DLSS"
+  },
+  {
+    "id": "nv-166",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "NVIDIA Image Scaling SDK (NIS)",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000",
+    "effect": "Integrate spatial upscaling",
+    "url": "https://github.com/NVIDIA/ImageScaling"
+  },
+  {
+    "id": "nv-167",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Streamline SDK",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Integrate graphics features",
+    "url": "https://github.com/NVIDIA-RTX/Streamline"
+  },
+  {
+    "id": "nv-168",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "RTX Remix",
+    "scope": "Windows, RTX 3000-5000",
+    "effect": "Update rendering in older games",
+    "url": "https://github.com/NVIDIAGameWorks/rtx-remix"
+  },
+  {
+    "id": "nv-169",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "RTX HDR / Dynamic Vibrance Config",
+    "scope": "Windows, RTX 2000-5000",
+    "effect": "Adjust HDR and color presentation",
+    "url": "https://www.nvidia.com/en-us/geforce/news/nvidia-app-download-and-features/"
+  },
+  {
+    "id": "nv-170",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Reflex Low Latency Config",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Review input latency settings",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/reflex/"
+  },
+  {
+    "id": "nv-171",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Ansel / Freestyle Filter",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Capture scenes and apply filters",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/ansel/"
+  },
+  {
+    "id": "nv-172",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ShadowPlay / NVIDIA Overlay recording",
+    "scope": "Windows, GTX 1000-RTX 5000",
+    "effect": "Record gameplay",
+    "url": "https://www.nvidia.com/en-us/geforce/geforce-experience/shadowplay/"
+  },
+  {
+    "id": "nv-173",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Lutris NVIDIA-Config",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Select the graphics runtime per game",
+    "url": "https://github.com/lutris/lutris"
+  },
+  {
+    "id": "nv-174",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Heroic Games Launcher",
+    "scope": "Linux/Windows, GTX 1000-RTX 5000",
+    "effect": "Manage game installations and runners",
+    "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher"
+  },
+  {
+    "id": "nv-175",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Bottles GPU-Config",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Configure Wine graphics environments",
+    "url": "https://github.com/bottlesdevs/Bottles"
+  },
+  {
+    "id": "nv-176",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Steam Linux NVIDIA-Config",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Review Steam runtime driver settings",
+    "url": "https://wiki.archlinux.org/title/Steam"
+  },
+  {
+    "id": "nv-177",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "External GPU (eGPU) ArchWiki",
+    "scope": "Linux, GTX 1000-RTX 5000 eGPU",
+    "effect": "Set up external graphics",
+    "url": "https://wiki.archlinux.org/title/External_GPU"
+  },
+  {
+    "id": "nv-178",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "eGPU.io Builds-Forum",
+    "scope": "Windows/Linux, GTX 1000-RTX 5000 eGPU",
+    "effect": "Compare external GPU builds",
+    "url": "https://egpu.io/forums/builds/"
+  },
+  {
+    "id": "nv-179",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Mosaic / Surround Multi-Display",
+    "scope": "Windows/Linux, Quadro/RTX",
+    "effect": "Combine several displays",
+    "url": "https://docs.nvidia.com/gameworks/content/technologies/desktop/mosaic.htm"
+  },
+  {
+    "id": "nv-180",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "PhysX Dedicated GPU",
+    "scope": "Windows, GTX 1000-RTX 4000 Multi-GPU",
+    "effect": "Choose a physics processor",
+    "url": "https://www.nvidia.com/en-us/geforce/technologies/physx/"
+  },
+  {
+    "id": "nv-181",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "PCI Passthrough via OVMF (ArchWiki)",
+    "scope": "Linux Host, GTX 1000-RTX 5000",
+    "effect": "Review virtualized GPU assignment",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF"
+  },
+  {
+    "id": "nv-182",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Proxmox PCI Passthrough",
+    "scope": "Linux Proxmox, GTX 1000-RTX 5000/Quadro/Tesla",
+    "effect": "Assign a PCI device to a guest",
+    "url": "https://pve.proxmox.com/wiki/PCI_Passthrough"
+  },
+  {
+    "id": "nv-183",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Looking Glass",
+    "scope": "Linux Host/Windows Guest, GTX 1000-RTX 5000",
+    "effect": "View a guest display locally",
+    "url": "https://github.com/gnif/LookingGlass"
+  },
+  {
+    "id": "nv-184",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Looking Glass documentation (kvmfr/IDD)",
+    "scope": "Linux/Windows VM, all Passthrough-GPUs",
+    "effect": "Review shared display memory and virtual display settings",
+    "url": "https://looking-glass.io/docs"
+  },
+  {
+    "id": "nv-185",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "high",
+    "title": "vfio-pci Binding / Driver Override",
+    "scope": "Linux, all Passthrough-GPUs",
+    "effect": "Review device driver selection",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Binding_vfio-pci_via_device_ID"
+  },
+  {
+    "id": "nv-186",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "KVM Hidden State / Hypervisor-Flag",
+    "scope": "Linux Host/Windows Guest, GTX 1000-RTX 4000",
+    "effect": "Virtual machine compatibility reference",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Hide_the_KVM_hypervisor"
+  },
+  {
+    "id": "nv-187",
+    "vendor": "NVIDIA",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "ACS Override Patch (reference)",
+    "scope": "Linux, all Passthrough-GPUs",
+    "effect": "PCI isolation project reference",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#ACS_override_patch"
+  },
+  {
+    "id": "nv-188",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "ROM-File / VBIOS-Dump for Passthrough",
+    "scope": "Linux Host, GTX 1000-RTX 5000",
+    "effect": "Review guest firmware requirements",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Video_card_driver_virtualisation"
+  },
+  {
+    "id": "nv-189",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "high",
+    "title": "Single-GPU Passthrough Hooks",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Review host display handoff",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF#Single-GPU_passthrough"
+  },
+  {
+    "id": "nv-190",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Nsight Systems",
+    "scope": "Windows/Linux, all CUDA-GPUs",
+    "effect": "Profile system timelines",
+    "url": "https://docs.nvidia.com/nsight-systems/UserGuide/index.html"
+  },
+  {
+    "id": "nv-191",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Nsight Compute",
+    "scope": "Windows/Linux, Volta-RTX 5000",
+    "effect": "Analyze compute kernels",
+    "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html"
+  },
+  {
+    "id": "nv-192",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "nvbandwidth",
+    "scope": "Linux, RTX 3000-5000/Tesla",
+    "effect": "Measure transfer bandwidth",
+    "url": "https://github.com/NVIDIA/nvbandwidth"
+  },
+  {
+    "id": "nv-193",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "cuda-samples deviceQuery",
+    "scope": "Windows/Linux, all CUDA-GPUs",
+    "effect": "Check CUDA device enumeration",
+    "url": "https://github.com/NVIDIA/cuda-samples"
+  },
+  {
+    "id": "nv-194",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "DCGM Exporter / Prometheus",
+    "scope": "Linux, Tesla/Quadro/RTX Server",
+    "effect": "Export GPU metrics",
+    "url": "https://github.com/NVIDIA/dcgm-exporter"
+  },
+  {
+    "id": "nv-195",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "gpu-monitoring-tools (dcgm/dcgmi Legacy)",
+    "scope": "Linux, Tesla/Quadro",
+    "effect": "Review older data center monitoring tools",
+    "url": "https://github.com/NVIDIA/gpu-monitoring-tools"
+  },
+  {
+    "id": "nv-196",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ECC on/off with nvidia-smi",
+    "scope": "Linux/Windows, RTX 4000/5000/Tesla/Quadro",
+    "effect": "Review supported error correction controls",
+    "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html#ecc"
+  },
+  {
+    "id": "nv-197",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "GPU Reset / Row Remapping",
+    "scope": "Linux, Tesla/Quadro/RTX Server",
+    "effect": "Inspect recovery and memory health",
+    "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html#gpu-reset"
+  },
+  {
+    "id": "nv-198",
+    "vendor": "NVIDIA",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Tesla/Quadro driver branch configuration",
+    "scope": "Linux/Windows, Quadro/Tesla/RTX Server",
+    "effect": "Select a workstation driver branch",
+    "url": "https://docs.nvidia.com/datacenter/tesla/drivers/index.html"
+  },
+  {
+    "id": "nv-199",
+    "vendor": "NVIDIA",
+    "kind": "Config",
+    "risk": "low",
+    "title": "NVML API documentation",
+    "scope": "Windows/Linux, all",
+    "effect": "Read GPU management counters",
+    "url": "https://docs.nvidia.com/deploy/nvml-api/index.html"
+  },
+  {
+    "id": "nv-200",
+    "vendor": "NVIDIA",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Secure Boot MOK-Signing for DKMS",
+    "scope": "Linux, GTX 1000-RTX 5000",
+    "effect": "Review module signing requirements",
+    "url": "https://wiki.archlinux.org/title/Unified_Extensible_Firmware_Interface/Secure_Boot"
+  },
+  {
+    "id": "amd-001",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "MorePowerTool (MPT)",
+    "scope": "Windows, RDNA1-4/Navi",
+    "effect": "Inspect driver power tables",
+    "url": "https://www.igorslab.de/en/download-area-new-version-of-morepowertool-mpt-and-final-release-of-redbioseditor-rbe/"
+  },
+  {
+    "id": "amd-002",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Red BIOS Editor (RBE)",
+    "scope": "Windows, RX 5600/5700 XT",
+    "effect": "Edit supported Radeon firmware tables",
+    "url": "https://www.igorslab.de/red-bios-editor-bios-eintraege-anpassen-optimieren-und-noch-stabiler-uebertakten-navi-unlimited/3/"
+  },
+  {
+    "id": "amd-003",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "MorePowerTool Guide",
+    "scope": "Windows, RDNA1-3",
+    "effect": "Review power table controls",
+    "url": "https://miningsoft.org/en/tools/morepowertool/"
+  },
+  {
+    "id": "amd-004",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "RX 5700 XT BIOS-Mod Manual",
+    "scope": "Windows/HiveOS, RX 5700 XT",
+    "effect": "Review Navi firmware modifications",
+    "url": "https://hiveon.com/forum/t/amd-rx5700-xt-bios-modification-user-manual-how-to/21746"
+  },
+  {
+    "id": "amd-005",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "RX 5700 Unlock via MPT",
+    "scope": "Windows, RX 5700",
+    "effect": "RX 5700 power table project",
+    "url": "https://www.pcgamesn.com/amd/radeon-rx-5700-unlock-overclock-undervolt"
+  },
+  {
+    "id": "amd-006",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "R.ID / Radeon-ID Community Driver",
+    "scope": "Windows, Polaris/Vega/RDNA1-2, FirePro/APU",
+    "effect": "Community Radeon driver packages",
+    "url": "https://forums.guru3d.com/threads/radeon-id-community-driver-hybrid-release-nebula-23-11-1-whql-25-2-1-eta.436611/page-122"
+  },
+  {
+    "id": "amd-007",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "NimeZ Noise Suppression Mod",
+    "scope": "Windows, GCN/Polaris/Vega",
+    "effect": "Community audio filtering project",
+    "url": "https://videocardz.com/newz/amd-noise-suppression-comes-to-some-pre-rdna2-gpus-thanks-to-modded-drivers"
+  },
+  {
+    "id": "amd-008",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Polaris BIOS Editor",
+    "scope": "Windows/Linux Mono, RX 460-590",
+    "effect": "Edit Polaris memory and firmware tables",
+    "url": "https://github.com/IndeedMiners/PolarisBiosEditor"
+  },
+  {
+    "id": "amd-009",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Polaris BIOS Editor Releases",
+    "scope": "Windows, RX400/500",
+    "effect": "Compare Polaris editor versions",
+    "url": "https://github.com/IndeedMiners/PolarisBiosEditor/releases"
+  },
+  {
+    "id": "amd-010",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AMD Memory Tweak (amdmemtweak)",
+    "scope": "Linux/Windows, Polaris/Vega",
+    "effect": "Adjust memory timings",
+    "url": "https://github.com/Eliovp/amdmemorytweak"
+  },
+  {
+    "id": "amd-011",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "amdmemtweak Polaris/Vega Settings",
+    "scope": "HiveOS/Linux, RX470-580/Vega56/64",
+    "effect": "Review Polaris and Vega timings",
+    "url": "https://hiveon.com/forum/t/amdmemtweak-polaris-vega-optimisation-support-settings/11600/11"
+  },
+  {
+    "id": "amd-012",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "RX 480/580 Conversion BIOS Mod",
+    "scope": "Windows, RX470/480/570/580",
+    "effect": "Compare Polaris board variants",
+    "url": "https://www.overclock.net/threads/bios-mod-rx480-rx580-conversions-how-to-rx470-rx480-rx570-rx580.1634872/"
+  },
+  {
+    "id": "amd-013",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "RX 580 2048SP to RX 580 Mod",
+    "scope": "Windows/macOS, RX580 2048SP",
+    "effect": "Review 2048 SP board differences",
+    "url": "https://www.tonymacx86.com/threads/making-an-amd-rx580-2048sp-graphics-card-work-on-hackintosh.328087/page-32"
+  },
+  {
+    "id": "amd-014",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "VBIOS Mod Guide GCN4",
+    "scope": "Windows, HD2000-RX580",
+    "effect": "Review fourth-generation GCN firmware",
+    "url": "https://linustechtips.com/topic/1344124-wip-how-to-mod-a-gpu-vbios-hd2000-6000gcn40-only-for-now/"
+  },
+  {
+    "id": "amd-015",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AMDVBFlash / ATIFlash",
+    "scope": "Windows, RX400-RDNA4/FirePro",
+    "effect": "Save and restore AMD board firmware",
+    "url": "https://www.techpowerup.com/download/ati-atiflash/"
+  },
+  {
+    "id": "amd-016",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "TechPowerUp VGA BIOS Collection",
+    "scope": "Windows, all Radeon/FirePro",
+    "effect": "Compare archived firmware by board",
+    "url": "https://www.techpowerup.com/vgabios/"
+  },
+  {
+    "id": "amd-017",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "GPU-Z VBIOS Dump",
+    "scope": "Windows, all Radeon",
+    "effect": "Save a copy of the current ROM",
+    "url": "https://www.techpowerup.com/gpuz/"
+  },
+  {
+    "id": "amd-018",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Display Driver Uninstaller (DDU)",
+    "scope": "Windows, all Radeon",
+    "effect": "Remove previous driver packages",
+    "url": "https://www.guru3d.com/download/display-driver-uninstaller-download/"
+  },
+  {
+    "id": "amd-019",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "AMD Cleanup Utility",
+    "scope": "Windows, Radeon/APU",
+    "effect": "Clean up AMD graphics software",
+    "url": "https://www.amd.com/en/resources/support-articles/faqs/GPU-601.html"
+  },
+  {
+    "id": "amd-020",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "MSI Afterburner AMD OC/UV",
+    "scope": "Windows, RX400-RDNA4",
+    "effect": "Tune clocks and voltage",
+    "url": "https://www.guru3d.com/download/msi-afterburner-beta-download/"
+  },
+  {
+    "id": "amd-021",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "OverdriveNTool",
+    "scope": "Windows, RX400/500/Vega/RDNA1",
+    "effect": "Manage clock and voltage profiles",
+    "url": "https://www.guru3d.com/download/overdriventool-download/"
+  },
+  {
+    "id": "amd-022",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Custom Resolution Utility (CRU)",
+    "scope": "Windows, Radeon/APU",
+    "effect": "Edit EDID overrides and timings",
+    "url": "https://www.monitortests.com/forum/Thread-Custom-Resolution-Utility-CRU"
+  },
+  {
+    "id": "amd-023",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "AMD/ATI Pixel Clock Patcher",
+    "scope": "Windows, GCN/Polaris/Vega",
+    "effect": "Legacy display timing limits",
+    "url": "https://www.monitortests.com/forum/Thread-AMD-ATI-Pixel-Clock-Patcher"
+  },
+  {
+    "id": "amd-024",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "HWiNFO AMD sensors",
+    "scope": "Windows, RX400-RDNA4/APU",
+    "effect": "Read Radeon sensor data",
+    "url": "https://www.hwinfo.com/download/"
+  },
+  {
+    "id": "amd-025",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "LibreHardwareMonitor",
+    "scope": "Windows, Radeon/APU",
+    "effect": "Monitor hardware counters",
+    "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
+  },
+  {
+    "id": "amd-026",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "FanControl",
+    "scope": "Windows, Radeon",
+    "effect": "Set fan curves from sensor values",
+    "url": "https://github.com/Rem0o/FanControl"
+  },
+  {
+    "id": "amd-027",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "CapFrameX",
+    "scope": "Windows, Radeon",
+    "effect": "Analyze frame time captures",
+    "url": "https://github.com/CapFrameX/CapFrameX"
+  },
+  {
+    "id": "amd-028",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "PresentMon",
+    "scope": "Windows, Radeon",
+    "effect": "Measure frame presentation timing",
+    "url": "https://github.com/GameTechDev/PresentMon"
+  },
+  {
+    "id": "amd-029",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "OCAT Overlay",
+    "scope": "Windows, Radeon",
+    "effect": "Capture frame statistics",
+    "url": "https://github.com/GPUOpen-Tools/OCAT"
+  },
+  {
+    "id": "amd-030",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "Memtest Vulkan",
+    "scope": "Windows/Linux, RX400-RDNA4",
+    "effect": "Check video memory using Vulkan",
+    "url": "https://github.com/GpuZelenograd/memtest_vulkan"
+  },
+  {
+    "id": "amd-031",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "LACT",
+    "scope": "Linux, Polaris-RDNA4/APU",
+    "effect": "Monitor power, fans and clocks",
+    "url": "https://github.com/ilya-zlobintsev/LACT"
+  },
+  {
+    "id": "amd-032",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "LACT Releases",
+    "scope": "Linux, Polaris-RDNA4",
+    "effect": "Compare Linux tuning tool versions",
+    "url": "https://github.com/ilya-zlobintsev/LACT/releases"
+  },
+  {
+    "id": "amd-033",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "CoreCtrl",
+    "scope": "Linux, RX400-RX9000/APU",
+    "effect": "Apply application-specific performance profiles",
+    "url": "https://gitlab.com/corectrl/corectrl"
+  },
+  {
+    "id": "amd-034",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "CoreCtrl Wiki",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Review profile permissions and settings",
+    "url": "https://gitlab.com/corectrl/corectrl/-/wikis/home"
+  },
+  {
+    "id": "amd-035",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "TuxClocker",
+    "scope": "Linux, Polaris-RDNA3",
+    "effect": "Control supported clocks and voltages",
+    "url": "https://github.com/Lurkki14/tuxclocker"
+  },
+  {
+    "id": "amd-036",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "WattmanGTK",
+    "scope": "Linux, Vega/RDNA1-2",
+    "effect": "Review older WattMan controls",
+    "url": "https://github.com/BoukeHaarsma23/WattmanGTK"
+  },
+  {
+    "id": "amd-037",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "amdgpu-clocks",
+    "scope": "Linux, Vega/RDNA1",
+    "effect": "Set driver clock profiles",
+    "url": "https://github.com/sibradzic/amdgpu-clocks"
+  },
+  {
+    "id": "amd-038",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "amdctl",
+    "scope": "Linux, Ryzen APU",
+    "effect": "Review processor performance states",
+    "url": "https://github.com/kevinlekiller/amdctl"
+  },
+  {
+    "id": "amd-039",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "radeon-profile",
+    "scope": "Linux, GCN/Polaris/Vega",
+    "effect": "Manage Radeon performance levels",
+    "url": "https://github.com/marazmista/radeon-profile"
+  },
+  {
+    "id": "amd-040",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "amdgpu_top",
+    "scope": "Linux, Polaris-RDNA4/APU/Instinct",
+    "effect": "Monitor engine workloads",
+    "url": "https://github.com/Umio-Yasuno/amdgpu_top"
+  },
+  {
+    "id": "amd-041",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "radeontop",
+    "scope": "Linux, GCN-RDNA",
+    "effect": "Inspect GPU utilization",
+    "url": "https://github.com/clbr/radeontop"
+  },
+  {
+    "id": "amd-042",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "MangoHud",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Display frame and sensor data",
+    "url": "https://github.com/flightlessmango/MangoHud"
+  },
+  {
+    "id": "amd-043",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "GOverlay",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Configure performance overlays",
+    "url": "https://github.com/benjamimgois/goverlay"
+  },
+  {
+    "id": "amd-044",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "vkBasalt",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Apply Vulkan post-processing effects",
+    "url": "https://github.com/DadSchoorse/vkBasalt"
+  },
+  {
+    "id": "amd-045",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "gamescope",
+    "scope": "Linux/SteamOS, Radeon/APU",
+    "effect": "Control scaling and presentation",
+    "url": "https://github.com/ValveSoftware/gamescope"
+  },
+  {
+    "id": "amd-046",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch Wiki AMDGPU",
+    "scope": "Linux, GCN1.2-RDNA4/APU",
+    "effect": "Set up the Linux AMDGPU driver",
+    "url": "https://wiki.archlinux.org/title/AMDGPU"
+  },
+  {
+    "id": "amd-047",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch Wiki ATI/Radeon",
+    "scope": "Linux, HD2000-RX500/FirePro legacy",
+    "effect": "Check legacy Radeon driver support",
+    "url": "https://wiki.archlinux.org/title/ATI"
+  },
+  {
+    "id": "amd-048",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Arch Wiki PRIME",
+    "scope": "Linux, Ryzen APU+Radeon",
+    "effect": "Select a hybrid rendering device",
+    "url": "https://wiki.archlinux.org/title/PRIME"
+  },
+  {
+    "id": "amd-049",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Arch Wiki PCI Passthrough OVMF",
+    "scope": "Linux Host, Radeon/APU",
+    "effect": "Review guest GPU assignment",
+    "url": "https://wiki.archlinux.org/title/PCI_passthrough_via_OVMF"
+  },
+  {
+    "id": "amd-050",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Gentoo Wiki AMDGPU",
+    "scope": "Linux, Polaris-RDNA4/APU",
+    "effect": "Configure AMDGPU on Gentoo",
+    "url": "https://wiki.gentoo.org/wiki/AMDGPU"
+  },
+  {
+    "id": "amd-051",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Gentoo Wiki Radeon",
+    "scope": "Linux, GCN/FirePro legacy",
+    "effect": "Configure the older Radeon driver",
+    "url": "https://wiki.gentoo.org/wiki/Radeon"
+  },
+  {
+    "id": "amd-052",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Gentoo Wiki ROCm",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Set up ROCm on Gentoo",
+    "url": "https://wiki.gentoo.org/wiki/ROCm"
+  },
+  {
+    "id": "amd-053",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Debian AtiHowTo",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Review Debian graphics driver support",
+    "url": "https://wiki.debian.org/AtiHowTo"
+  },
+  {
+    "id": "amd-054",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "openSUSE AMD Graphics Drivers",
+    "scope": "Linux, Radeon/APU/FirePro",
+    "effect": "Choose openSUSE drivers",
+    "url": "https://en.opensuse.org/SDB:AMD_graphics_drivers"
+  },
+  {
+    "id": "amd-055",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "FreeBSD AMD GPU Matrix",
+    "scope": "FreeBSD, GCN-RDNA2/APU",
+    "effect": "Check FreeBSD device compatibility",
+    "url": "https://wiki.freebsd.org/Graphics/AMD-GPU-Matrix"
+  },
+  {
+    "id": "amd-056",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Mesa (RADV/ACO/radeonsi)",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Review Mesa graphics driver components",
+    "url": "https://gitlab.freedesktop.org/mesa/mesa"
+  },
+  {
+    "id": "amd-057",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Mesa RADV documentation",
+    "scope": "Linux, Vega-RDNA4",
+    "effect": "Inspect Vulkan driver capabilities",
+    "url": "https://docs.mesa3d.org/drivers/radv.html"
+  },
+  {
+    "id": "amd-058",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Mesa RadeonSI documentation",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Inspect OpenGL driver support",
+    "url": "https://docs.mesa3d.org/drivers/radeonsi.html"
+  },
+  {
+    "id": "amd-059",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Mesa ACO documentation",
+    "scope": "Linux, Vega-RDNA4",
+    "effect": "Review shader compiler behavior",
+    "url": "https://docs.mesa3d.org/drivers/aco.html"
+  },
+  {
+    "id": "amd-060",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AMDVLK Open Vulkan Driver",
+    "scope": "Linux, Polaris-RDNA4/APU",
+    "effect": "Alternate AMD Vulkan implementation",
+    "url": "https://github.com/GPUOpen-Drivers/AMDVLK"
+  },
+  {
+    "id": "amd-061",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AMD PAL Platform Abstraction",
+    "scope": "Linux/Windows, RDNA",
+    "effect": "Review low-level graphics platform interfaces",
+    "url": "https://github.com/GPUOpen-Drivers/pal"
+  },
+  {
+    "id": "amd-062",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "linux-firmware AMDGPU Blobs",
+    "scope": "Linux, Polaris-RDNA4/APU/Instinct",
+    "effect": "Identify GPU firmware packages",
+    "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+  },
+  {
+    "id": "amd-063",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "DXVK",
+    "scope": "Linux/Windows, GCN-RDNA4",
+    "effect": "Run Direct3D 9 to 11 via Vulkan",
+    "url": "https://github.com/doitsujin/dxvk"
+  },
+  {
+    "id": "amd-064",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "VKD3D-Proton",
+    "scope": "Linux, Vega-RDNA4/APU",
+    "effect": "Translate Direct3D 12 to Vulkan",
+    "url": "https://github.com/HansKristian-Work/vkd3d-proton"
+  },
+  {
+    "id": "amd-065",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Proton",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Run Windows games on Linux",
+    "url": "https://github.com/ValveSoftware/Proton"
+  },
+  {
+    "id": "amd-066",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "GE-Proton",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Use community compatibility builds",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom"
+  },
+  {
+    "id": "amd-067",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "umu-launcher",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Run Proton outside Steam",
+    "url": "https://github.com/Open-Wine-Components/umu-launcher"
+  },
+  {
+    "id": "amd-068",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Lutris AMD Config",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Select graphics settings per game",
+    "url": "https://github.com/lutris/lutris"
+  },
+  {
+    "id": "amd-069",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Heroic Games Launcher",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Manage game runners",
+    "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher"
+  },
+  {
+    "id": "amd-070",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Bottles",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Configure Wine environments",
+    "url": "https://github.com/bottlesdevs/Bottles"
+  },
+  {
+    "id": "amd-071",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "vendor-reset",
+    "scope": "Linux Host, Polaris/Vega/Navi",
+    "effect": "Review guest GPU reset compatibility",
+    "url": "https://github.com/gnif/vendor-reset"
+  },
+  {
+    "id": "amd-072",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Looking Glass",
+    "scope": "Linux Host/Windows guest, Radeon",
+    "effect": "View guest video on the host",
+    "url": "https://github.com/gnif/LookingGlass"
+  },
+  {
+    "id": "amd-073",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Ryzen APU Passthrough Proxmox",
+    "scope": "Proxmox, Ryzen 7040/8040 APU",
+    "effect": "Review integrated GPU assignment",
+    "url": "https://github.com/isc30/ryzen-gpu-passthrough-proxmox"
+  },
+  {
+    "id": "amd-074",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "Raphael iGPU Reset Hook",
+    "scope": "Linux, Ryzen 7000 Raphael iGPU",
+    "effect": "Review Raphael guest reset behavior",
+    "url": "https://github.com/paulimfavarato/raphael-igpu-reset-hook"
+  },
+  {
+    "id": "amd-075",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "RDNA4 VFIO Dynamic Binding",
+    "scope": "Linux, RDNA4 RX9070",
+    "effect": "Switch between host and guest graphics drivers",
+    "url": "https://github.com/FreddeITsupport98/VFIO-passthrough/releases/tag/v6"
+  },
+  {
+    "id": "amd-076",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Proxmox 780M Passthrough Thread",
+    "scope": "Proxmox/Windows guest, Radeon 780M",
+    "effect": "Review 780M guest display reports",
+    "url": "https://forum.proxmox.com/threads/gmktec-nucbox-k11-amd-8945hs-780m-windows-11-vm-gpu-passthrough.168497/"
+  },
+  {
+    "id": "amd-077",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Single GPU Passthrough",
+    "scope": "Linux Host, RX400-RDNA3",
+    "effect": "Review single-adapter host handoff",
+    "url": "https://github.com/joeknock90/Single-GPU-Passthrough"
+  },
+  {
+    "id": "amd-078",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GPU Passthrough Manager",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Manage guest GPU assignment",
+    "url": "https://github.com/Myaats/GPU-Passthrough-Manager"
+  },
+  {
+    "id": "amd-079",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "RyzenAdj",
+    "scope": "Windows/Linux, Ryzen APU Vega/RDNA2-3",
+    "effect": "Review APU power limits",
+    "url": "https://github.com/FlyGoat/RyzenAdj"
+  },
+  {
+    "id": "amd-080",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Universal x86 Tuning Utility",
+    "scope": "Windows, Ryzen APU",
+    "effect": "Tune mobile power profiles",
+    "url": "https://github.com/JamesCJ60/Universal-x86-Tuning-Utility"
+  },
+  {
+    "id": "amd-081",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AMD APU Tuning Utility",
+    "scope": "Windows, Ryzen APU",
+    "effect": "Manage APU temperature and power targets",
+    "url": "https://github.com/JamesCJ60/AMD-APU-Tuning-Utility"
+  },
+  {
+    "id": "amd-082",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Ryzen Controller",
+    "scope": "Windows/Linux, Ryzen 2000-5000 APU",
+    "effect": "Adjust mobile processor limits",
+    "url": "https://github.com/ryzen-controller-team/ryzen-controller"
+  },
+  {
+    "id": "amd-083",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Handheld Daemon (HHD)",
+    "scope": "Linux, Ryzen Z1/7840U APU",
+    "effect": "Manage handheld controls and power",
+    "url": "https://github.com/hhd-dev/hhd"
+  },
+  {
+    "id": "amd-084",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Decky Loader",
+    "scope": "SteamOS, Van Gogh APU RDNA2",
+    "effect": "Extend the Steam Deck interface",
+    "url": "https://github.com/SteamDeckHomebrew/decky-loader"
+  },
+  {
+    "id": "amd-085",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "PowerTools Decky Plugin",
+    "scope": "SteamOS, Van Gogh APU",
+    "effect": "Adjust handheld performance settings",
+    "url": "https://github.com/NGnius/PowerTools"
+  },
+  {
+    "id": "amd-086",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "SimpleDeckyTDP",
+    "scope": "SteamOS, Van Gogh/Sephiroth APU",
+    "effect": "Select a handheld power budget",
+    "url": "https://github.com/aarron-lee/SimpleDeckyTDP"
+  },
+  {
+    "id": "amd-087",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Bazzite AMD Config",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Configure a gaming distribution",
+    "url": "https://github.com/ublue-os/bazzite"
+  },
+  {
+    "id": "amd-088",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ChimeraOS",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Review console-style Linux support",
+    "url": "https://github.com/ChimeraOS/chimeraos"
+  },
+  {
+    "id": "amd-089",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "HoloISO",
+    "scope": "Linux, Ryzen APU/Radeon",
+    "effect": "Review SteamOS-derived hardware support",
+    "url": "https://github.com/HoloISO/holoiso"
+  },
+  {
+    "id": "amd-090",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NootedRed",
+    "scope": "macOS, Raven/Renoir/Cezanne APU",
+    "effect": "Integrated Radeon graphics on macOS",
+    "url": "https://github.com/NootInc/NootedRed"
+  },
+  {
+    "id": "amd-091",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "NootRX",
+    "scope": "macOS, RX6700/6750 XT",
+    "effect": "Navi graphics compatibility on macOS",
+    "url": "https://github.com/ChefKissInc/NootRX"
+  },
+  {
+    "id": "amd-092",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "WhateverGreen",
+    "scope": "macOS, Polaris/Vega/RDNA1-2",
+    "effect": "Review macOS graphics fixes",
+    "url": "https://github.com/acidanthera/WhateverGreen"
+  },
+  {
+    "id": "amd-093",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AMD Vanilla Kernel Patches",
+    "scope": "macOS, Ryzen APU",
+    "effect": "Review AMD platform compatibility",
+    "url": "https://github.com/AMD-OSX/AMD_Vanilla"
+  },
+  {
+    "id": "amd-094",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Dortania AMD GPU Guide",
+    "scope": "macOS, RX400-RDNA2",
+    "effect": "Check supported AMD graphics families",
+    "url": "https://dortania.github.io/GPU-Buyers-Guide/modern-gpus/amd-gpu.html"
+  },
+  {
+    "id": "amd-095",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "high",
+    "title": "OpenCorePkg",
+    "scope": "macOS, Radeon/APU",
+    "effect": "Configure an alternative boot manager",
+    "url": "https://github.com/acidanthera/OpenCorePkg"
+  },
+  {
+    "id": "amd-096",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "OptiScaler",
+    "scope": "Windows, RDNA1-4/APU",
+    "effect": "Switch game scaling technologies",
+    "url": "https://github.com/optiscaler/OptiScaler"
+  },
+  {
+    "id": "amd-097",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "dlssg-to-fsr3",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Review frame generation compatibility",
+    "url": "https://github.com/optiscaler/dlssg-to-fsr3"
+  },
+  {
+    "id": "amd-098",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Magpie",
+    "scope": "Windows, GCN-RDNA4/APU",
+    "effect": "Scale a game window",
+    "url": "https://github.com/Blinue/Magpie"
+  },
+  {
+    "id": "amd-099",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FidelityFX SDK",
+    "scope": "Windows/Linux, RDNA1-4",
+    "effect": "Integrate FidelityFX effects",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK"
+  },
+  {
+    "id": "amd-100",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FidelityFX FSR2",
+    "scope": "Windows, GCN5-RDNA4",
+    "effect": "Integrate temporal upscaling",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2"
+  },
+  {
+    "id": "amd-101",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX CAS",
+    "scope": "Windows/Linux, GCN-RDNA4",
+    "effect": "Sharpen image contrast",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-CAS"
+  },
+  {
+    "id": "amd-102",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FidelityFX SSSR",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Add screen-space reflections",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-SSSR"
+  },
+  {
+    "id": "amd-103",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FidelityFX Denoiser",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Reduce rendering noise",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-Denoiser"
+  },
+  {
+    "id": "amd-104",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX SSAO",
+    "scope": "Windows, GCN-RDNA4",
+    "effect": "Compute screen-space ambient occlusion",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-SSAO"
+  },
+  {
+    "id": "amd-105",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX LPM",
+    "scope": "Windows, RDNA",
+    "effect": "Map luminance for different displays",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-LPM"
+  },
+  {
+    "id": "amd-106",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "OpenFSR3 Unity URP",
+    "scope": "Windows, RDNA1-4/APU",
+    "effect": "Review Unity upscaling integration",
+    "url": "https://github.com/Sadme69/OpenFSR3-Unity6-URP"
+  },
+  {
+    "id": "amd-107",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Granblue Relink FSR Upscaler",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Add scaling options to Granblue Relink",
+    "url": "https://github.com/convoyflare/gbf-relink-upscaler"
+  },
+  {
+    "id": "amd-108",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "EDPE Elite Dangerous FSR Mod",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Review Elite Dangerous scaling support",
+    "url": "https://github.com/filispeen/EDPE"
+  },
+  {
+    "id": "amd-109",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "DynamicShaderFrameGen Skyrim",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Review Skyrim frame generation",
+    "url": "https://github.com/jatelop8/DynamicShaderFrameGen"
+  },
+  {
+    "id": "amd-110",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "ReShade",
+    "scope": "Windows/Linux, GCN-RDNA4",
+    "effect": "Apply post-processing shaders",
+    "url": "https://github.com/crosire/reshade"
+  },
+  {
+    "id": "amd-111",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Special K",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Adjust game presentation and frame pacing",
+    "url": "https://github.com/Kaldaien/SpecialK"
+  },
+  {
+    "id": "amd-112",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AMF SDK",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU",
+    "effect": "Integrate AMD video processing",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/AMF"
+  },
+  {
+    "id": "amd-113",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "OBS Studio AMF Encoder",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU",
+    "effect": "Choose a hardware stream encoder",
+    "url": "https://github.com/obsproject/obs-studio"
+  },
+  {
+    "id": "amd-114",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "HandBrake VCE/VAAPI",
+    "scope": "Windows/Linux, Polaris-RDNA4/APU",
+    "effect": "Transcode video with GPU acceleration",
+    "url": "https://github.com/HandBrake/HandBrake"
+  },
+  {
+    "id": "amd-115",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "FFmpeg VAAPI Guide",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Review VA-API encoding",
+    "url": "https://trac.ffmpeg.org/wiki/Hardware/VAAPI"
+  },
+  {
+    "id": "amd-116",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "FFmpeg AMF Guide",
+    "scope": "Windows, Polaris-RDNA4",
+    "effect": "Review AMF encoding",
+    "url": "https://trac.ffmpeg.org/wiki/Hardware/AMF"
+  },
+  {
+    "id": "amd-117",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "mpv VAAPI Config",
+    "scope": "Linux/Windows, GCN-RDNA4/APU",
+    "effect": "Use hardware decoding in the player",
+    "url": "https://github.com/mpv-player/mpv"
+  },
+  {
+    "id": "amd-118",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Jellyfin AMD Transcoding",
+    "scope": "Linux/Windows, Polaris-RDNA4/APU",
+    "effect": "Configure media server transcoding",
+    "url": "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/amd/"
+  },
+  {
+    "id": "amd-119",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Sunshine AMF Streaming",
+    "scope": "Windows/Linux, RDNA2-4/APU",
+    "effect": "Stream games with AMD encoding",
+    "url": "https://github.com/LizardByte/Sunshine"
+  },
+  {
+    "id": "amd-120",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "ROCm Meta-Repo",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Explore compute runtime components",
+    "url": "https://github.com/ROCm/ROCm"
+  },
+  {
+    "id": "amd-121",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "ROCm installation guide",
+    "scope": "Linux, RX6000-9000/Instinct/APU",
+    "effect": "Check compute stack prerequisites",
+    "url": "https://rocm.docs.amd.com/en/latest/deploy/linux/quick_start.html"
+  },
+  {
+    "id": "amd-122",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "HIP Programming",
+    "scope": "Linux/Windows, Vega-RDNA4/Instinct",
+    "effect": "Write portable compute workloads",
+    "url": "https://github.com/ROCm/HIP"
+  },
+  {
+    "id": "amd-123",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AMDMIGraphX",
+    "scope": "Linux, RDNA/Instinct",
+    "effect": "Optimize model inference",
+    "url": "https://github.com/ROCm/AMDMIGraphX"
+  },
+  {
+    "id": "amd-124",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "MIOpen",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Use neural network primitives",
+    "url": "https://github.com/ROCm/MIOpen"
+  },
+  {
+    "id": "amd-125",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocBLAS",
+    "scope": "Linux, Vega-RDNA/Instinct",
+    "effect": "Accelerate linear algebra",
+    "url": "https://github.com/ROCm/rocBLAS"
+  },
+  {
+    "id": "amd-126",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocFFT",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Run Fourier transforms",
+    "url": "https://github.com/ROCm/rocFFT"
+  },
+  {
+    "id": "amd-127",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "RCCL",
+    "scope": "Linux, Instinct MI200/MI300",
+    "effect": "Communicate between compute devices",
+    "url": "https://github.com/ROCm/rccl"
+  },
+  {
+    "id": "amd-128",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ROCm SMI / amd-smi",
+    "scope": "Linux, Instinct/Radeon Pro",
+    "effect": "Inspect card health and power",
+    "url": "https://github.com/ROCm/amdsmi"
+  },
+  {
+    "id": "amd-129",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "ROCm Validation Suite",
+    "scope": "Linux, Instinct/Radeon Pro",
+    "effect": "Test compute stack stability",
+    "url": "https://github.com/ROCm/ROCmValidationSuite"
+  },
+  {
+    "id": "amd-130",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "AMD GPU Operator",
+    "scope": "Linux/K8s, Instinct/Radeon",
+    "effect": "Manage cluster GPUs",
+    "url": "https://github.com/ROCm/gpu-operator"
+  },
+  {
+    "id": "amd-131",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "K8s Device Plugin AMD",
+    "scope": "Linux/K8s, Instinct/Radeon",
+    "effect": "Expose compute devices to workloads",
+    "url": "https://github.com/ROCm/k8s-device-plugin"
+  },
+  {
+    "id": "amd-132",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Device Metrics Exporter",
+    "scope": "Linux/K8s, Instinct",
+    "effect": "Collect GPU metrics",
+    "url": "https://github.com/ROCm/device-metrics-exporter"
+  },
+  {
+    "id": "amd-133",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Instinct GPU Operator documentation",
+    "scope": "Linux/K8s, Instinct MI300",
+    "effect": "Deploy Instinct cluster components",
+    "url": "https://instinct.docs.amd.com/projects/gpu-operator/en/main/device_plugin/device-plugin.html"
+  },
+  {
+    "id": "amd-134",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "MxGPU Virtualization (GIM)",
+    "scope": "Linux Host, FirePro S7150/Instinct",
+    "effect": "Review hardware virtualization support",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/MxGPU-Virtualization"
+  },
+  {
+    "id": "amd-135",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "llama.cpp HIP/Vulkan",
+    "scope": "Linux/Windows, Vega-RDNA4/APU",
+    "effect": "Run language models via HIP or Vulkan",
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  {
+    "id": "amd-136",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "hipBLAS",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Use HIP linear algebra interfaces",
+    "url": "https://github.com/ROCm/hipBLAS"
+  },
+  {
+    "id": "amd-137",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "vLLM ROCm",
+    "scope": "Linux, Instinct/RDNA3-4",
+    "effect": "Serve language models on ROCm",
+    "url": "https://github.com/vllm-project/vllm"
+  },
+  {
+    "id": "amd-138",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ComfyUI ROCm",
+    "scope": "Linux/Windows, RDNA2-4/APU",
+    "effect": "Run image generation workflows",
+    "url": "https://github.com/comfyanonymous/ComfyUI"
+  },
+  {
+    "id": "amd-139",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Stable Diffusion WebUI ROCm",
+    "scope": "Linux, Vega/RDNA2-3",
+    "effect": "Configure image generation on AMD",
+    "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui"
+  },
+  {
+    "id": "amd-140",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "PyTorch ROCm",
+    "scope": "Linux, Vega-RDNA/Instinct",
+    "effect": "Review framework device support",
+    "url": "https://github.com/pytorch/pytorch"
+  },
+  {
+    "id": "amd-141",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ONNX Runtime MIGraphX EP",
+    "scope": "Linux/Windows, RDNA/Instinct",
+    "effect": "Select the MIGraphX execution provider",
+    "url": "https://github.com/microsoft/onnxruntime"
+  },
+  {
+    "id": "amd-142",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Ryzen AI Software",
+    "scope": "Windows/Linux, Phoenix/Hawk/Strix APU",
+    "effect": "Run inference on supported Ryzen devices",
+    "url": "https://github.com/amd/RyzenAI-SW"
+  },
+  {
+    "id": "amd-143",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AMD XDNA Driver",
+    "scope": "Linux, Phoenix/Strix APU",
+    "effect": "Review Linux NPU support",
+    "url": "https://github.com/amd/xdna-driver"
+  },
+  {
+    "id": "amd-144",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Radeon Developer Tool Suite",
+    "scope": "Windows/Linux, RDNA1-4",
+    "effect": "Explore graphics debugging tools",
+    "url": "https://github.com/GPUOpen-Tools/RadeonDeveloperToolSuite"
+  },
+  {
+    "id": "amd-145",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Radeon GPU Analyzer",
+    "scope": "Windows/Linux, GCN-RDNA4",
+    "effect": "Analyze compiled shaders",
+    "url": "https://github.com/GPUOpen-Tools/RadeonGPUAnalyzer"
+  },
+  {
+    "id": "amd-146",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Radeon Memory Visualizer",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Inspect graphics memory allocation",
+    "url": "https://github.com/GPUOpen-Tools/RadeonMemoryVisualizer"
+  },
+  {
+    "id": "amd-147",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Compressonator",
+    "scope": "Windows/Linux, GCN-RDNA4",
+    "effect": "Optimize texture compression",
+    "url": "https://github.com/GPUOpen-Tools/Compressonator"
+  },
+  {
+    "id": "amd-148",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Cauldron Framework",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Build DirectX graphics samples",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/Cauldron"
+  },
+  {
+    "id": "amd-149",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "flashrom",
+    "scope": "Linux/Windows, RX400/500/FirePro",
+    "effect": "Access external firmware chips",
+    "url": "https://github.com/flashrom/flashrom"
+  },
+  {
+    "id": "amd-150",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "GOPupd UEFI GOP Update",
+    "scope": "Windows, GCN/Polaris/Vega",
+    "effect": "Review graphics firmware display modules",
+    "url": "https://github.com/platomav/GOPupd"
+  },
+  {
+    "id": "amd-151",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "UEFITool",
+    "scope": "Windows/Linux, Radeon/FirePro",
+    "effect": "Inspect UEFI volumes and components",
+    "url": "https://github.com/LongSoft/UEFITool"
+  },
+  {
+    "id": "amd-152",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "TeamRedMiner Vega Tuning",
+    "scope": "Linux/Windows, RX470-580/Vega",
+    "effect": "Review Vega mining settings",
+    "url": "https://github.com/todxx/teamredminer/blob/master/doc/CN_GENERAL_TUNING.txt"
+  },
+  {
+    "id": "amd-153",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "vkmark",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Benchmark Vulkan rendering",
+    "url": "https://github.com/vkmark/vkmark"
+  },
+  {
+    "id": "amd-154",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "glmark2",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Benchmark OpenGL rendering",
+    "url": "https://github.com/glmark2/glmark2"
+  },
+  {
+    "id": "amd-155",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "lm-sensors Fancontrol",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Adjust fans using temperature sensors",
+    "url": "https://github.com/lm-sensors/lm-sensors"
+  },
+  {
+    "id": "amd-156",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "steamtinkerlaunch",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Choose Steam launch settings",
+    "url": "https://github.com/sonic2kk/steamtinkerlaunch"
+  },
+  {
+    "id": "amd-157",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ProtonUp-Qt",
+    "scope": "Linux, Radeon/APU",
+    "effect": "Install and manage compatibility runtimes",
+    "url": "https://github.com/DavidoTek/ProtonUp-Qt"
+  },
+  {
+    "id": "amd-158",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Wine Staging",
+    "scope": "Linux, GCN-RDNA4",
+    "effect": "Use experimental Wine builds",
+    "url": "https://gitlab.winehq.org/wine/wine"
+  },
+  {
+    "id": "amd-159",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch Multihead/Eyefinity",
+    "scope": "Linux, RX400-RDNA4/FirePro",
+    "effect": "Configure multiple displays",
+    "url": "https://wiki.archlinux.org/title/Multihead"
+  },
+  {
+    "id": "amd-160",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Arch Xrandr Custom Modes",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Add custom X11 display timings",
+    "url": "https://wiki.archlinux.org/title/Xrandr"
+  },
+  {
+    "id": "amd-161",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "ROCm HIPIFY",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Port CUDA source to HIP",
+    "url": "https://github.com/ROCm/HIPIFY"
+  },
+  {
+    "id": "amd-162",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "ROCm Device Libs",
+    "scope": "Linux, Vega-RDNA/Instinct",
+    "effect": "Review device runtime functions",
+    "url": "https://github.com/ROCm/ROCm-Device-Libs"
+  },
+  {
+    "id": "amd-163",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "AOMP LLVM OpenMP Offload",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Offload OpenMP workloads",
+    "url": "https://github.com/ROCm/aomp"
+  },
+  {
+    "id": "amd-164",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocThrust",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Run parallel algorithms",
+    "url": "https://github.com/ROCm/rocThrust"
+  },
+  {
+    "id": "amd-165",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocRAND",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Generate random numbers on GPU",
+    "url": "https://github.com/ROCm/rocRAND"
+  },
+  {
+    "id": "amd-166",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocSOLVER",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Solve dense linear algebra problems",
+    "url": "https://github.com/ROCm/rocSOLVER"
+  },
+  {
+    "id": "amd-167",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "rocSPARSE",
+    "scope": "Linux, Vega/RDNA/Instinct",
+    "effect": "Compute sparse matrix operations",
+    "url": "https://github.com/ROCm/rocSPARSE"
+  },
+  {
+    "id": "amd-168",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Composable Kernel",
+    "scope": "Linux, Instinct MI200/MI300/RDNA3",
+    "effect": "Compose optimized compute kernels",
+    "url": "https://github.com/ROCm/composable_kernel"
+  },
+  {
+    "id": "amd-169",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Triton AMD Backend",
+    "scope": "Linux, RDNA3-4/Instinct",
+    "effect": "Compile GPU kernels for AMD",
+    "url": "https://github.com/triton-lang/triton"
+  },
+  {
+    "id": "amd-170",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "IREE AMD GPU Backend",
+    "scope": "Linux, RDNA/Instinct/APU",
+    "effect": "Compile inference workloads",
+    "url": "https://github.com/iree-org/iree"
+  },
+  {
+    "id": "amd-171",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "SHARK / nod.ai AMD AI",
+    "scope": "Linux/Windows, RDNA2-4/APU",
+    "effect": "Review local AI runtime options",
+    "url": "https://github.com/nod-ai/SHARK"
+  },
+  {
+    "id": "amd-172",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AMD Quark Quantization",
+    "scope": "Windows/Linux, Strix APU/RDNA",
+    "effect": "Quantize inference models",
+    "url": "https://github.com/amd/quark"
+  },
+  {
+    "id": "amd-173",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "GAIA Ryzen AI Agents",
+    "scope": "Windows, Phoenix/Strix APU",
+    "effect": "Run local AI applications",
+    "url": "https://github.com/amd/gaia"
+  },
+  {
+    "id": "amd-174",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FidelityFX Brixelizer",
+    "scope": "Windows, RDNA2-4",
+    "effect": "Integrate scene geometry acceleration",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-Brixelizer"
+  },
+  {
+    "id": "amd-175",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX SPD",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Generate texture mip levels",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-SPD"
+  },
+  {
+    "id": "amd-176",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX Blur",
+    "scope": "Windows, GCN-RDNA4",
+    "effect": "Apply image blur",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-Blur"
+  },
+  {
+    "id": "amd-177",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "FidelityFX Depth of Field",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Simulate camera focus",
+    "url": "https://github.com/GPUOpen-Effects/FidelityFX-DoF"
+  },
+  {
+    "id": "amd-178",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "RDNA Performance Guide",
+    "scope": "Windows/Linux, RDNA2-4",
+    "effect": "Review rendering optimization guidance",
+    "url": "https://gpuopen.com/learn/rdna-performance-guide/"
+  },
+  {
+    "id": "amd-179",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "AGS SDK",
+    "scope": "Windows, GCN-RDNA4/FirePro",
+    "effect": "Query driver capabilities",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/AGS_SDK"
+  },
+  {
+    "id": "amd-180",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "D3D12 Memory Allocator AMD",
+    "scope": "Windows, RDNA1-4",
+    "effect": "Manage Direct3D 12 allocations",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator"
+  },
+  {
+    "id": "amd-181",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Vulkan Memory Allocator",
+    "scope": "Linux/Windows, GCN-RDNA4",
+    "effect": "Manage Vulkan allocations",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator"
+  },
+  {
+    "id": "amd-182",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Radeon Rays",
+    "scope": "Windows/Linux, Vega/RDNA1-2",
+    "effect": "Use ray intersection queries",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/RadeonRays_SDK"
+  },
+  {
+    "id": "amd-183",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Radeon ProRender",
+    "scope": "Windows/Linux/macOS, Vega/RDNA/FirePro",
+    "effect": "Render with a physically based engine",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/RadeonProRenderSDK"
+  },
+  {
+    "id": "amd-184",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Blender Cycles HIP",
+    "scope": "Windows/Linux, Vega-RDNA4/APU",
+    "effect": "Select GPU rendering in Blender",
+    "url": "https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html"
+  },
+  {
+    "id": "amd-185",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Kdenlive VAAPI Rendering",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Export video using the GPU",
+    "url": "https://docs.kdenlive.org/en/rendering/hardware_acceleration.html"
+  },
+  {
+    "id": "amd-186",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "GStreamer VAAPI AMD",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Run accelerated video pipelines",
+    "url": "https://gstreamer.freedesktop.org/documentation/vaapi/index.html"
+  },
+  {
+    "id": "amd-187",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Arch Hardware Video Acceleration",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Check hardware decoding support",
+    "url": "https://wiki.archlinux.org/title/Hardware_video_acceleration"
+  },
+  {
+    "id": "amd-188",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch Vulkan AMD",
+    "scope": "Linux, GCN-RDNA4/APU",
+    "effect": "Configure a Vulkan driver",
+    "url": "https://wiki.archlinux.org/title/Vulkan"
+  },
+  {
+    "id": "amd-189",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch GPGPU AMD",
+    "scope": "Linux, GCN-RDNA4/Instinct",
+    "effect": "Review compute APIs",
+    "url": "https://wiki.archlinux.org/title/GPGPU"
+  },
+  {
+    "id": "amd-190",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Mesa Rusticl OpenCL",
+    "scope": "Linux, Polaris-RDNA4/APU",
+    "effect": "Run OpenCL using Mesa",
+    "url": "https://docs.mesa3d.org/rusticl.html"
+  },
+  {
+    "id": "amd-191",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "clinfo AMD diagnostics",
+    "scope": "Linux/Windows, GCN-RDNA4/Instinct",
+    "effect": "Inspect available OpenCL devices",
+    "url": "https://github.com/Oblomov/clinfo"
+  },
+  {
+    "id": "amd-192",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "vulkaninfo RADV diagnostics",
+    "scope": "Linux/Windows, Vega-RDNA4",
+    "effect": "Check Vulkan device properties",
+    "url": "https://github.com/KhronosGroup/Vulkan-Tools"
+  },
+  {
+    "id": "amd-193",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "FurMark GPU stress test",
+    "scope": "Windows/Linux, RX400-RDNA4",
+    "effect": "Stress graphics rendering",
+    "url": "https://www.geeks3d.com/furmark/"
+  },
+  {
+    "id": "amd-194",
+    "vendor": "AMD",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "OCCT GPU/VRAM Test",
+    "scope": "Windows, RX400-RDNA4/APU",
+    "effect": "Check graphics and memory stability",
+    "url": "https://www.ocbase.com/download"
+  },
+  {
+    "id": "amd-195",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Unigine Superposition",
+    "scope": "Windows/Linux, RX400-RDNA4",
+    "effect": "Compare rendering benchmarks",
+    "url": "https://benchmark.unigine.com/superposition"
+  },
+  {
+    "id": "amd-196",
+    "vendor": "AMD",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Radeon Software Slimmer",
+    "scope": "Windows, RX400-RDNA4/APU",
+    "effect": "Select Radeon package components",
+    "url": "https://github.com/GSDragoon/RadeonSoftwareSlimmer"
+  },
+  {
+    "id": "amd-197",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Arch Hybrid Graphics AMD",
+    "scope": "Linux, Ryzen APU+Radeon",
+    "effect": "Switch between integrated and discrete graphics",
+    "url": "https://wiki.archlinux.org/title/Hybrid_graphics"
+  },
+  {
+    "id": "amd-198",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "ROCm amd-smi documentation",
+    "scope": "Linux, Instinct/Radeon Pro",
+    "effect": "Read management tool documentation",
+    "url": "https://rocm.docs.amd.com/projects/amdsmi/en/latest/"
+  },
+  {
+    "id": "amd-199",
+    "vendor": "AMD",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ROCm Compatibility Matrix",
+    "scope": "Linux, RX6000-9000/Instinct/APU",
+    "effect": "Check supported OS and GPU combinations",
+    "url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html"
+  },
+  {
+    "id": "amd-200",
+    "vendor": "AMD",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "MxGPU Virtualization Wiki",
+    "scope": "Linux Host, FirePro S7150/Instinct",
+    "effect": "Review virtual GPU configuration",
+    "url": "https://github.com/GPUOpen-LibrariesAndSDKs/MxGPU-Virtualization/wiki"
+  },
+  {
+    "id": "intel-001",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Arc Power",
+    "scope": "Windows, Arc A3/A5/A7 Alchemist and B570/B580 Battlemage",
+    "effect": "Manage graphics power targets",
+    "url": "https://github.com/YamsSE/Arc-Power"
+  },
+  {
+    "id": "intel-002",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Intel Arc Pro Fan Control (xe-gpu-gui)",
+    "scope": "Linux, Arc Pro B60/B70 Battlemage",
+    "effect": "Control Arc Pro fan settings",
+    "url": "https://github.com/exzile/intel-arc-pro-fan-control"
+  },
+  {
+    "id": "intel-003",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Arc Pro Overclocking documentation (xe_gt_oc)",
+    "scope": "Linux, Arc Pro B60/B70",
+    "effect": "Review Arc Pro clock tuning",
+    "url": "https://github.com/exzile/intel-arc-pro-fan-control/blob/HEAD/docs/OVERCLOCKING.md"
+  },
+  {
+    "id": "intel-004",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "ArcTune",
+    "scope": "Linux, Arc Pro B70/B60/B50",
+    "effect": "Adjust Arc performance settings",
+    "url": "https://github.com/somemoretea/ArcTune"
+  },
+  {
+    "id": "intel-005",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Resizable BAR activation (Intel guide)",
+    "scope": "Windows/BIOS, Arc A/B series",
+    "effect": "Check firmware requirements for Resizable BAR",
+    "url": "https://www.intel.com/content/www/us/en/support/articles/000091128/graphics/intel-arc-dedicated-graphics-family.html"
+  },
+  {
+    "id": "intel-006",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Resizable BAR Check/Fix (Board vendor)",
+    "scope": "Windows/BIOS, Arc Alchemist/Battlemage",
+    "effect": "Review motherboard support for large memory windows",
+    "url": "https://mongdesk.com/how-to-enable-resizable-bar-and-check-its-working/"
+  },
+  {
+    "id": "intel-007",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "Arc B70 eGPU Thunderbolt-5 ReBAR-Patches",
+    "scope": "Linux, Arc Pro B70 eGPU",
+    "effect": "Review Thunderbolt external GPU compatibility",
+    "url": "https://community.intel.com/t/intel-arc-b70-egpu-through-thunderbolt-5-and-rebar/138430"
+  },
+  {
+    "id": "intel-008",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Intel Compute Runtime NEO",
+    "scope": "Linux/WSL, Gen8 to Battlemage/Celestial",
+    "effect": "Enable OpenCL and Level Zero workloads",
+    "url": "https://github.com/intel/compute-runtime"
+  },
+  {
+    "id": "intel-009",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Intel Media Driver (iHD)",
+    "scope": "Linux, Broadwell to Battlemage",
+    "effect": "Access modern media acceleration",
+    "url": "https://github.com/intel/media-driver"
+  },
+  {
+    "id": "intel-010",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Intel VAAPI Driver (i965)",
+    "scope": "Linux, HD 2000-4600/Iris Pro",
+    "effect": "Access older Intel video acceleration",
+    "url": "https://github.com/intel/intel-vaapi-driver"
+  },
+  {
+    "id": "intel-011",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "libva",
+    "scope": "Linux, all Intel-GPUs",
+    "effect": "Use video acceleration interfaces",
+    "url": "https://github.com/intel/libva"
+  },
+  {
+    "id": "intel-012",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "libva-utils (vainfo)",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc",
+    "effect": "List hardware codec capabilities",
+    "url": "https://github.com/intel/libva-utils"
+  },
+  {
+    "id": "intel-013",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "libvpl (oneVPL Dispatcher)",
+    "scope": "Linux/Windows, Gen12+/Arc",
+    "effect": "Select a media processing runtime",
+    "url": "https://github.com/intel/libvpl"
+  },
+  {
+    "id": "intel-014",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "vpl-gpu-rt (oneVPL GPU Runtime)",
+    "scope": "Linux, Tiger Lake/Iris Xe/Arc",
+    "effect": "Run GPU media workloads",
+    "url": "https://github.com/intel/vpl-gpu-rt"
+  },
+  {
+    "id": "intel-015",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Intel Media SDK (Legacy)",
+    "scope": "Linux/Windows, Haswell to Comet Lake",
+    "effect": "Review older media applications",
+    "url": "https://github.com/Intel-Media-SDK/MediaSDK"
+  },
+  {
+    "id": "intel-016",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "gmmlib",
+    "scope": "Linux, Gen8 to Battlemage",
+    "effect": "Manage graphics memory allocations",
+    "url": "https://github.com/intel/gmmlib"
+  },
+  {
+    "id": "intel-017",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel Graphics Compiler (IGC)",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center",
+    "effect": "Compile graphics compute kernels",
+    "url": "https://github.com/intel/intel-graphics-compiler"
+  },
+  {
+    "id": "intel-018",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "VC Intel Graphics Compiler",
+    "scope": "Linux, Xe/Arc/Data Center GPU Max",
+    "effect": "Compile vector workloads",
+    "url": "https://github.com/intel/vc-intel-graphics-compiler"
+  },
+  {
+    "id": "intel-019",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Level Zero Loader/Spec",
+    "scope": "Linux/Windows, Iris Xe/Arc/Flex/Max",
+    "effect": "Review low-level device interfaces",
+    "url": "https://github.com/oneapi-src/level-zero"
+  },
+  {
+    "id": "intel-020",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "IGT GPU Tools",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc",
+    "effect": "Test Linux graphics drivers",
+    "url": "https://gitlab.freedesktop.org/drm/igt-gpu-tools"
+  },
+  {
+    "id": "intel-021",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "intel_gpu_top Manpage",
+    "scope": "Linux, i915-GPUs",
+    "effect": "Inspect engine utilization",
+    "url": "https://manpages.debian.org/unstable/igt-gpu-tools/intel_gpu_top.1.en.html"
+  },
+  {
+    "id": "intel-022",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "nvtop (Intel-Backend)",
+    "scope": "Linux, UHD/Iris Xe/Arc A/B",
+    "effect": "Monitor accelerators in a terminal",
+    "url": "https://github.com/Syllo/nvtop"
+  },
+  {
+    "id": "intel-023",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Mesa (ANV/Iris/Crocus)",
+    "scope": "Linux, Gen4 to Xe3",
+    "effect": "Compare Intel Mesa drivers",
+    "url": "https://gitlab.freedesktop.org/mesa/mesa"
+  },
+  {
+    "id": "intel-024",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Mesa ANV Vulkan documentation",
+    "scope": "Linux, Gen7 to Battlemage",
+    "effect": "Review Vulkan driver support",
+    "url": "https://docs.mesa3d.org/drivers/anv.html"
+  },
+  {
+    "id": "intel-025",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Mesa Iris OpenGL documentation",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc",
+    "effect": "Review modern OpenGL support",
+    "url": "https://docs.mesa3d.org/drivers/iris.html"
+  },
+  {
+    "id": "intel-026",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Mesa Crocus OpenGL documentation",
+    "scope": "Linux, GMA/HD 2000-4000",
+    "effect": "Review legacy OpenGL support",
+    "url": "https://docs.mesa3d.org/drivers/crocus.html"
+  },
+  {
+    "id": "intel-027",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Mesa Zink (OpenGL on Vulkan)",
+    "scope": "Linux, Iris Xe/Arc",
+    "effect": "Run OpenGL over Vulkan",
+    "url": "https://docs.mesa3d.org/drivers/zink.html"
+  },
+  {
+    "id": "intel-028",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Mesa Rusticl (OpenCL)",
+    "scope": "Linux, HD/UHD/Iris",
+    "effect": "Use Mesa OpenCL",
+    "url": "https://docs.mesa3d.org/rusticl.html"
+  },
+  {
+    "id": "intel-029",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "mesa-git NixOS (Bleeding Edge)",
+    "scope": "Linux/NixOS, Iris Xe/Arc/Battlemage",
+    "effect": "Test newer driver builds",
+    "url": "https://github.com/Daaboulex/mesa-git-nix"
+  },
+  {
+    "id": "intel-030",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "ArchWiki Intel Graphics (GuC/HuC/FBC)",
+    "scope": "Linux, Skylake to Battlemage",
+    "effect": "Check driver firmware and display options",
+    "url": "https://wiki.archlinux.org/title/Intel_graphics"
+  },
+  {
+    "id": "intel-031",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "ArchWiki Intel GVT-g",
+    "scope": "Linux, Broadwell to Comet Lake HD/UHD",
+    "effect": "Review mediated graphics virtualization",
+    "url": "https://wiki.archlinux.org/title/Intel_GVT-g"
+  },
+  {
+    "id": "intel-032",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "Kernel documentation drm/i915",
+    "scope": "Linux, GMA to Alder Lake/Arc A",
+    "effect": "Inspect i915 driver documentation",
+    "url": "https://docs.kernel.org/gpu/i915.html"
+  },
+  {
+    "id": "intel-033",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Kernel documentation drm/xe",
+    "scope": "Linux, Tiger Lake/Iris Xe/Arc/Battlemage",
+    "effect": "Inspect Xe driver documentation",
+    "url": "https://docs.kernel.org/next/gpu/rfc/xe.html"
+  },
+  {
+    "id": "intel-034",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "linux-firmware i915/xe Blobs",
+    "scope": "Linux, Gen9 to Battlemage",
+    "effect": "Identify required GPU firmware",
+    "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/tree/i915"
+  },
+  {
+    "id": "intel-035",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "i915-sriov-dkms",
+    "scope": "Linux/Proxmox, UHD 730/770/Iris Xe/Arc-iGPU",
+    "effect": "Review virtual function support",
+    "url": "https://github.com/strongtz/i915-sriov-dkms"
+  },
+  {
+    "id": "intel-036",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "i915 SR-IOV on 13th Gen (Level1Techs)",
+    "scope": "Linux/Proxmox, UHD 770 Raptor Lake",
+    "effect": "Review virtual functions on older Intel platforms",
+    "url": "https://forum.level1techs.com/t/i915-driver-with-sr-iov-on-13th-gen-i7-13700/197825"
+  },
+  {
+    "id": "intel-037",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Arc SR-IOV Plex-Transcoding Proxmox",
+    "scope": "Linux/Proxmox, Arc-iGPU Arrow Lake",
+    "effect": "Share media acceleration with virtual machines",
+    "url": "https://vninja.net/2026/05/07/intel-arc-sr-iov-hardware-transcoding-with-plex-on-proxmox-ve/"
+  },
+  {
+    "id": "intel-038",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "i915ovmfPkg (VBIOS for VFIO)",
+    "scope": "Linux/QEMU, Skylake to Comet Lake HD/UHD",
+    "effect": "Review guest graphics firmware",
+    "url": "https://github.com/x78x79x82x79/i915ovmfPkg"
+  },
+  {
+    "id": "intel-039",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Intel GVT-linux (archived)",
+    "scope": "Linux, Broadwell to Comet Lake",
+    "effect": "Archived graphics virtualization project",
+    "url": "https://github.com/intel/gvt-linux"
+  },
+  {
+    "id": "intel-040",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Arc A310 Proxmox renderD128-Fix",
+    "scope": "Linux/Proxmox, Arc A310 Alchemist",
+    "effect": "Investigate a missing render device",
+    "url": "https://gist.github.com/jxsl13/e6f77a1122a9037a04711dd5b2d74632"
+  },
+  {
+    "id": "intel-041",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "PHDGD Modded Driver Guide",
+    "scope": "Windows 10/11, GMA/HD 2000-520",
+    "effect": "Review older community drivers",
+    "url": "https://osteup.com/en/phdgd-modded-intel-driver-install-guide-windows"
+  },
+  {
+    "id": "intel-042",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "Intel iGPU Modded Drivers overview",
+    "scope": "Windows 10/11, GMA to HD 4600",
+    "effect": "Compare modified legacy driver sources",
+    "url": "https://oldrigrevive.com/software/custom-intel-drivers-guide/"
+  },
+  {
+    "id": "intel-043",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "save-legacy-intel-graphics",
+    "scope": "Windows 10, GMA/HD 2000/3000",
+    "effect": "Maintain older graphics support",
+    "url": "https://github.com/pal1000/save-legacy-intel-graphics"
+  },
+  {
+    "id": "intel-044",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "mesa-dist-win",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "Use Mesa drivers on Windows",
+    "url": "https://github.com/pal1000/mesa-dist-win"
+  },
+  {
+    "id": "intel-045",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "DXVK",
+    "scope": "Linux/Wine/Windows, Iris Xe/Arc",
+    "effect": "Translate Direct3D 9 to 11 to Vulkan",
+    "url": "https://github.com/doitsujin/dxvk"
+  },
+  {
+    "id": "intel-046",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "DXVK Fallout-3 Arc PCI-Override",
+    "scope": "Linux/Proton, Arc A770 Alchemist",
+    "effect": "Review Fallout 3 device detection",
+    "url": "https://github.com/doitsujin/dxvk/issues/3029"
+  },
+  {
+    "id": "intel-047",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "VKD3D-Proton",
+    "scope": "Linux/Proton, Iris Xe/Arc A/B",
+    "effect": "Translate Direct3D 12 to Vulkan",
+    "url": "https://github.com/HansKristian-Work/vkd3d-proton"
+  },
+  {
+    "id": "intel-048",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Proton",
+    "scope": "Linux, UHD/Iris Xe/Arc",
+    "effect": "Run Windows games on Linux",
+    "url": "https://github.com/ValveSoftware/Proton"
+  },
+  {
+    "id": "intel-049",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "GE-Proton",
+    "scope": "Linux, Iris Xe/Arc",
+    "effect": "Review community compatibility builds",
+    "url": "https://github.com/GloriousEggroll/proton-ge-custom"
+  },
+  {
+    "id": "intel-050",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "gamescope",
+    "scope": "Linux, Iris Xe/Arc",
+    "effect": "Manage resolution and frame pacing",
+    "url": "https://github.com/ValveSoftware/gamescope"
+  },
+  {
+    "id": "intel-051",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "MangoHud",
+    "scope": "Linux, UHD/Iris Xe/Arc",
+    "effect": "Display frame and GPU metrics",
+    "url": "https://github.com/flightlessmango/MangoHud"
+  },
+  {
+    "id": "intel-052",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "vkBasalt",
+    "scope": "Linux, Iris Xe/Arc",
+    "effect": "Apply Vulkan post-processing",
+    "url": "https://github.com/DadSchoorse/vkBasalt"
+  },
+  {
+    "id": "intel-053",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "OptiScaler",
+    "scope": "Windows, Arc Alchemist/Battlemage/Iris Xe",
+    "effect": "Switch upscaling providers",
+    "url": "https://github.com/optiscaler/OptiScaler"
+  },
+  {
+    "id": "intel-054",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Intel XeSS SDK",
+    "scope": "Windows, Arc A/B and Core Ultra iGPU",
+    "effect": "Integrate XeSS rendering features",
+    "url": "https://github.com/intel/xess"
+  },
+  {
+    "id": "intel-055",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "XeSS Unreal Plugin",
+    "scope": "Windows, Arc/Iris Xe",
+    "effect": "Use XeSS in Unreal Engine",
+    "url": "https://github.com/GameTechDev/XeSSUnrealPlugin"
+  },
+  {
+    "id": "intel-056",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "XeSS Inspector",
+    "scope": "Windows, Arc A/B",
+    "effect": "Review per-game XeSS settings",
+    "url": "https://github.com/GameTechDev/XeSSInspector"
+  },
+  {
+    "id": "intel-057",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "PresentMon",
+    "scope": "Windows, UHD/Iris Xe/Arc",
+    "effect": "Capture frame timing",
+    "url": "https://github.com/GameTechDev/PresentMon"
+  },
+  {
+    "id": "intel-058",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "OpenVINO Toolkit",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center",
+    "effect": "Optimize inference across Intel devices",
+    "url": "https://github.com/openvinotoolkit/openvino"
+  },
+  {
+    "id": "intel-059",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "OpenVINO GenAI",
+    "scope": "Linux/Windows, Arc A/B/Iris Xe",
+    "effect": "Run generative models",
+    "url": "https://github.com/openvinotoolkit/openvino.genai"
+  },
+  {
+    "id": "intel-060",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Optimum-Intel",
+    "scope": "Linux/Windows, Iris Xe/Arc",
+    "effect": "Optimize transformer workloads",
+    "url": "https://github.com/huggingface/optimum-intel"
+  },
+  {
+    "id": "intel-061",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel Extension for PyTorch (IPEX)",
+    "scope": "Linux/Windows, Arc/Data Center GPU Max",
+    "effect": "Review framework extensions",
+    "url": "https://github.com/intel/intel-extension-for-pytorch"
+  },
+  {
+    "id": "intel-062",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "IPEX-LLM",
+    "scope": "Linux/Windows, Iris Xe/Arc A/B",
+    "effect": "Run language models on Intel devices",
+    "url": "https://github.com/intel/ipex-llm"
+  },
+  {
+    "id": "intel-063",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "llama.cpp SYCL-Backend",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center",
+    "effect": "Run language models through SYCL",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md"
+  },
+  {
+    "id": "intel-064",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel LLVM / DPC++",
+    "scope": "Linux/Windows, Xe/Arc/Data Center",
+    "effect": "Compile heterogeneous workloads",
+    "url": "https://github.com/intel/llvm"
+  },
+  {
+    "id": "intel-065",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "SYCLomatic",
+    "scope": "Linux/Windows, Arc/Flex/Max",
+    "effect": "Migrate compute source to SYCL",
+    "url": "https://github.com/intel/SYCLomatic"
+  },
+  {
+    "id": "intel-066",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "oneDNN",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center",
+    "effect": "Use neural network primitives",
+    "url": "https://github.com/uxlfoundation/oneDNN"
+  },
+  {
+    "id": "intel-067",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "oneCCL",
+    "scope": "Linux, Flex/Max/Arc Pro",
+    "effect": "Communicate across compute devices",
+    "url": "https://github.com/oneapi-src/oneCCL"
+  },
+  {
+    "id": "intel-068",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "oneMKL Interfaces",
+    "scope": "Linux/Windows, Iris Xe/Arc/Data Center",
+    "effect": "Use accelerated math libraries",
+    "url": "https://github.com/oneapi-src/oneMKL"
+  },
+  {
+    "id": "intel-069",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "oneAPI Samples",
+    "scope": "Linux/Windows, Xe/Arc/Data Center",
+    "effect": "Explore accelerator programming examples",
+    "url": "https://github.com/oneapi-src/oneAPI-samples"
+  },
+  {
+    "id": "intel-070",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "PyTorch XPU Get Started",
+    "scope": "Linux/Windows, Arc/Data Center",
+    "effect": "Check framework XPU support",
+    "url": "https://pytorch.org/docs/stable/notes/get_start_xpu.html"
+  },
+  {
+    "id": "intel-071",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "low",
+    "title": "ONNX Runtime OpenVINO EP",
+    "scope": "Linux/Windows, Iris Xe/Arc",
+    "effect": "Select an inference provider",
+    "url": "https://onnxruntime.ai/docs/execution-providers/OpenVINO-ExecutionProvider.html"
+  },
+  {
+    "id": "intel-072",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel Neural Compressor",
+    "scope": "Linux/Windows, Arc/Data Center",
+    "effect": "Quantize models",
+    "url": "https://github.com/intel/neural-compressor"
+  },
+  {
+    "id": "intel-073",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel B70 AI Toolboxes",
+    "scope": "Linux, Arc Pro B70/Battlemage",
+    "effect": "Review Arc Pro AI environments",
+    "url": "https://github.com/kyuz0/intel-b70-ai-toolboxes"
+  },
+  {
+    "id": "intel-074",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Intel XPU Manager / xpu-smi",
+    "scope": "Linux/Windows Server, Data Center Flex/Max/Arc B",
+    "effect": "Inspect device health and utilization",
+    "url": "https://github.com/intel/xpumanager"
+  },
+  {
+    "id": "intel-075",
+    "vendor": "Intel",
+    "kind": "Config",
+    "risk": "medium",
+    "title": "Intel Device Plugins for Kubernetes",
+    "scope": "Linux/Kubernetes, iGPU/Arc/Data Center",
+    "effect": "Expose Intel devices to cluster workloads",
+    "url": "https://github.com/intel/intel-device-plugins-for-kubernetes"
+  },
+  {
+    "id": "intel-076",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "high",
+    "title": "fwupd Intel GSC Plugin",
+    "scope": "Linux, Arc Alchemist/Battlemage",
+    "effect": "Review supported graphics firmware updates",
+    "url": "https://fwupd.github.io/libfwupdplugin/intel-gsc-README.html"
+  },
+  {
+    "id": "intel-077",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Jellyfin Intel HWA Tutorial",
+    "scope": "Linux/Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "Configure media server acceleration",
+    "url": "https://github.com/p0358/jellyfin.org/blob/HEAD/docs/general/administration/hardware-acceleration/intel.md"
+  },
+  {
+    "id": "intel-078",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "FFmpeg VAAPI Wiki",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc",
+    "effect": "Use hardware video acceleration",
+    "url": "https://trac.ffmpeg.org/wiki/Hardware/VAAPI"
+  },
+  {
+    "id": "intel-079",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "FFmpeg QuickSync Wiki",
+    "scope": "Linux/Windows, QuickSync-iGPU/Arc",
+    "effect": "Encode video using Quick Sync",
+    "url": "https://trac.ffmpeg.org/wiki/Hardware/QuickSync"
+  },
+  {
+    "id": "intel-080",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "HandBrake QSV documentation",
+    "scope": "Windows/Linux, UHD/Iris Xe/Arc",
+    "effect": "Configure hardware transcoding",
+    "url": "https://handbrake.fr/docs/en/latest/technical/video-qsv.html"
+  },
+  {
+    "id": "intel-081",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "Sunshine (QuickSync-Encode)",
+    "scope": "Windows/Linux, UHD/Iris Xe/Arc",
+    "effect": "Stream games using hardware encoding",
+    "url": "https://github.com/LizardByte/Sunshine"
+  },
+  {
+    "id": "intel-082",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "GStreamer VA-Plugins",
+    "scope": "Linux, Gen9 to Battlemage",
+    "effect": "Build accelerated media pipelines",
+    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/tree/main/subprojects/gst-plugins-bad/sys/va"
+  },
+  {
+    "id": "intel-083",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "intel-undervolt",
+    "scope": "Linux, HD/UHD/Iris iGPU-systems",
+    "effect": "Review platform voltage offsets",
+    "url": "https://github.com/kitsunyan/intel-undervolt"
+  },
+  {
+    "id": "intel-084",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "undervolt (georgewhewell)",
+    "scope": "Linux, Haswell to Comet Lake UHD",
+    "effect": "Manage CPU and integrated graphics offsets",
+    "url": "https://github.com/georgewhewell/undervolt"
+  },
+  {
+    "id": "intel-085",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "PowerTOP",
+    "scope": "Linux, HD/UHD/Iris Xe-Laptops",
+    "effect": "Inspect power consumption",
+    "url": "https://github.com/fenrus75/powertop"
+  },
+  {
+    "id": "intel-086",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "ThrottleStop",
+    "scope": "Windows, HD/UHD/Iris Xe",
+    "effect": "Manage supported laptop power controls",
+    "url": "https://www.techpowerup.com/download/techpowerup-throttlestop/"
+  },
+  {
+    "id": "intel-087",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "GPU-Z",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "Identify the graphics adapter",
+    "url": "https://www.techpowerup.com/download/techpowerup-gpu-z/"
+  },
+  {
+    "id": "intel-088",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "low",
+    "title": "LibreHardwareMonitor",
+    "scope": "Windows, UHD/Iris Xe/Arc",
+    "effect": "Monitor hardware sensors",
+    "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
+  },
+  {
+    "id": "intel-089",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "FanControl",
+    "scope": "Windows, Arc/iGPU-systems",
+    "effect": "Control fans using sensor data",
+    "url": "https://github.com/Rem0o/FanControl.Releases"
+  },
+  {
+    "id": "intel-090",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "medium",
+    "title": "Display Driver Uninstaller (DDU)",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "Clean up old graphics drivers",
+    "url": "https://www.guru3d.com/download/display-driver-uninstaller-download/"
+  },
+  {
+    "id": "intel-091",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "WhateverGreen",
+    "scope": "macOS/Hackintosh, HD/UHD/Iris Plus",
+    "effect": "Review macOS graphics compatibility",
+    "url": "https://github.com/acidanthera/WhateverGreen"
+  },
+  {
+    "id": "intel-092",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "WhateverGreen Iris-Xe-Fork",
+    "scope": "macOS/Hackintosh, Iris Xe Gen11/12",
+    "effect": "Review experimental Iris Xe support",
+    "url": "https://github.com/lshbluesky/WhateverGreen/releases"
+  },
+  {
+    "id": "intel-093",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "high",
+    "title": "OpenCore Intel GPU Patching",
+    "scope": "macOS/Hackintosh, HD/UHD/Iris",
+    "effect": "Review integrated graphics settings",
+    "url": "https://dortania.github.io/OpenCore-Post-Install/gpu-patching/intel-patching/"
+  },
+  {
+    "id": "intel-094",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "coreboot libgfxinit",
+    "scope": "Firmware/Linux, HD/UHD/Iris",
+    "effect": "Initialize graphics in firmware",
+    "url": "https://doc.coreboot.org/lib/gfx.html"
+  },
+  {
+    "id": "intel-095",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "high",
+    "title": "Intel GPU macOS Driver (Arc B580)",
+    "scope": "macOS, Arc B570/B580/Pro B50/B60",
+    "effect": "Review experimental Arc support",
+    "url": "https://github.com/yusufklncc/intel-gpu-macos-driver"
+  },
+  {
+    "id": "intel-096",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "ArchWiki Hardware Video Acceleration",
+    "scope": "Linux, HD/UHD/Iris Xe/Arc",
+    "effect": "Check hardware codec support",
+    "url": "https://wiki.archlinux.org/title/Hardware_video_acceleration"
+  },
+  {
+    "id": "intel-097",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "medium",
+    "title": "Gentoo Intel graphics-Wiki",
+    "scope": "Linux/Gentoo, HD/UHD/Iris Xe/Arc",
+    "effect": "Configure Gentoo graphics drivers",
+    "url": "https://wiki.gentoo.org/wiki/Intel"
+  },
+  {
+    "id": "intel-098",
+    "vendor": "Intel",
+    "kind": "Fix",
+    "risk": "low",
+    "title": "clinfo",
+    "scope": "Linux/Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "List OpenCL devices",
+    "url": "https://github.com/Oblomov/clinfo"
+  },
+  {
+    "id": "intel-099",
+    "vendor": "Intel",
+    "kind": "Tutorial",
+    "risk": "low",
+    "title": "Blender Cycles oneAPI GPU",
+    "scope": "Windows/Linux, Iris Xe/Arc/Data Center",
+    "effect": "Enable oneAPI rendering",
+    "url": "https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html"
+  },
+  {
+    "id": "intel-100",
+    "vendor": "Intel",
+    "kind": "Mod",
+    "risk": "medium",
+    "title": "Custom Resolution Utility (CRU)",
+    "scope": "Windows, HD/UHD/Iris Xe/Arc",
+    "effect": "Edit display modes and EDID overrides",
+    "url": "https://www.monitortests.com/forum/Thread-Custom-Resolution-Utility-CRU"
+  }
+]

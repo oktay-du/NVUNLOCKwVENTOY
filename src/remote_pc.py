@@ -96,10 +96,24 @@ def endpoint(host, platform, fleet=False, service=False):
     return [*ssh(host, fleet), client, "mcp" if service else "diagnose"]
 
 
+def manage_command(host, platform, fleet=False, action=None, persist=False):
+    from headless import ACTIONS
+    if platform not in ("Windows", "Linux") or (action is not None and action not in ACTIONS):
+        raise ValueError("Use a fixed maintenance action and platform")
+    if persist and (platform != "Linux" or action):
+        raise ValueError("Persistent sessions require the Linux main menu and tmux")
+    target = ["nvunlock-cli.exe" if platform == "Windows" else "nvunlock","manage"]
+    if action:
+        target += ["--action",action]
+    if persist:
+        target = ["tmux","new-session","-A","-s","nvunlock-maintenance",*target]
+    return [*ssh(host,fleet,interactive=True),*target]
+
+
 def inspect(host, platform, fleet=False, diagnose=False):
     if diagnose:
         if platform != "Windows":
-            raise ValueError("SSDiag requires Windows Studio on the target")
+            raise ValueError("SSDiag requires the Windows CLI on the target")
         cmd, script = endpoint(host, platform, fleet), ""
     elif platform == "Windows":
         cmd = [*ssh(host, fleet), "powershell.exe", "-NoProfile", "-NonInteractive", "-Command", "-"]

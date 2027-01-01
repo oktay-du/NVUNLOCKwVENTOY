@@ -4,7 +4,7 @@ from header_nav import NAV_GROUPS, HEADER_SUBTITLE
 def test_groups_and_labels():
     assert [g for g, _ in NAV_GROUPS] == ["Mods", "Start", "Tools", "Help"]
     keys = [k for _, items in NAV_GROUPS for k, _, _ in items]
-    assert keys == ["app_mods", "overview", "nahimic_windows", "software", "hardware",
+    assert keys == ["app_mods", "library", "overview", "nahimic_windows", "software", "hardware",
                     "programs", "remote", "voice", "driver", "bios", "registry", "help"]
     for _, items in NAV_GROUPS:
         for key, label, tip in items:

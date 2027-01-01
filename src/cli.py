@@ -29,6 +29,13 @@ def parser():
         cmd.add_argument("--sub", default="", help="Eight-digit hexadecimal subsystem ID")
 
     command("list", "List mods, supported platforms and default states.")
+    import mod_library
+    library = command("mod-library", "Search external GPU references offline. No installations.")
+    library.add_argument("query", nargs="?", default="")
+    for field, choices in mod_library.FILTERS.items():
+        library.add_argument("--"+field, choices=choices)
+    library.add_argument("--limit",type=int,default=20)
+    library.add_argument("--offset",type=int,default=0)
     app = command("gpu-mods", "List or combine per-application GPU mods. Preview unless --export is given.")
     app.add_argument("--vendor", default="Other")
     app.add_argument("--generation", default="Unknown")
@@ -73,11 +80,17 @@ def parser():
     gpu_compare = command("gpu-compare", "Compare two GPU measurement files.")
     gpu_compare.add_argument("before")
     gpu_compare.add_argument("after")
-    for name in ("remote-info", "remote-mcp"):
-        remote = command(name, "Use a verified SSH host for inventory or a remote MCP session.")
+    from headless import ACTIONS
+    local = command("manage", "Open the target maintenance menu in this terminal without Studio.")
+    local.add_argument("--action", choices=ACTIONS)
+    for name in ("remote-info", "remote-mcp", "remote-manage"):
+        remote = command(name, "Open an interactive maintenance terminal on a verified SSH host. The target CLI must be on PATH." if name=="remote-manage" else "Use a verified SSH host for inventory or a remote MCP session.")
         remote.add_argument("host")
         remote.add_argument("--system", choices=("Windows", "Linux"), required=True)
         remote.add_argument("--fleet", action="store_true")
+        if name == "remote-manage":
+            remote.add_argument("--action",choices=ACTIONS)
+            remote.add_argument("--tmux",action="store_true",help="Attach or resume a Linux tmux menu")
         if name == "remote-info":
             remote.add_argument("--diagnose", action="store_true")
     command("perf", "Report Python and runtime capabilities.")
@@ -113,6 +126,14 @@ def main(argv=None):
     if args == ["--mcp"]:
         args = ["mcp"]
     a = p.parse_args(args)
+    if a.cmd in ("manage","remote-manage"):
+        import headless, remote_pc, subprocess
+        try:
+            if a.cmd=="manage":
+                return headless.main(a.action)
+            return subprocess.call(remote_pc.manage_command(a.host,a.system,a.fleet,a.action,a.tmux))
+        except (ValueError,OSError,subprocess.SubprocessError) as exc:
+            p.error(str(exc))
     if a.cmd in ("remote-info","remote-mcp","gpu-compare","diagnose"):
         import json, subprocess, remote_pc
         try:
@@ -133,6 +154,14 @@ def main(argv=None):
             return 0
         except (OSError, ValueError, subprocess.SubprocessError, RecursionError) as exc:
             p.error(str(exc))
+    if a.cmd == "mod-library":
+        import json, mod_library
+        try:
+            result = mod_library.search(a.query,a.vendor,a.kind,a.risk,a.system,a.offset,a.limit)
+        except (OSError,ValueError) as exc:
+            p.error(str(exc))
+        print(json.dumps(result,indent=2))
+        return 0
     if a.cmd == "gpu-mods":
         import json
         import gpu_mods

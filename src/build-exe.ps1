@@ -41,7 +41,7 @@ Set-Location $PSScriptRoot
 if($Nuitka){
   & $vpy -m pip install nuitka
   if ($LASTEXITCODE -ne 0) {throw 'Nuitka installation failed'}
-  & $vpy -m nuitka --onefile --output-dir=../dist --include-data-files=*.ps1=./ --include-data-files=../maintenance/maintain.py=maintenance/maintain.py --include-data-files=front_layout.py=front_layout.py --include-data-files=front_image.py=front_image.py --include-data-dir=locales=locales --include-data-dir=Matrix=Matrix --include-data-dir=LaptopPerformancePlus=LaptopPerformancePlus --enable-plugin=tk-inter --windows-uac-admin --output-filename=NVUNLOCKwVENTOY.exe --include-data-files=catalog.json=catalog.json --include-data-files=models.json=models.json --include-data-files=bundles.json=bundles.json --include-data-files=boards.json=boards.json Studio.py
+  & $vpy -m nuitka --onefile --output-dir=../dist --include-data-files=*.ps1=./ --include-data-files=../maintenance/maintain.py=maintenance/maintain.py --include-data-files=front_layout.py=front_layout.py --include-data-files=front_image.py=front_image.py --include-data-dir=locales=locales --include-data-dir=Matrix=Matrix --include-data-dir=LaptopPerformancePlus=LaptopPerformancePlus --enable-plugin=tk-inter --windows-uac-admin --output-filename=NVUNLOCKwVENTOY.exe --include-data-files=catalog.json=catalog.json --include-data-files=mod_library.json=mod_library.json --include-data-files=models.json=models.json --include-data-files=bundles.json=bundles.json --include-data-files=boards.json=boards.json Studio.py
   if ($LASTEXITCODE -ne 0) {throw "Nuitka failed"}
 } else {
   & $vpy -m PyInstaller --version
@@ -50,7 +50,7 @@ if($Nuitka){
     if ($LASTEXITCODE -ne 0) {throw 'PyInstaller installation failed'}
   }
   $data=@('--add-data','../maintenance/maintain.py;maintenance','--add-data','front_layout.py;.','--add-data','front_image.py;.')
-  foreach($f in 'catalog.json','models.json','bundles.json','boards.json','Create-USB.ps1','Test-USB.ps1','UsbMedia.ps1','MediaMaintenance.ps1','LocalLayout.ps1','FrontImage.ps1','OnceVolume.ps1','Apply-RegistryMods.ps1','Fix-Check.ps1','Build-WinPE.ps1','Rescue-Menu.ps1','Fix-PowerShell7.ps1','Repair-USB.ps1','Start.ps1','Studio-Config.ps1'){ $data+="--add-data"; $data+="$f;." }
+  foreach($f in 'catalog.json','mod_library.json','models.json','bundles.json','boards.json','Create-USB.ps1','Test-USB.ps1','UsbMedia.ps1','MediaMaintenance.ps1','LocalLayout.ps1','FrontImage.ps1','OnceVolume.ps1','Apply-RegistryMods.ps1','Fix-Check.ps1','Build-WinPE.ps1','Rescue-Menu.ps1','Fix-PowerShell7.ps1','Repair-USB.ps1','Start.ps1','Studio-Config.ps1'){ $data+="--add-data"; $data+="$f;." }
   $data+=@('--add-data','locales;locales','--add-data','../LICENSE;.','--add-data','../THIRD-PARTY.md;.','--add-data','Matrix;Matrix','--add-data','LaptopPerformancePlus;LaptopPerformancePlus')
   & $vpy -m PyInstaller --distpath ../dist --workpath ../build --noconfirm --clean --onefile --windowed --uac-admin --name NVUNLOCKwVENTOY --version-file version-info.txt @data Studio.py
   if($LASTEXITCODE -ne 0){throw 'PyInstaller GUI failed'}

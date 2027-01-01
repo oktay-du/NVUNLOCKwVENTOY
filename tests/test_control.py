@@ -94,7 +94,7 @@ def test_bridge(monkeypatch):
         with pytest.raises(ValueError, match="recreate"):
             bridge.chat("/nvunlock ai list tabs", "a",
                         lambda _: '[{"name":"studio_usb","arguments":{"operation":"recreate"}}]')
-        assert len(bridge.MCP.tools()) == len(api.TOOLS) == 28
+        assert len(bridge.MCP.tools()) == len(api.TOOLS) == 29
         assert bridge.CHATS["a"] is not bridge.CHATS["b"]
     finally:
         bridge.close_all()

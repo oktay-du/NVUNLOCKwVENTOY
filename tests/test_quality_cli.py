@@ -4,7 +4,7 @@ def test_cli_list(capsys=None):
     assert cli.main(["list"])==0
 def test_mcp_tools():
     r=mcp_server.handle({"jsonrpc":"2.0","id":1,"method":"tools/list"})
-    assert {t["name"] for t in r["result"]["tools"] if t["name"] not in mcp_server.CONTROL} == {"diagnostic_history","diagnostic_compare","model_list", "model_answer", "model_summary", "capabilities", "ui_routes", "list_mods", "defaults", "gpu_config", "gpu_compare", "gpu_mods", "tx_ini", "ventoy_cfg", "registry_plan", "perf", "partition_plan"}
+    assert {t["name"] for t in r["result"]["tools"] if t["name"] not in mcp_server.CONTROL} == {"diagnostic_history","diagnostic_compare","model_list", "model_answer", "model_summary", "capabilities", "ui_routes", "list_mods", "defaults", "gpu_config", "gpu_compare", "gpu_mods","mod_library", "tx_ini", "ventoy_cfg", "registry_plan", "perf", "partition_plan"}
     r=mcp_server.handle({"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"tx_ini","arguments":{"letter":"D"}}})
     assert "gpc_unlock" in r["result"]["content"][0]["text"]
 def test_perf_hash(tmp_path=None):
