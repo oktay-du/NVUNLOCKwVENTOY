@@ -4,7 +4,11 @@
 
 [![NVUNLOCKwVENTOY · USB-Installer für NVUNLOCK und Ventoy](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
-**NVUNLOCK und Ventoy auf einem USB-Stick installieren.** Wähle in Studio das NVIDIA-GPU-Profil für diesen oder einen anderen PC aus und prüfe die Startkonfiguration. Beim Booten kannst du Windows mit oder ohne NVUNLOCK starten oder eine ISO-Datei in Ventoy auswählen. Ventoy und nv-uefi-unlocker werden separat heruntergeladen. Der Start auf echter Hardware und die BIOS-Rettung sind noch nicht verifiziert.
+**NVUNLOCK und Ventoy auf einem USB-Stick.** Studio richtet nv-uefi-unlocker passend zur NVIDIA-GPU ein. Das Ventoy-Menü bietet Windows mit oder ohne NVUNLOCK und Zugriff auf ISO-Dateien. Beide Projekte werden separat heruntergeladen.
+
+**Kein Bild nach einem fehlerhaften GPU-BIOS-Update?** Im Ventoy-Menü F6 öffnet **9** auf einem vorbereiteten Stick die BIOS-Rettung. Sie kann das gesicherte Original-BIOS einer noch erkennbaren AMD- oder NVIDIA-Grafikkarte zurückspielen. Die Taste allein löst keinen Flash aus. Der Ablauf wurde noch nicht auf echter Hardware bestätigt.
+
+Die Quellcode-Vorschau ergänzt [GPU-App-Profile](docs/GPU-MODS.md) und eine [Sprachführung](docs/RECOVERY.md#spoken-guidance). Bei der Bildfrage bleibt die Sprache mit einer zweiten **9** eingeschaltet. Jede andere Taste schaltet sie ohne Enter aus. Dafür benötigt WinPE eine funktionierende Audioausgabe. Die veröffentlichte Version 0.78.8 hat nur Signaltöne.
 
 [Downloads](https://github.com/oktay-du/NVUNLOCKwVENTOY/releases/tag/v0.78.8) · [Projektseite](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 

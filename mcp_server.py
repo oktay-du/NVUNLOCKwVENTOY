@@ -3,6 +3,7 @@ Planning tools plus optional paired Studio control."""
 
 import sys
 import perf
+import gpu_mods
 import json
 from studio_control import CONTROL, CONTROL_TOOLS, ROUTES, StudioLink, tool, validate_args
 
@@ -72,6 +73,11 @@ for spec in TOOLS:
             rule["enum"] = [1, 2]
 TEXT = {"type": "string", "minLength": 1, "maxLength": 32000}
 TOOLS += [
+    tool("gpu_mods", "List application mods, or preview files for comma-separated IDs in priority order. No writes.",
+         {"vendor":{"type":"string","enum":list(gpu_mods.GENERATIONS)},
+          "generation":{"type":"string","maxLength":40},
+          "system":{"type":"string","enum":list(gpu_mods.SYSTEMS)},
+          "mods":{"type":"string","maxLength":2048}}),
     tool("model_list", "List models at the local AI Suite orchestrator."),
     tool("model_answer", "Send explicit text to the local orchestrator.", {"text": TEXT}, ["text"]),
     tool("model_summary", "Summarize explicit text locally.", {"text": TEXT}, ["text"]),
@@ -129,9 +135,12 @@ def call(name, args):
     validate_args(BY_NAME[name], args)
     if name.startswith("model_"):
         return model_call(name, args)
+    if name == "gpu_mods":
+        return gpu_mods.plan(**args)
     if name == "capabilities":
         return {
             "schemaVersion": 1,
+            "preview": ["gpu_mods", "rescue_voice"],
             "app": "nvunlock",
             "version": "0.78.8",
             "platform": sys.platform,

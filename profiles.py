@@ -281,7 +281,7 @@ def apply(root,target,seconds,gpu,oscode,keys,preview,iso='',identity=None,rescu
     plan=dict(installer_settings=settings_model.validate(installer_settings or settings_model.defaults()),wishlist=sorted(set(wishlist)),style=style,checks=sorted(set(checks)),variant=variant,vram=vram,nvclean=nv_validate(nvclean if nvclean is not None else nv_defaults()),preview=preview,ntfs_partition=__import__('partitions').validate_option(ntfs_partition),gpu=gpu,os=oscode,boot=target,seconds=seconds,iso=iso,rescue=rescue,selection_complete=True,disabled=_disabled,projects=notes)
     if deployment is not None:
         plan['deployment']=options
-    hint=' | 9: Programs and Scripts / WinPE' if rescue else ''
+    hint=' | 9: GPU BIOS Rescue / WinPE' if rescue else ''
     files={**theme_files,GRUB:(menu(target if target in LOCAL else 'Windows',checks)+extra).encode(),PLAN:encode(plan),
           'Start.txt':f'{gpu} | {target} | {seconds}s (YUMI: manual) | Esc: YUMI{hint} | No automatic mods\n'.encode(),
           CFG:encode(data)}

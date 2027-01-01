@@ -27,3 +27,44 @@ Assert-NvDenied @($amd) @($records[0])
 Assert-NvDenied @($nv) @([pscustomobject]@{board=$records[0].board;hash='a'*63})
 Assert-NvDenied @($igpu) $records
 Write-Output 'Recovery selection passed for 2 matching and 10 rejected synthetic cases.'
+
+# Exercise the console state machine without sound, disk access or firmware.
+$script:events=@()
+$script:testAudio=$true
+function Initialize-RescueSound {return $script:testAudio}
+function Read-RescueKey {return $script:testKey}
+function Play-RescuePrompt([string]$Id,[switch]$Async) {
+    if (!$script:Prompts.Contains($Id)) {throw "Bad prompt: $Id"}
+    if ($Id -eq 'question' -and !$Async) {throw 'Question must be interruptible'}
+    $script:events+=$Id
+}
+function Stop-RescuePrompt {$script:events+='stopped'}
+function Read-Host([string]$Prompt) {return $script:answers.Dequeue()}
+foreach ($key in @('q','8',[char]13,[char]0,[char]27,'9')) {
+    $script:testKey=[char]$key
+    $script:events=@()
+    Start-RescueSpeech 6>$null
+    if ($script:RescueSpeech -ne ($key -eq '9') -or
+        ($script:events -join ',') -ne 'question,stopped') {throw 'Single-key prompt error'}
+}
+$script:testAudio=$false
+Start-RescueSpeech 6>$null 3>$null
+if ($script:RescueSpeech) {throw 'Speech must fail closed when output is unavailable'}
+$script:RescueSpeech=$true
+foreach ($answer in @('','9','99','START','RESTORE 4321','restore 1234','RESTORE 1234')) {
+    $script:events=@()
+    $script:answers=[Collections.Queue]::new()
+    $script:answers.Enqueue('R')
+    $script:answers.Enqueue($answer)
+    $ok=Confirm-RescueBoard '10DE-1234-01ABCDEF' 6>$null
+    if ($ok -ne ($answer -ceq 'RESTORE 1234')) {throw 'Confirmation failed'}
+    if (($script:events -join ',') -notlike '*nvidia,device,id1,id2,id3,id4,board,id0,id1,idA,idB,idC,idD,idE,idF,verified,caution,confirm*') {throw 'Incomplete ID readback'}
+    if (@($script:events|Where-Object {$_ -eq 'confirm'}).Count -ne 2){throw 'Replay failed'}
+}
+$script:events=@()
+Show-RescueIdentity '1002-4321-76543210' 6>$null
+if ($script:events[0] -ne 'amd') {throw 'Wrong vendor narration'}
+foreach ($message in 'Incomplete PCI ID','Recovery checksum mismatch','One recovery stick required','No unique original for this board.','unexpected') {
+    if (!$script:Prompts.Contains((Get-RescueFailure $message))) {throw 'Missing spoken error'}
+}
+Write-Output 'Rescue speech tests passed. No hardware, vendor tool or audio output used.'

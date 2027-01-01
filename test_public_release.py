@@ -85,5 +85,5 @@ def test_translations_do_not_change_protocol(code, monkeypatch):
         timeout=20,
     )
     tools = json.loads(process.stdout)["result"]["tools"]
-    assert tools == mcp_server.TOOLS and len(tools) == 26
+    assert tools == mcp_server.TOOLS and len(tools) == 27
     assert all(t["description"].isascii() for t in tools)

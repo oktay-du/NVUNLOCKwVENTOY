@@ -12,6 +12,7 @@ from tkinter import ttk
 
 NAV_GROUPS = (
     ("Mods", (
+        ("app_mods", "GPU app mods", "Build per-application GPU profiles for this device or another system."),
         ("overview", "Overview of Win/Linux",
          "All mods at a glance: What runs on Windows, what runs on Linux, what runs before OS launch."),
         ("nahimic_windows", "Nahimic / Windows",
@@ -26,6 +27,7 @@ NAV_GROUPS = (
          "Open and launch programs and scripts from the stick or this PC."),
     )),
     ("Tools", (
+        ("voice", "Rescue voice test", "Practice the key 9 audio prompts in a separate console without flashing."),
         ("driver", "Driver mod",
          "Create NVIDIA drivers: choose the action and review all driver mods on one page."),
         ("bios", "BIOS mod",

@@ -4,15 +4,17 @@
 
 [![NVUNLOCKwVENTOY · NVIDIA UEFI Unlocker and Ventoy USB installer](docs/images/cover.png)](https://oktay-du.github.io/NVUNLOCKwVENTOY/)
 
-**Install [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) and [Ventoy](https://github.com/ventoy/Ventoy) on one multiboot USB drive.** In Windows Studio, choose an NVIDIA GPU profile for this PC or another machine and review the configuration before writing the drive. Both projects are downloaded separately.
+**NVUNLOCK and Ventoy on one USB drive.** Studio prepares [nv-uefi-unlocker](https://github.com/physicsdolphin/nv-uefi-unlocker) for your NVIDIA GPU and sets up [Ventoy](https://github.com/ventoy/Ventoy). Both projects are separate downloads. The boot menu gives you Windows with or without NVUNLOCK and access to your ISOs.
 
-- **Choose at boot** — start Windows with NVUNLOCK, start Windows directly or boot an ISO from Ventoy.
-- **Update an existing drive** — refresh the boot menu and GPU profile on a compatible NVUNLOCK and Ventoy drive without reformatting it.
-- **GPU BIOS Rescue** — prepare a keyboard-driven WinPE recovery path before a bad VBIOS flash leaves the display without a signal. See the [requirements and limits](docs/RECOVERY.md) for AMD and NVIDIA cards.
-- **Downloads** — browse NVIDIA, AMD and Intel tools. Download supported packages such as Fastfetch or PresentMon. Some entries are project references that require manual setup.
-- **Windows optimization** — inspect services, compare registry settings such as Game Mode and power throttling, and choose scripts for this PC or another machine.
+**No picture after a bad GPU BIOS flash?** On a prepared drive, **9** in the Ventoy F6 menu opens [GPU BIOS Rescue](docs/RECOVERY.md). It can help you flash back the registered original AMD or NVIDIA VBIOS. The computer must still boot WinPE and detect the card. Key 9 alone never starts a flash. Physical recovery is unverified.
 
-The CLI previews configurations. The MCP server provides 26 tools for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
+- **Existing installations** — Studio can update boot files and GPU profiles on compatible drives without reformatting.
+- **GPU tools** — the downloader covers NVIDIA, AMD and Intel tools. Some entries link to a provider for manual setup.
+- **Windows settings** — the local tools show service status and registry changes. Scripts can also travel on the USB drive for another PC.
+
+**Source preview beyond 0.78.8** · [GPU app mods](docs/GPU-MODS.md) generate per-application settings. [Rescue speech](docs/RECOVERY.md#spoken-guidance) adds a Windows rehearsal and optional WinPE narration. The published 0.78.8 binary has beeps only.
+
+The CLI previews configurations. The development MCP server provides 27 tools (26 in 0.78.8) for planning, local model requests and optional paired control of Studio. English is the default. Select Tools → Language and reopen Studio for German, Turkish or Arabic. Untranslated messages use English. The CLI, MCP schema and technical values stay in English.
 
 **Recovery update for 0.78.8.** Rebuild WinPE and update existing rescue media. The selector now stops when another AMD or NVIDIA adapter has an incomplete identifier. [See the recovery checklist](docs/RECOVERY.md).
 

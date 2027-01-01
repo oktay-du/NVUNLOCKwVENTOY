@@ -29,6 +29,12 @@ def parser():
         cmd.add_argument("--sub", default="", help="Eight-digit hexadecimal subsystem ID")
 
     command("list", "List mods, supported platforms and default states.")
+    app = command("gpu-mods", "List or combine per-application GPU mods. Preview unless --export is given.")
+    app.add_argument("--vendor", default="Other")
+    app.add_argument("--generation", default="Unknown")
+    app.add_argument("--system", default="Windows")
+    app.add_argument("--mods", default="", help="Comma-separated IDs in priority order")
+    app.add_argument("--export", metavar="NEW.zip", help="Write a new ZIP without overwriting files")
     command("profiles", "List saved profile names.")
     command("defaults", "Print the default configuration as JSON.")
     command("search", "Find a mod by name or identifier.").add_argument("query")
@@ -96,6 +102,16 @@ def main(argv=None):
     if args == ["--mcp"]:
         args = ["mcp"]
     a = p.parse_args(args)
+    if a.cmd == "gpu-mods":
+        import json
+        import gpu_mods
+        target = dict(vendor=a.vendor, generation=a.generation, system=a.system, mods=a.mods)
+        try:
+            result = gpu_mods.export(a.export, **target) if a.export else gpu_mods.plan(**target)
+        except (OSError, ValueError) as exc:
+            p.error(str(exc))
+        print(json.dumps(result, indent=2))
+        return 0
     if a.cmd in ("diagnostic-history", "diagnostic-compare"):
         import json, mcp_server
 

@@ -1,5 +1,140 @@
-param([switch]$LibraryOnly)
+param([switch]$LibraryOnly,[switch]$Rehearse)
 $ErrorActionPreference='Stop'
+# Render prompts on the builder. WinPE does not need a voice or a network.
+$script:RescueSpeech=$false
+$script:VoiceDir=Join-Path $PSScriptRoot 'RescueVoice'
+$script:Prompts=[ordered]@{
+    question='Do you see an image? If no, press 9 again. Any other key turns speech off.'
+    enabled='Speech is on. I can help you restore the original graphics card BIOS. No firmware has been written.'
+    checking='Checking the recovery drive, graphics adapter, original BIOS and flash utility.'
+    nvidia='NVIDIA. The standard tool is N V Flash 64. The file is original dot ROM.'
+    amd='A M D. The standard tool is A M D V B Flash. Program adapter zero with original dot ROM.'
+    device='Device I D.'
+    board='Subsystem I D.'
+    verified='The file checksums match. This does not prove the ROM is compatible.'
+    caution='Check the card, memory and board revision. Connect reliable power. The vendor tool may ask questions I cannot read. If you cannot verify the card or follow its prompts, cancel.'
+    confirm='To start the vendor tool, type RESTORE, a space, then the four character device I D, and press Enter. For a repeat type R and Enter. Enter alone cancels.'
+    launch='Starting the vendor tool. I cannot read its own prompts. Do not interrupt power.'
+    done='The tool returned success. This does not prove recovery. Verify video output after reboot.'
+    toolError='The vendor tool did not report success. The firmware state is unknown. Do not retry blindly.'
+    media='I need exactly one prepared recovery drive. Recovery stopped.'
+    identity='I cannot identify one complete A M D or NVIDIA adapter. Recovery stopped.'
+    original='I cannot find exactly one registered original BIOS for this board. Recovery stopped.'
+    hash='A file checksum failed. Recovery stopped.'
+    failed='I cannot verify the recovery files or hardware. Recovery stopped.'
+    cancelled='Recovery cancelled. The flash utility was not started.'
+    menu='Press 9 to review BIOS recovery again. Press Escape to turn speech off and return to the visual menu.'
+    rehearsal='Practice mode. The following identifiers are examples. No flash utility can start.'
+    finish='Practice complete. No hardware was changed.'
+}
+$words='zero one two three four five six seven eight nine Alpha Bravo Charlie Delta Echo Foxtrot'.Split(' ')
+for($i=0;$i -lt 16;$i++) {$script:Prompts[('id{0:X}' -f $i)]=$words[$i]}
+function New-RescueVoicePack([string]$Folder) {
+    [void](New-Item -ItemType Directory -Path $Folder -Force)
+    $voice=New-Object -ComObject SAPI.SpVoice
+    $english=$voice.GetVoices('Language=409')
+    if (!$english.Count) {throw 'English US desktop speech voice not installed.'}
+    $voice.Voice=$english.Item(0)
+    foreach ($key in $script:Prompts.Keys) {
+        $file=Join-Path $Folder "$key.wav"
+        $sink=New-Object -ComObject SAPI.SpFileStream
+        $sink.Format.Type=22
+        $sink.Open($file,3,$false)
+        try {
+            $voice.AudioOutputStream=$sink
+            [void]$voice.Speak($script:Prompts[$key],16)
+        } finally {$sink.Close()}
+        if ((Get-Item -LiteralPath $file).Length -lt 512) {throw "Empty audio: $key"}
+    }
+    'Ready' | Set-Content -LiteralPath (Join-Path $Folder 'ready.txt') -Encoding ascii
+}
+function Initialize-RescueSound {
+    if (!(Test-Path -LiteralPath (Join-Path $script:VoiceDir 'ready.txt'))) {return $false}
+    try {
+        if (Test-Path 'HKLM:\SYSTEM\CurrentControlSet\Control\MiniNT') {
+            foreach ($service in 'AudioEndpointBuilder','Audiosrv') {
+                if (Get-Service -Name $service -ErrorAction SilentlyContinue) {
+                    Start-Service -Name $service -ErrorAction SilentlyContinue
+                }
+            }
+        }
+        if (!('NvRescueAudio' -as [type])) {
+            Add-Type -TypeDefinition @"
+using System.Runtime.InteropServices;
+public static class NvRescueAudio {
+    [DllImport("winmm.dll")] public static extern uint waveOutGetNumDevs();
+    [DllImport("winmm.dll", CharSet=CharSet.Unicode)]
+    public static extern bool PlaySound(string path, System.IntPtr module, uint flags);
+}
+"@
+        }
+        return ([NvRescueAudio]::waveOutGetNumDevs() -gt 0)
+    } catch {return $false}
+}
+function Play-RescuePrompt([string]$Id,[switch]$Async) {
+    if (!$script:Prompts.Contains($Id)) {throw 'Unknown speech prompt'}
+    $flags=0x20002 # SND_FILENAME | SND_NODEFAULT
+    if ($Async) {$flags++}
+    $ok=[NvRescueAudio]::PlaySound((Join-Path $script:VoiceDir "$Id.wav"),[IntPtr]::Zero,$flags)
+    if (!$ok) {throw 'Audio playback failed. Verify the screen before continuing.'}
+}
+function Stop-RescuePrompt {
+    [void][NvRescueAudio]::PlaySound($null,[IntPtr]::Zero,0)
+}
+function Say-Rescue([string]$Id) {
+    Write-Host $script:Prompts[$Id]
+    if ($script:RescueSpeech) {Play-RescuePrompt $Id}
+}
+function Read-RescueKey {
+    return [Console]::ReadKey($true).KeyChar
+}
+function Start-RescueSpeech {
+    $script:RescueSpeech=$false
+    Write-Host $script:Prompts.question
+    $audio=Initialize-RescueSound
+    if ($audio) {
+        try {
+            Play-RescuePrompt question -Async
+            $answer=Read-RescueKey
+        } finally {Stop-RescuePrompt}
+        $script:RescueSpeech=($answer -ceq '9')
+    } else {
+        Write-Warning 'Audio unavailable. Use a working display. Press any key for the visual menu.'
+        $null=Read-RescueKey
+    }
+}
+function Show-RescueIdentity([string]$Board) {
+    if ($Board -cnotmatch '^(10DE|1002)-([A-F0-9]{4})-([A-F0-9]{8})\z') {throw 'Incomplete PCI ID'}
+    $ids=$Board.Split('-')
+    Write-Host "PCI $Board"
+    if ($ids[0] -eq '1002') {Say-Rescue amd} else {Say-Rescue nvidia}
+    foreach ($i in 1,2) {
+        if ($i -eq 1) {Say-Rescue device} else {Say-Rescue board}
+        Write-Host $ids[$i]
+        if ($script:RescueSpeech) {
+            foreach ($ch in $ids[$i].ToCharArray()) {Play-RescuePrompt "id$ch"}
+        }
+    }
+}
+function Confirm-RescueBoard([string]$Board) {
+    do {
+        Show-RescueIdentity $Board
+        Say-Rescue verified
+        Say-Rescue caution
+        Say-Rescue confirm
+        $answer=Read-Host "RESTORE $($Board.Split('-')[1])"
+    } while ($answer -eq 'R')
+    return ($answer -ceq "RESTORE $($Board.Split('-')[1])")
+}
+function Get-RescueFailure([string]$Message) {
+    switch -Regex ($Message) {
+        'recovery stick' {return 'media'}
+        'display adapter|PCI ID' {return 'identity'}
+        'unique original' {return 'original'}
+        'checksum' {return 'hash'}
+        default {return 'failed'}
+    }
+}
 function Get-UsbPrograms([string]$Folder) {
     if (!(Test-Path -LiteralPath $Folder -PathType Container)) {return}
     if ((Get-Item -LiteralPath $Folder).Attributes -band [IO.FileAttributes]::ReparsePoint) {return}
@@ -101,7 +236,11 @@ function Invoke-NvRecovery($Base) {
     $params=if ($amd) {@('-p','0','original.rom')} else {@('original.rom')}
     Write-Host "$($record.board)  $name $params"
     Signal-Rescue 2
-    $choice=Read-Host 'Connect power. 9 + Enter starts standard recovery. M edits the command. Enter cancels'
+    $choice=''
+    if (!$script:RescueSpeech) {
+        $choice=Read-Host '9 reviews the original BIOS. M edits the command. Enter cancels'
+        if ($choice -notin '9','M') {return}
+    }
     if ($choice -eq 'M') {
         $tool=Read-Host 'Enter uses the standard utility. C selects another EXE'
         if ($tool -eq 'C') {
@@ -123,17 +262,79 @@ function Invoke-NvRecovery($Base) {
         }
         Write-Host "$exe $params"
         if ((Read-Host 'Type START to continue') -cne 'START') {return}
-    } elseif ($choice -ne '9') {return}
+    } elseif (!(Confirm-RescueBoard $record.board)) {
+        Say-Rescue cancelled
+        return
+    }
+    if ((Get-FileHash -LiteralPath $rom).Hash -ne $record.hash -or
+        ($choice -ne 'M' -and (Get-FileHash -LiteralPath $exe).Hash -ne $hash)) {
+        throw 'Recovery checksum mismatch'
+    }
+    Say-Rescue launch
     Push-Location -LiteralPath $local
     try {
-        & $exe @params
-        if ($LASTEXITCODE -ne 0) {throw "Vendor tool exit $LASTEXITCODE"}
-        Write-Host 'Tool returned success. Verify after reboot.'
+        try {
+            & $exe @params
+            if ($LASTEXITCODE -ne 0) {throw "Vendor tool exit $LASTEXITCODE"}
+        } catch {
+            Write-Warning $_.Exception.Message
+            Say-Rescue toolError
+            return
+        }
+        Say-Rescue done
         Signal-Rescue 3
     } finally {Pop-Location}
 }
+function Invoke-VoiceReview {
+    Say-Rescue enabled
+    while ($script:RescueSpeech) {
+        try {
+            Say-Rescue checking
+            $sticks=@(Get-PSDrive -PSProvider FileSystem | Where-Object {
+                Test-Path -LiteralPath ($_.Root+'BIOS\NVUNLOCK-RESCUE')
+            })
+            if ($sticks.Count -ne 1) {throw 'One recovery stick required'}
+            Invoke-NvRecovery $sticks[0].Root
+        } catch {
+            Write-Warning $_.Exception.Message
+            Say-Rescue (Get-RescueFailure $_.Exception.Message)
+        }
+        Say-Rescue menu
+        do {$next=Read-RescueKey} until ($next -eq '9' -or $next -eq [char]27)
+        if ($next -eq [char]27) {$script:RescueSpeech=$false}
+    }
+}
 if ($LibraryOnly){return}
+if ($Rehearse) {
+    $script:VoiceDir=Join-Path $env:TEMP ('NvVoice-'+[guid]::NewGuid().ToString('N'))
+    try {
+        New-RescueVoicePack $script:VoiceDir
+        Start-RescueSpeech
+        if ($script:RescueSpeech) {
+            Say-Rescue rehearsal
+            $null=Confirm-RescueBoard '10DE-28A0-0123ABCD'
+            Say-Rescue finish
+        }
+    } finally {
+        if (Test-Path -LiteralPath $script:VoiceDir) {
+            foreach($key in $script:Prompts.Keys) {
+                Remove-Item -LiteralPath (Join-Path $script:VoiceDir "$key.wav") -ErrorAction SilentlyContinue
+            }
+            Remove-Item -LiteralPath (Join-Path $script:VoiceDir 'ready.txt') -ErrorAction SilentlyContinue
+            [IO.Directory]::Delete($script:VoiceDir)
+        }
+    }
+    return
+}
 if (!(Test-Path 'HKLM:\SYSTEM\CurrentControlSet\Control\MiniNT')) {throw 'Use Windows PE only'}
+try {
+    Start-RescueSpeech
+    if ($script:RescueSpeech) {Invoke-VoiceReview}
+} catch {
+    Write-Warning $_.Exception.Message
+    Write-Warning 'Speech stopped. A working display is required.'
+    Signal-Rescue 5
+} finally {$script:RescueSpeech=$false}
 while ($true) {
     try {
         $media=@(Get-PSDrive -PSProvider FileSystem | Where-Object {

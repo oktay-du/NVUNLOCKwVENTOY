@@ -52,6 +52,9 @@ try{
   $sys="$mount\Windows\System32"
   Copy-Item -LiteralPath (Join-Path $out 'Originals.json') -Destination "$sys\Originals.json"
   Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Rescue-Menu.ps1') -Destination "$sys\Rescue-Menu.ps1"
+  . (Join-Path $PSScriptRoot 'Rescue-Menu.ps1') -LibraryOnly
+  try {New-RescueVoicePack (Join-Path $sys 'RescueVoice')}
+  catch {Write-Warning "Rescue speech unavailable. Visual menu only. $_"}
   @('wpeinit','powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File X:\Windows\System32\Rescue-Menu.ps1')|Set-Content "$sys\startnet.cmd" -Encoding ascii
   & $dism /Unmount-Image "/MountDir:$mount" /Commit;if($LASTEXITCODE){throw "DISM unmount $LASTEXITCODE"};$mounted=$false
   Remove-Item -LiteralPath $mount -Recurse -Force

@@ -28,6 +28,8 @@ header small { display: block; color: var(--accent); font: bold .94rem/1.5 Conso
 header a { font-weight: 650 }
 h1 { font-size: clamp(2.4rem, 4.4vw, 4.25rem); text-wrap: balance; line-height: 1.06; letter-spacing: -.05em; margin: 1.2rem 0 }
 header p { font-size: clamp(1rem, 1.36vw, 1.21rem) }
+header .rescue-link { margin-top: .85rem; font-size: clamp(.98rem, 1.16vw, 1.1rem) }
+header .rescue-link kbd { background: var(--accent); border: 0; color: #061f23; font-weight: 700 }
 header .links { margin-top: 1.6rem; gap: .75rem; font-size: 1rem }
 header .links a { padding: .72rem 1rem; border: 1px solid var(--accent); border-radius: .55rem; text-decoration: none }
 header .links .secondary { color: var(--fg); border-color: #88aba8 }

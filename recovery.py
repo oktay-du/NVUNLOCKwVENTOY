@@ -7,7 +7,7 @@ from profiles import safe, write, disks
 
 PE='YUMI/Rescue/Rescue.iso'
 RESCUE_MENU=r'''
-menuentry "9 - Programs and Scripts / WinPE Rescue" --hotkey=9 {
+menuentry "9 - GPU BIOS Rescue / WinPE tools" --hotkey=9 {
     unset timeout
     set vt_chosen_path="/YUMI/Rescue/Rescue.iso"
     set vt_chosen_size=@SIZE@

@@ -4,8 +4,8 @@ from header_nav import NAV_GROUPS, HEADER_SUBTITLE
 def test_groups_and_labels():
     assert [g for g, _ in NAV_GROUPS] == ["Mods", "Start", "Tools", "Help"]
     keys = [k for _, items in NAV_GROUPS for k, _, _ in items]
-    assert keys == ["overview", "nahimic_windows", "software", "hardware",
-                    "programs", "driver", "bios", "registry", "help"]
+    assert keys == ["app_mods", "overview", "nahimic_windows", "software", "hardware",
+                    "programs", "voice", "driver", "bios", "registry", "help"]
     for _, items in NAV_GROUPS:
         for key, label, tip in items:
             assert label and len(label) <= 22, (key, label)  # one row fits

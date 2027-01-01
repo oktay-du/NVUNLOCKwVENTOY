@@ -123,9 +123,9 @@ _ARCH = [
 def gpu_family(gpu):
     """'RTX 4060'/'28A0 | RTX 4060'/'40' -> '40'; AMD/Intel -> Vendor."""
     s = str(gpu or "")
-    if "AMD" in s or "Radeon" in s:
+    if re.search(r"\b(?:AMD|Radeon)\b|(?:^|\s)1002:",s,re.I):
         return "AMD"
-    if "Intel" in s:
+    if re.search(r"\bIntel\b|(?:^|\s)8086:",s,re.I):
         return "Intel"
     if s.strip() in {"9", "10", "16", "20", "30", "40", "50"}:
         return s.strip()
@@ -177,7 +177,9 @@ def compatibility(item, gpu):
     key = item.get("key", "")
     name = item.get("name", key)
     if fam == "?":
-        return True, "GPU unknown, no red marking"
+        if key in UNIVERSAL_KEYS:
+            return True, ""
+        return False, "Unknown GPU. Select a supported family before enabling device-specific mods."
     reason = superseded_reason(key, gpu)
     if reason:
         return False, f"{name} {reason}"
@@ -225,7 +227,7 @@ def boot_module_compatibility(key, gpu, unlocker_active=True, *args):
     """
     fam = gpu_family(gpu)
     if fam == "?":
-        return True, "GPU unknown, no red marking"
+        return False, "Unknown GPU. A compatible device is required for a boot module."
     if key == "usb":
         ok = fam in SPECIAL_FAMILIES["usb"]
         return ok, "" if ok else (

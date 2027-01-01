@@ -56,12 +56,22 @@ def _ensure_admin():
 def main(smoke=False):
     if not smoke and not _ensure_admin():return
     root=tk.Tk()
-    root.title(tr('NVUNLOCKwVENTOY  ·  Studio'))
+    root.title(tr('NVUNLOCKwVENTOY  ·  Studio | GPU mods + voice preview'))
     from look import theme
     theme(root)
     root.minsize(820,540);root.geometry(f"{min(1140,root.winfo_screenwidth()-80)}x{min(740,root.winfo_screenheight()-120)}")  # fits without full screen, scroll pages
     # Unified header: one row, grouped (Mods | Tools | Help), clear labels, tooltips.
     from header_nav import build_header
+    import gpu_mod_ui
+
+    def rescue_rehearsal():
+        import subprocess
+        try:
+            subprocess.Popen([pwsh_exe(), "-NoProfile", "-File", str(script_path("Rescue-Menu.ps1")),
+                              "-Rehearse"], creationflags=getattr(subprocess,"CREATE_NEW_CONSOLE",0))
+        except OSError as exc:
+            messagebox.showerror(tr("Rescue voice test"),str(exc),parent=root)
+
     import tab1_layout as t1
     from diagnostic_ui import Diagnostics
     def review_diagnostics():
@@ -75,6 +85,8 @@ def main(smoke=False):
     build_header(root,{
         'diagnostic_label':diagnostics.label,
         'programs':lambda:programs_window(),
+        'app_mods':lambda:gpu_mod_ui.open_dialog(root, " ".join((current().family,current().variant,models.get(current().dev,""))),osbox.get()),
+        'voice':rescue_rehearsal,
         'overview':lambda:overview_window(),
         'nahimic_windows':lambda:mod_page_window('nahimic_windows'),
         'software':lambda:mod_page_window('software'),
@@ -229,7 +241,7 @@ def main(smoke=False):
     rescue=tk.BooleanVar(value=True)  # 9 enabled by default
     rescue_row=line()
 
-    make_toggle(rescue_row,"Key 9 · WinPE rescue",rescue).pack(side='left',padx=3)
+    make_toggle(rescue_row,"Key 9 · GPU BIOS Rescue",rescue).pack(side='left',padx=3)
     backup_efi = tk.BooleanVar(value=False)
     efi_toggle=make_toggle(rescue_row,"Back up this PC’s Windows EFI files",backup_efi)
     efi_toggle.pack(side="left",padx=3)
@@ -1277,11 +1289,11 @@ def main(smoke=False):
     for key,label in [('pci','Displaying PCI devices  /  lspci'),('display','Show graphics modes  /  videoinfo')]:
         make_toggle(bootpage,label,checks[key]).pack(anchor='w',pady=3,fill='x')
     ttk.Label(bootpage,text=tr('GPU-Bootmodule'),style='Header.TLabel').pack(anchor='w',pady=(14,5))
-    for key,label in zip(('usb','rebar','rebaruefi'),('nv-uefi-unlocker rc7   ·   Once to Ventoy [Universal]','NvStrapsReBar   ·   Deactivated on all rc7 GPUs (16/20/30/40), rc7 makes ReBAR itself','ReBarUEFI   ·   Deactivated on all rc7 GPUs (16/20/30/40), Only GTX10 remains')):
+    for key,label in zip(('usb','rebar','rebaruefi'),('nv-uefi-unlocker rc7   ·   After Ventoy, before Windows','NvStrapsReBar   ·   Deactivated on all rc7 GPUs (16/20/30/40), rc7 makes ReBAR itself','ReBarUEFI   ·   Deactivated on all rc7 GPUs (16/20/30/40), Only GTX10 remains')):
         row=make_toggle(bootpage,label,remember[key],compatible=(lambda k=key:boot_compat(k)))
         row.pack(anchor='w',pady=2,fill='x');boot_toggles[key]=row
     remember['usb'].trace_add('write',lambda *a:[r.refresh() for r in boot_toggles.values()])
-    ttk.Label(bootpage,text=tr('For Windows with Mods, the Unlocker runs before and after Ventoy.'),wraplength=630).pack(anchor='w',pady=8)
+    ttk.Label(bootpage,text=tr('Ventoy can start NVUNLOCK once before Windows or start Windows directly.'),wraplength=630).pack(anchor='w',pady=8)
 
     button(tools,'Update versions',update)
     tools.add_separator()

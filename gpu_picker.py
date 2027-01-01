@@ -25,9 +25,9 @@ def vendor_family(dev,name):
     return None
 
 def records(models,boards):
-    out={Card('AMD Radeon',v,U,U,U) for v in ('RX 400','RX 500','RX Vega','RX 5000','RX 6000','RX 7000','RX 9000')}
+    out={Card('AMD Radeon',v,U,U,U) for v in ('HD 7000','R7 200','R9 200','R9 300','RX 400','RX 500','RX Vega','RX 5000','RX 6000','RX 7000','RX 9000')}
     out.update(Card('Intel Arc',v,U,U,U) for v in ('A-series','B-series'))
-    out.add(Card('Intel Graphics',U,U,U,U))
+    out.update(Card('Intel Graphics',v,U,U,U) for v in (U,'HD','UHD','Iris','Iris Xe'))
     for dev,name in models.items():
         label=vendor_family(dev,name)
         if label:
