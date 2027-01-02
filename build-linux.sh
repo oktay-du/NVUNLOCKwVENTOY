@@ -7,7 +7,7 @@ from pathlib import Path
 import json, os, re, shutil, subprocess, sys, tempfile, urllib.request
 
 header = """Package: nvunlockwventoy
-Version: 0.80.0
+Version: 0.81.0
 Architecture: all
 """
 package, version, arch = [line.split(": ", 1)[1] for line in header.splitlines()]

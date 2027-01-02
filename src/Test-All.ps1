@@ -1,4 +1,4 @@
-# Test-All.ps1 (NVUNLOCKwVENTOY 0.80.0) - READ ONLY. Do not change the system.
+# Test-All.ps1 (NVUNLOCKwVENTOY 0.81.0) - READ ONLY. Do not change the system.
 # Check this PC (Local) locally and optionally a remote PC via SSH (Read only).
 # Single written file: Test report in local app data.
 # PowerShell 7 and Windows PowerShell 5.1.
@@ -157,7 +157,7 @@ function Show-CommonOutput([string[]]$Lines) {
     return $bar1
 }
 
-Add-Line '=== NVUNLOCKwVENTOY test everything 0.80.0 (Read only) ==='
+Add-Line '=== NVUNLOCKwVENTOY test everything 0.81.0 (Read only) ==='
 Add-Line ("Date: {0}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 Add-Line 'Local = local PC. Remote = optional remote PC. Device labels are examples.'
 Add-Line ''
