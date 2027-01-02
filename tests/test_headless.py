@@ -330,7 +330,8 @@ def usb_shortcut(monkeypatch, tmp_path):
     return disk, ready, layout, seen
 
 
-def test_usb_new_uses_reviewed_disk(monkeypatch, usb_shortcut):
+@pytest.mark.parametrize("setup", [None, "standard"])
+def test_usb_new_uses_reviewed_disk(monkeypatch, usb_shortcut, setup):
     disk, ready, _, seen = usb_shortcut
     connected = [disk]
     monkeypatch.setattr(media.profiles, "disks", lambda: connected.copy())
@@ -338,16 +339,18 @@ def test_usb_new_uses_reviewed_disk(monkeypatch, usb_shortcut):
 
     def run(args):
         assert "-RequireEmpty" not in args
+        assert ("-Minimal" in args) == (setup is None)
         assert "-RecreateConfirmed" in args
         assert "-SeparateDisk" not in args
         assert args[args.index("-ExpectedId") + 1] == "fixture"
         assert args[args.index("-ExpectedUsbLayout") + 1] == "GPT_1-1048576-12288"
         path = media.catalog.APP_DIR / "create-usb-result.json"
-        path.write_text(json.dumps({"family": args[args.index("-GpuFamily") + 1]}))
+        path.write_text(json.dumps({"family": args[args.index("-GpuFamily") + 1], "profile": args[args.index("-ProfileLetter") + 1]}))
         connected[0] = ready
 
     monkeypatch.setattr(op, "run", run)
-    assert media.usb_command("new") == 0
+    assert media.usb_command("new", **({"setup":setup} if setup else {})) == 0
+    assert seen[0][1].get("minimal", False) == (setup is None)
     assert seen[0][0][0] == ready and seen[0][0][2] is not None
 
 

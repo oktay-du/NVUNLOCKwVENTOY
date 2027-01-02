@@ -78,38 +78,9 @@ def format_warnings(size_gib, bus="USB", removable=True, is_ssd=False):
     return {"allowed": True, "confirmations": n, "warnings": warns}
 
 def partition_plan(total_gib, reserve_ntfs_gib=0, data_fs="exFAT", ntfs_enabled=None, ntfs_rest=False):
-    if ntfs_enabled is not None or ntfs_rest:
-        import partitions as _p
-        return _p.plan(total_gib, {"enabled": bool(ntfs_enabled or ntfs_rest), "gib": 0 if ntfs_rest else reserve_ntfs_gib}, data_fs)
-    """Tree: P1 Ventoy data (auto-scan), P2 VTOYEFI, P3 NVUNLOCK, P4 optional.
-    reserve_ntfs = Own balance; ISOs there only via F2, not automatically."""
-    if data_fs not in ("exFAT", "NTFS", "FAT32"):
-        raise ValueError("data_fs exFAT/NTFS/FAT32")
-    if total_gib < 16: raise ValueError("Stick too small, at least 16 GiB")
-    if reserve_ntfs_gib < 0 or reserve_ntfs_gib >= total_gib - 8:
-        raise ValueError("Reserve zu gross")
-    system = SYSTEM_ESTIMATE["recommended_system_gib"]
-    p1 = round(total_gib - reserve_ntfs_gib - 0.032 - 0.5, 2)
-    parts = [
-        {"number": 1, "label": "Ventoy", "fs": data_fs, "gib": p1,
-         "contents": "ISO/VHD/WIM in folders ISO\\ VHD\\, ventoy\\ventoy.json, Mod packages; "
-                   "Ventoy ONLY scans this partition automatically"},
-        {"number": 2, "label": "VTOYEFI", "fs": "FAT16", "gib": 0.032,
-         "contents": "Ventoy EFI/GRUB, not touching"},
-        {"number": 3, "label": "NVUNLOCK", "fs": "FAT32", "gib": 0.5,
-         "contents": "EFI\\NVUNLOCK\\BOOTX64.EFI, "
-                   "tx.ini, Payloads, ssdiag, loader.log"},
-    ]
-    if reserve_ntfs_gib:
-        parts.append({"number": 4, "label": "DATA", "fs": "NTFS", "gib": reserve_ntfs_gib,
-                      "contents": "own files/ISOs; Ventoy will NOT find ISOs here "
-                                "Automatic, F2 browser only"})
-    return {"total_gib": total_gib, "system_estimate_gib": system,
-            "efi_partitions": 2, "partitions": parts,
-            "note": "2 EFI/FAT partitions required (VTOYEFI + NVUNLOCK), Because both "
-                       "BOOTX64.EFI FAT32 no file >4GB, therefore data exFAT/NTFS. "
-                       "NTFS goes as P1, exFAT is more compatible (Win/Linux/Mac). "
-                       "User is allowed to create further partitions freely, auto-scan remains P1."}
+    import partitions
+    enabled = ntfs_rest or (bool(reserve_ntfs_gib) if ntfs_enabled is None else ntfs_enabled)
+    return partitions.plan(total_gib, {"enabled": enabled, "gib": 0 if ntfs_rest else reserve_ntfs_gib}, data_fs)
 
 def find_iso_folders(roots):
     """On all partitions ISO/Search for VHD folders (Installer display).

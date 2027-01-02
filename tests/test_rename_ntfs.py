@@ -17,7 +17,7 @@ class RenameNtfsTest(unittest.TestCase):
         last = plan["partitions"][-1]
         self.assertEqual((last["number"], last["label"], last["fs"]), (4, "DATA", "NTFS"))
         self.assertEqual(plan["partitions"][0]["gib"], 6)
-        self.assertAlmostEqual(sum(x["gib"] for x in plan["partitions"]), 64, places=2)
+        self.assertEqual(sum(x["gib"] for x in plan["partitions"]) + 6/1024, 64)  # GPT and alignment
     def test_ntfs_fixed_size_and_too_big(self):
         plan = p.plan(64, {"enabled": True, "gib": 20})
         self.assertEqual(plan["partitions"][-1]["gib"], 20)

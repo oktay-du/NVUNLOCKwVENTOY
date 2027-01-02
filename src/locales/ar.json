@@ -1886,5 +1886,12 @@
   "Zagitta is a Linux kernel module, not a Windows mod": "(زاغيتا) هي وحدة (لينكس كيرنيل) وليس (ويندوز مودس)",
   "Zagitta is its own Linux mod": "(زاغيتا) هي (لينكس مود)",
   "Zagitta not loading": "زجيتا لا يحمّل",
-  "language_name": "العربية"
+  "language_name": "العربية",
+  "Minimal setup": "الإعداد الأدنى",
+  "Standard setup": "الإعداد القياسي",
+  "Ventoy + NVUNLOCK only. Add ISO files to /YUMI.": "فقط Ventoy + NVUNLOCK. أضف ملفات ISO إلى ‎/YUMI.",
+  "Packages, recovery and optional DATA": "الحزم والاسترداد وقسم DATA الاختياري",
+  "Applies to new USB setups only": "لإعداد USB جديد فقط",
+  "Verified Ventoy and NVUNLOCK. Add ISO files to /YUMI.": "تم التحقق من Ventoy وNVUNLOCK. أضف ملفات ISO إلى ‎/YUMI.",
+  "I have a tested backup. Change the partition table and boot area.": "لدي نسخة احتياطية مجرّبة. غيّر جدول الأقسام ومنطقة الإقلاع."
 }

@@ -10,6 +10,12 @@ $d=@{Number=5;UniqueId='test';BusType='USB';PartitionStyle='GPT';HealthStatus='H
 $p=@{DiskNumber=5;PartitionNumber=1;Offset=1MB;Size=32GB-2MB;Guid=[guid]::NewGuid()
      GptType='ebd0a0a2-b9e5-4433-87c0-68b6b72699c7';DriveLetter='X'}
 $v=@{FileSystem='NTFS';FileSystemLabel='Example';DriveLetter='X';HealthStatus='Healthy';SizeRemaining=3GB}
+$small=$d.Clone();$small.Size=2GB
+$smallP=$p.Clone();$smallP.Size=2GB-2MB
+$smallV=$v.Clone();$smallV.SizeRemaining=1600MB
+Expect-Rejection {Get-NvKeepLayout $small $smallP $smallV 512MB 256MB}
+$mini=Get-NvKeepLayout $small $smallP $smallV 512MB 256MB $false $true
+if ($mini.SizeAfter -lt 512MB -or $mini.Shrink -ne 545MB) {throw 'Minimal preservation plan'}
 $plan=Get-NvKeepLayout $d $p $v 6GB 512MB
 if ($plan.Shrink -ne 545MB -or $plan.SizeBefore-$plan.SizeAfter -ne 545MB -or $plan.Offset -ne 1MB) {throw 'Size error'}
 Expect-Rejection {Get-NvKeepLayout $d $p $v 32GB 0}

@@ -138,6 +138,12 @@ def main(smoke=False):
         widget=ttk.Combobox(r,values=values,width=width,state='normal' if editable else 'readonly')
         if values:widget.current(0)
         return ui.field(r,title,widget,**opts)
+    setup_choice=tk.StringVar(value=part.DEFAULT_SETUP)
+    setup_row=line(panel)
+    for value,title in (('minimal','Minimal setup'),('standard','Standard setup')):
+        ttk.Radiobutton(setup_row,text=tr(title),variable=setup_choice,value=value,command=lambda:apply_setup()).pack(side='left',padx=5)
+    setup_hint=ttk.Label(setup_row,style='Quiet.TLabel',anchor='w',width=1)
+    setup_hint.pack(side='left',fill='x',expand=True,padx=6)
     gpu_group=t1.group(panel,'gpu')
     first=line(gpu_group)
     mode=box(first,'Target',['This PC','Another PC'],12)
@@ -180,10 +186,12 @@ def main(smoke=False):
     mode_hint.pack(fill='x',padx=4,pady=4)
     maintenance_row=ttk.Frame(part_group)
     pause_paragon=tk.BooleanVar(value=False)
+    def minimal_usb():
+        return setup_choice.get()=='minimal' and not local_mode.get() and usb_mode.get() in ('recreate','preserve')
     def show_preservation():
         try:
             if usb.get() not in identities:raise ValueError('Please select a USB drive.')
-            plan=usb_modes.preserve_report(identities[usb.get()])
+            plan=usb_modes.preserve_report(identities[usb.get()],minimal=minimal_usb())
             show_scroll(root,'Check USB · No amendment',usb_modes.describe_plan(plan)+'\n\nDie Package size is checked separately before installation.')
         except Exception as exc:messagebox.showwarning(tr('Check USB'),str(exc),parent=root)
     inspect_plan=ttk.Button(maintenance_row,text=tr('Checking the location'),command=show_preservation)
@@ -201,9 +209,9 @@ def main(smoke=False):
             return 'Keep P1 and P2 VTOYEFI + P3 NVUNLOCK in the open area. exFAT only with available space behind P1.'
         total=None
         try:
-            if usb.get() in identities:total=round(int(identities[usb.get()].split('|')[2])/1024**3,2)
+            if usb.get() in identities:total=int(identities[usb.get()].split('|')[2])/1024**3
         except Exception:total=None
-        return part.render(total,ntfs_option()) if total else part.question_text(ntfs_option())+'\nP1 exFAT Ventoy (Auto-Scan) · P2 VTOYEFI FAT16 32 MiB · P3 NVUNLOCK FAT32 512 MiB'+(' · P4 DATA NTFS at the end' if ntfs_on.get() else ' · No P4')
+        return part.render(total,ntfs_option(),setup='standard') if total else part.question_text(ntfs_option())+'\nP1 exFAT Ventoy (Auto-Scan) · P2 VTOYEFI FAT16 32 MiB · P3 NVUNLOCK FAT32 512 MiB'+(' · P4 DATA NTFS at the end' if ntfs_on.get() else ' · No P4')
     panel=apps
     ttk.Label(panel, text=tr('GitHub downloads grant no extra rights. Check each provider’s license before use or redistribution.'), wraplength=730).pack(anchor='w', padx=3, pady=(0, 3))
     third=line()
@@ -280,6 +288,38 @@ def main(smoke=False):
             w['values']=filters.values(i)
             w.set(c[i])
         show()
+    def apply_setup():
+        if local_mode.get():return
+        if setup_choice.get()=='minimal':
+            apply_minimal()
+        else:
+            rescue.set(True)
+            for var in checks.values():var.set(True)
+            for key,var in remember.items():var.set(key=='usb')
+            settings_ui.set_state(device_profile.settings_for(device_cfg()))
+            active.clear()
+            active.update(default_keys(items,current().family,matches,pin,compatible=lambda x,f:compatibility(x,f)[0]))
+        show()
+    def apply_minimal():
+        active.clear()
+        for var in checks.values():var.set(False)
+        for key,var in remember.items():var.set(key=='usb' and bool(device_cfg().get('rc7')))
+        rescue.set(False);backup_efi.set(False);ntfs_on.set(False);iso.set('');style.set('keep')
+        settings_ui.set_state(device_profile.minimal_settings(device_cfg()))
+    def selected_setup():
+        # A custom selection must reach the full writer instead of being silently discarded.
+        if setup_choice.get()!='minimal' or local_mode.get():return 'standard'
+        cfg=device_cfg()
+        if (active or checked() or rescue.get() or backup_efi.get() or ntfs_on.get()
+            or style.get()!='keep' or iso.get() or remember['rebar'].get() or remember['rebaruefi'].get()
+            or remember['usb'].get()!=bool(cfg.get('rc7'))
+            or settings_ui.get_state()!=device_profile.minimal_settings(cfg)):
+            return 'standard'
+        return 'minimal'
+    def use_custom_selection():
+        if minimal_usb() and selected_setup()=='standard':
+            setup_choice.set('standard')
+            info.set(tr('Standard setup'))
     def apply_device_profile():
         # Voted in the main menu -> Correct profile immediately
         # Loading (0.66.0): saved profile for exactly this
@@ -308,6 +348,8 @@ def main(smoke=False):
         remember['usb'].set(True);remember['rebar'].set(False);remember['rebaruefi'].set(False)
         rescue.set(True);seconds.set(10);target.set('Windows' if sys.platform=='win32' else 'Ubuntu')
         osbox.set('Windows' if sys.platform=='win32' else 'Linux');iso.set('');pre.set(True);search_term.set('')
+        if setup_choice.get()=='minimal' and not local_mode.get():
+            apply_minimal();show();info.set(tr('Minimal setup'));return
         settings_ui.set_state(device_profile.settings_for(_cfg))
         active.clear();active.update(default_keys(items,current().family,matches,pin,compatible=lambda x,f:compatibility(x,f)[0]))
         show();info.set(device_profile.render_loaded(_cfg))
@@ -345,6 +387,8 @@ def main(smoke=False):
         rescue.set(True);ntfs_on.set(False);ntfs_gib.set(0);seconds.set(10);target.set('Windows');osbox.set('Windows' if sys.platform=='win32' else 'Linux');iso.set('');pre.set(True);search_term.set('')
         if sys.platform!='win32':target.set('Ubuntu')
         mode.current(0 if local else 1);fill_mode()
+        if setup_choice.get()=='minimal' and not local_mode.get():
+            apply_minimal();show();return
         settings_ui.set_state(device_profile.settings_for(device_cfg()))
         # Apply defaults once fill_mode has selected the GPU family.
         # Previously they were for the wrong GPU.
@@ -356,6 +400,8 @@ def main(smoke=False):
             val = dict(val, installer_settings=normalize_legacy_settings(val['installer_settings']))
         nonlocal rows,plan_options
         parts=validate(val,models,{i['key'] for i in items})
+        # Older saved profiles always used the full Studio writer.
+        setup_choice.set('minimal' if val.get('setup')=='minimal' else 'standard')
         if vendor_family(parts[0],parts[1]):
             if parts[0] in models and models[parts[0]]!=parts[1]:raise ValueError('GPU Profile Contradicts Detection')
             models[parts[0]]=parts[1]
@@ -491,7 +537,7 @@ def main(smoke=False):
                 if src:load_file(Path(src));info.set('Profile loaded. No changes to the stick.')
         except Exception as e:messagebox.showerror(tr('Profile'),str(e))
     def draft():
-        data=dict(deployment=mod_steps.validate(dict(plan_options,other=mode.current()!=0)),style=style.get(),checks=checked(),wishlist=wishlist(),variant=variant.get(),vram=memory.get(),nvclean=nv_validate(nv),gpu=gpu(),os=osbox.get()[0],boot=target.get(),seconds=int(seconds.get()),iso=iso.get(),
+        data=dict(setup=selected_setup(),deployment=mod_steps.validate(dict(plan_options,other=mode.current()!=0)),style=style.get(),checks=checked(),wishlist=wishlist(),variant=variant.get(),vram=memory.get(),nvclean=nv_validate(nv),gpu=gpu(),os=osbox.get()[0],boot=target.get(),seconds=int(seconds.get()),iso=iso.get(),
                   preview=pre.get(),rescue=rescue.get(),ntfs_partition=ntfs_option(),installer_settings=settings_ui.get_state(),selection_complete=True,disabled=sorted(default_keys(items,current().family,matches,pin,compatible=lambda x,f:compatibility(x,f)[0])-active),projects=[dict(key=k,activated=False) for k in sorted(active)])
         validate(data,models,{i['key'] for i in items})
         return data
@@ -572,6 +618,48 @@ def main(smoke=False):
     def progress_close():
         if _prog['win'] is not None and _prog['win'].winfo_exists():_prog['win'].destroy()
         _prog['win']=None
+    def minimal_preview(identity,keep=None):
+        size=int(identity.split('|')[2])/1024**3
+        disk=usb_modes.render(identity_key(identity),round(size,2),usb_mode.get())
+        layout=(usb_modes.describe_plan(keep or usb_modes.preserve_report(identity,256*1024**2,minimal=True))
+                if usb_mode.get()=='preserve' else part.render(size,setup='minimal'))
+        return '\n\n'.join((disk, gpu_config.render(device_cfg()), layout,
+                           tr('Ventoy + NVUNLOCK only. Add ISO files to /YUMI.')))
+    def save_minimal(identity,operation):
+        import headless_media as media
+        cfg=device_cfg()
+        layout=media.windows_layout(identity)
+        keep=usb_modes.preserve_report(identity,256*1024**2,minimal=True) if operation=='preserve' else None
+        if not cfg.get('device_exact') or not cfg.get('rc7') or layout['bus']!='USB':
+            raise ValueError('Select a USB device and an exact supported GPU.')
+        preview=minimal_preview(identity,keep)
+        for warning in usb_modes.warnings(identity_key(identity),round(layout['size']/1024**3,2),operation):
+            if not ask_scroll(root,'Minimal setup',preview+'\n\n'+warning,yes='Yes, continue',no='Cancel'):return
+        if operation=='recreate':
+            token='DELETE '+identity.split('|')[3]
+            if simpledialog.askstring(tr('Delete all partitions'),
+                f'{usb.get()}\nAll data will be lost. Enter {token} to continue.',parent=root)!=token:return
+        elif not messagebox.askokcancel(tr('Checking data backup'),
+                tr('I have a tested backup. Change the partition table and boot area.'),parent=root,default='cancel'):return
+        # Keep Tk responsive during device checks, downloads and the installer.
+        # Only the main thread handles widgets. The worker gets the reviewed inputs.
+        from concurrent.futures import ThreadPoolExecutor, wait
+        pause=pause_paragon.get()
+        progress_show(5,'Ventoy + NVUNLOCK')
+        bar=_prog['bar']
+        bar.configure(mode='indeterminate')
+        bar.start()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            job=pool.submit(media.create_minimal,identity,layout,cfg,keep=keep,pause=pause)
+            while not job.done():
+                root.update()
+                wait([job],timeout=0.08)
+            job.result()
+        bar.stop()
+        progress_close()
+        rescan()
+        book.select(0)
+        show_scroll(root,'Minimal setup',tr('Verified Ventoy and NVUNLOCK. Add ISO files to /YUMI.'))
     writing_usb = False
     def save(repair=False, automation=None):
         nonlocal writing_usb
@@ -609,6 +697,10 @@ def main(smoke=False):
                                not identity.endswith('|internal') or ntfs_on.get() and _mode=='recreate'):
                 raise ValueError('The internal SSD is only shared for the mode displayed and three partitions.')
             _pause=not automation and _mode!='update' and pause_paragon.get()
+            if not automation and not repair:
+                use_custom_selection()
+            if not automation and not repair and minimal_usb():
+                return save_minimal(identity,_mode)
             _plan=usb_modes.preserve_report(identity) if _mode=='preserve' else None
             if repair:
                 keep=messagebox.askyesnocancel('Repair menu','Keep the saved profile?\nYes – Loading from the stick\nNo – Windows, 10 seconds, no prior notices\nCancel – no change')
@@ -727,7 +819,7 @@ def main(smoke=False):
                         if list(rescue_store.ORIGINALS.glob(rescue_store.PCI[vendor]+"-*.rom")):
                             raise
             if _mode in ('recreate','preserve'):
-                if not _plan:part.plan(int(identity.split('|')[2])/1024**3,ntfs_option())
+                if not _plan:part.plan(int(identity.split('|')[2])/1024**3,ntfs_option(),setup='standard')
                 if data["boot"]=="Linux ISO" or data["style"]=="yumi":
                     raise ValueError("Copy ISO and YUMI design to P1 first after creation.")
                 if identity.split('|')[0]:
@@ -741,7 +833,7 @@ def main(smoke=False):
                             write(_staged/"Previous"/"pass1.ini", old_ini.read_bytes())
                 if identity not in media_disks(identity):raise ValueError("USB changed")
                 packages=assemble(eligible(active,osbox.get()[0],gpu()),osbox.get()[0],pre.get(),versions=versions,paths_only=True)
-                planned=None if _plan else part.plan(int(identity.split('|')[2])/1024**3,data["ntfs_partition"])
+                planned=None if _plan else part.plan(int(identity.split('|')[2])/1024**3,data["ntfs_partition"],setup="standard")
                 sources=list(packages.values()) + bd.collect_library()
                 if data["rescue"]:
                     from recovery import local_pe
@@ -1272,6 +1364,9 @@ def main(smoke=False):
         apply_category_toggle(active,items,key,cat_vars[key].get(),current().family)  # Other categories remain (No clear before the calculation)
         if key=='boot':remember['usb'].set(cat_vars[key].get())
         if key=='ventoy':rescue.set(cat_vars[key].get())
+        if key in ('registry','laptop'):
+            # Individual OS changes require their own confirmation in Settings.
+            book.select(settingspage)
         show()
     for _ck,_cl in CATEGORIES:
         _row=make_toggle(bootpage,_cl,cat_vars[_ck],command=(lambda k=_ck:_cat_click(k)),compatible=(lambda k=_ck:category_state(items,active|set(wishlist()),current().family,remember['usb'].get(),{'ventoy':rescue.get()})[k]['state']!='INCOMPATIBLE'))
@@ -1325,6 +1420,16 @@ def main(smoke=False):
             messagebox.showerror(tr('Mod-Plan'),str(exc),parent=root)
     ttk.Button(control_row,text=tr("Mod order and files …"),command=edit_plan).pack(side="right")
     def flow():
+        use_custom_selection()
+        if minimal_usb():
+            summary.configure(state='normal');summary.delete('1.0','end')
+            summary.insert('end',tr('Minimal setup')+'\n\n','heading')
+            try:
+                identity=identities.get(usb.get())
+                summary.insert('end',minimal_preview(identity) if identity else tr('Select drive'))
+            except Exception as exc:
+                summary.insert('end',str(exc),'alert')
+            summary.configure(state='disabled');book.select(review);return
         kind,d=local_choice()
         if kind in ('system','spare','existing','front','once'):
             summary.configure(state='normal');summary.delete('1.0','end')
@@ -1390,6 +1495,8 @@ def main(smoke=False):
                 info.set('Before writing, please select the stick and check the mode.')
                 return
             return save()
+        if minimal_usb() and ((index==0 and step>0) or (index==last and step<0)):
+            book.select(review if step>0 else pages[0]);return
         book.select(pages[max(0,min(last,index+step))])
     forward=ttk.Button(nav,style='Go.TButton',command=lambda:navigate(1));forward.pack(side='right')
     back=ttk.Button(nav,text=tr('Back'),command=lambda:navigate(-1));back.pack(side='right',padx=7)
@@ -1412,7 +1519,14 @@ def main(smoke=False):
         inspect_name.set('One-time boot …' if kind=='once' else 'Testing SSD' if local_mode.get() else 'Check USB')
         if local_mode.get():
             label={'once':('Checking for withdrawal …' if next_start.RECEIPT.exists() else 'Check one-time start …'),'front':'Setting up front …','existing':'Directly install …','spare':'Creating FAT32 …','system':'Comparisons …','separate':('Update SSD …' if usb_mode.get()=='update' else 'Setting up an SSD …')}[kind]
-        forward.configure(text=tr(label) if last else tr('Next')+'  →  '+tr(ui.STEPS[i+1]),
+        hint='Ventoy + NVUNLOCK only. Add ISO files to /YUMI.' if setup_choice.get()=='minimal' else 'Packages, recovery and optional DATA'
+        if local_mode.get() or (usb_name.get() and usb_mode.get()=='update'):hint='Applies to new USB setups only'
+        setup_hint.configure(text=tr(hint))
+        if minimal_usb():
+            starts.pack_forget()
+        elif not starts.winfo_manager():
+            starts.pack(fill='x',pady=3)
+        forward.configure(text=tr(label) if last else tr('Next')+'  →  '+tr(ui.STEPS[-1 if minimal_usb() and i==0 else i+1]),
                           style='Danger.TButton' if destructive and last else 'Go.TButton')
         device=usb_name.get().split(' · ')[0] or 'No drive'
         textstyle='Warn.TLabel' if usb_mode.get()!='update' else 'Safe.TLabel'
@@ -1433,12 +1547,12 @@ def main(smoke=False):
             pause_paragon.set(False)
         if usb_mode.get()=='preserve':inspect_plan.pack(side='right')
         else:inspect_plan.pack_forget()
-        if destructive and kind=='usb':ntfs_row.pack(fill='x',pady=4)
+        if destructive and kind=='usb' and not minimal_usb():ntfs_row.pack(fill='x',pady=4)
         else:ntfs_row.pack_forget()
     def page_changed(*args):
         update_nav()
         i=book.index('current')
-        if i==2:show()
+        if i in (1,2):show()
         if i==len(pages)-1:flow()
     def shortcut(fn):
         def handle(event):
@@ -1454,6 +1568,7 @@ def main(smoke=False):
     root.bind('<Control-f>',shortcut(find_packages))
     root.bind('<Alt-u>',shortcut(focus_usb))
     root.bind('<F1>',shortcut(lambda:ui.help_window(root,book.index('current'),lambda:help_pages.open_help(root))))
+    setup_choice.trace_add('write',update_nav)
     usb_mode.trace_add('write',update_nav)
     usb_name.trace_add('write',update_nav)
     book.bind('<<NotebookTabChanged>>',page_changed)
@@ -1551,7 +1666,11 @@ def main(smoke=False):
     tree.tag_configure('incompatible',background='#43232d',foreground='#ffb3b3')
     def show(*args):
         for r in boot_toggles.values():r.refresh()  # Tab2 disabled/green on GPU change
-        _states=category_state(items,active|set(wishlist()),current().family,remember['usb'].get(),{'ventoy':rescue.get()})
+        enabled=settings_ui.get_state()['enabled']
+        virtual={'ventoy':rescue.get(),
+                 'registry':any(on and key.startswith('reg_') for key,on in enabled.items()),
+                 'laptop':any(on and key.startswith('lpp_') for key,on in enabled.items())}
+        _states=category_state(items,active|set(wishlist()),current().family,remember['usb'].get(),virtual)
         for _ck,_st in _states.items():
             cat_vars[_ck].set(_st['state']=='ACTIVE')
             cat_counts[_ck].configure(text=tr(f"{_st['selected']}/{_st['total']} Packages selected   ·   {_st['incompatible']} incompatible"))
@@ -1963,6 +2082,10 @@ def main(smoke=False):
 
     if smoke:
         root.withdraw()
+        assert setup_choice.get()=='minimal'
+        setup_choice.set('standard')
+        assert not minimal_usb()
+        setup_choice.set('minimal')
         assert not full_control.get() and control.conn is None
         book.select(settingspage)
         root.update_idletasks()
@@ -1988,6 +2111,31 @@ def main(smoke=False):
         book.select(0)
         adapter['values']=['RTX 4060'];adapter.current(0);local.append(('28A0','ABCD1462'));boardmap['28A0']={'ABCD1462'}
         rows=records(models,boardmap);reset();assert gpu().endswith('ABCD1462')
+        assert not active and wishlist()==['usb'] and not rescue.get() and not checked()
+        assert not cat_vars['registry'].get() and not cat_vars['laptop'].get()
+        assert {k for k,v in settings_ui.get_state()['enabled'].items() if v}=={'unlocker_pass1','unlocker_pass2'}
+        # Exercise both new setup paths with an in-memory 8 GB target.
+        sample='sample USB'
+        identities[sample]='X:\\|fixture|8011120640|4|plain|Fixture'
+        usb.set(sample);usb_mode.set('recreate')
+        root.update()
+        assert minimal_usb() and not starts.winfo_manager()
+        navigate(1);root.update()
+        assert book.index('current')==4 and '/YUMI' in summary.get('1.0','end')
+        navigate(-1);root.update()
+        assert book.index('current')==0
+        setup_choice.set('standard');apply_setup();root.update()
+        assert active and rescue.get() and checked() and cat_vars['registry'].get()
+        assert starts.winfo_manager() and ntfs_row.winfo_manager()
+        navigate(1);root.update()
+        assert book.index('current')==1
+        book.select(0);usb.set('');del identities[sample]
+        usb_mode.set('update');setup_choice.set('minimal');apply_setup();root.update()
+        assert not active and not checked() and wishlist()==['usb']
+        assert selected_setup()=='minimal'
+        active.add('diag')
+        assert selected_setup()=='standard'
+        apply_setup()
         mode.current(1);fill_mode();hw.set('RTX 4060');pick(0);variant.set('Mobile');pick(1)
         assert set(devid['values'])=={U,'28A0','28E0'} and board.get()=='Unknown'
         assert draft()['gpu']=='Unknown | RTX 4060'

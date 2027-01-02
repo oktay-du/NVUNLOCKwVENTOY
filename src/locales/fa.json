@@ -22,5 +22,12 @@
   "Full control": "کنترل کامل",
   "No USB selected": "بدون انتخاب USB",
   "Off": "خاموش",
-  "Pairing failed. Request a new code.": "اتصال ناموفق بود. کد جدید بگیرید."
+  "Pairing failed. Request a new code.": "اتصال ناموفق بود. کد جدید بگیرید.",
+  "Minimal setup": "نصب حداقلی",
+  "Standard setup": "نصب استاندارد",
+  "Ventoy + NVUNLOCK only. Add ISO files to /YUMI.": "فقط Ventoy + NVUNLOCK. فایل‌های ISO را در ‎/YUMI قرار دهید.",
+  "Packages, recovery and optional DATA": "بسته‌ها، بازیابی و DATA اختیاری",
+  "Applies to new USB setups only": "فقط برای نصب جدید روی USB",
+  "Verified Ventoy and NVUNLOCK. Add ISO files to /YUMI.": "Ventoy و NVUNLOCK تأیید شدند. فایل‌های ISO را به ‎/YUMI اضافه کنید.",
+  "I have a tested backup. Change the partition table and boot area.": "نسخه پشتیبان آزمایش شده دارم. جدول پارتیشن و بخش بوت را تغییر بده."
 }

@@ -73,6 +73,7 @@ def parser():
     menu.add_argument("--linux", action="store_true", help="Include Linux menu entries")
     command("registry-plan", "Show planned registry changes without applying them.")
     plan = command("partition-plan", "Calculate a drive layout without accessing a disk.")
+    plan.add_argument("--setup", choices=("minimal", "standard"))
     plan.add_argument("total_gib", type=float, help="Drive capacity in GiB")
     plan.add_argument("--ntfs", action="store_true", help="Include a fourth partition labeled DATA")
     plan.add_argument(
@@ -88,6 +89,8 @@ def parser():
     gpu_compare.add_argument("before")
     gpu_compare.add_argument("after")
     usb = command("usb", "Windows administrator terminal. Install or update NVUNLOCK on a USB drive.")
+    usb.add_argument("--setup", choices=("minimal", "standard"), default="minimal",
+                     help="New USB: boot files only (default) or the standard package layout.")
     usb.add_argument("action", choices=("new", "update"), help=(
         "new erases the entire selected USB drive and installs Ventoy and NVUNLOCK. "
         "update refreshes NVUNLOCK files on a compatible drive without formatting. "
@@ -147,7 +150,7 @@ def main(argv=None):
     if a.cmd == "usb":
         import headless_media
 
-        return headless_media.usb_command(a.action)
+        return headless_media.usb_command(a.action, setup=a.setup)
     if a.cmd in ("manage","remote-manage"):
         import headless, remote_pc, subprocess
         try:
@@ -293,7 +296,10 @@ def main(argv=None):
     elif a.cmd == "partition-plan":
         import partitions
 
-        print(partitions.render(a.total_gib, {"enabled": a.ntfs, "gib": a.ntfs_gib}))
+        try:
+            print(partitions.render(a.total_gib, {"enabled": a.ntfs, "gib": a.ntfs_gib}, setup=a.setup))
+        except ValueError as exc:
+            p.error(str(exc))
     elif a.cmd == "registry-plan":
         for r in m.registry_plan(m.defaults()):
             print(" | ".join(map(str, r)))

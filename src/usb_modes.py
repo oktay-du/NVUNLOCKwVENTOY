@@ -37,13 +37,14 @@ def render(letter, gib, mode):
     return LABELS[validate(mode)] + "\n" + "\n".join(warnings(letter, gib, mode))
 
 
-def preserve_report(identity, need=0):
+def preserve_report(identity, need=0, *, minimal=False):
     from catalog import pwsh_exe, script_path
     root, uid, size, disk, state, *_ = identity.split("|")
     if state != "plain" or not re.fullmatch(r"[A-Z]:\\", root) or not uid.strip() or not size.isdigit() or not disk.isdigit():
         raise ValueError("Select a drive with one data partition and an assigned drive letter. Use Update for an existing installation.")
     cmd = [pwsh_exe(), "-NoProfile", "-NonInteractive", "-File", str(script_path("Create-USB.ps1")),
            "-PlanOnly", "-DiskNumber", disk, "-ExpectedId", uid, "-ExpectedSize", size, "-NeedBytes", str(need)]
+    if minimal: cmd.append("-Minimal")
     if identity.endswith("|internal"): cmd.append("-SeparateDisk")
     result = subprocess.run(cmd, capture_output=True, timeout=90)
     if result.returncode:

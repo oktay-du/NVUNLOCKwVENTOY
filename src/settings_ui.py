@@ -116,7 +116,10 @@ class SettingsPage(ttk.Frame):
 
     def _unlocker_badges(self):
         for key, badge in self.unlocker_badges.items():
-            if self.unlocker_var.get() == key:
+            enabled = self.state["enabled"]
+            selected = enabled.get("alt_unlocker") if key != "rc7" else (
+                enabled.get("unlocker_pass1") or enabled.get("unlocker_pass2"))
+            if self.unlocker_var.get() == key and selected:
                 badge.configure(text=tr("● ACTIVE"), bg="#0a7d2c", fg="white")
             else:
                 badge.configure(text=tr("○ OFF"), bg="#4a4a4a", fg="#d0d0d0")

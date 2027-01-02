@@ -2321,5 +2321,12 @@
   "Research · No package": "Forschung · Kein Paket",
   "Research and special hardware · No package": "Forschung und Spezialhardware · Kein Paket",
   "Resizable BAR · Disabled when covered by rc7": "Resizable BAR · Deaktiviert, wenn in rc7 enthalten",
-  "Check GitHub release": "GitHub-Release prüfen"
+  "Check GitHub release": "GitHub-Release prüfen",
+  "Minimal setup": "Minimal-Setup",
+  "Standard setup": "Standard-Setup",
+  "Ventoy + NVUNLOCK only. Add ISO files to /YUMI.": "Nur Ventoy + NVUNLOCK. ISOs nach /YUMI kopieren.",
+  "Packages, recovery and optional DATA": "Pakete, Rettungssystem und optional DATA",
+  "Applies to new USB setups only": "Nur für neue USB-Einrichtungen",
+  "Verified Ventoy and NVUNLOCK. Add ISO files to /YUMI.": "Ventoy und NVUNLOCK geprüft. ISOs nach /YUMI kopieren.",
+  "I have a tested backup. Change the partition table and boot area.": "Ich habe ein geprüftes Backup. Partitionstabelle und Bootbereich ändern."
 }

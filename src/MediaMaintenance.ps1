@@ -1,10 +1,12 @@
 # Offline-testable eligibility and layout calculation. No physical device writes here.
-function Get-NvKeepLayout($Disk, $Partitions, $Volume, [long]$MinimumSize, [long]$NeedBytes, [bool]$SeparateDisk=$false) {
+function Get-NvKeepLayout($Disk, $Partitions, $Volume, [long]$MinimumSize, [long]$NeedBytes, [bool]$SeparateDisk=$false, [bool]$Minimal=$false) {
+    if ($SeparateDisk -and $Disk.Size -lt 16GB) {throw 'Internal SSD requires 16 GiB.'}
+    $minimumP1 = if ($Minimal -and !$SeparateDisk) {512MB} else {6GB}
     if ($Disk.IsSystem -or $Disk.IsBoot -or $Disk.IsOffline -or $Disk.IsReadOnly -or
         (($Disk.BusType -ne 'USB' -and !$SeparateDisk) -or ($SeparateDisk -and $Disk.BusType -notin 'NVMe','SATA','ATA')) -or $Disk.PartitionStyle -ne 'GPT' -or
         $Disk.HealthStatus -ne 'Healthy' -or $Disk.LogicalSectorSize -ne 512 -or
-        !$Disk.UniqueId -or $Disk.Size -lt 16GB -or $NeedBytes -lt 0) {
-        throw 'Only healthy GPT-USB disks from 16 GiB with 512-byte sectors are supported.'
+        !$Disk.UniqueId -or $Disk.Size -lt ($minimumP1 + 550MB) -or $NeedBytes -lt 0) {
+        throw 'Only healthy GPT-USB disks with enough space for this profile with 512-byte sectors are supported.'
     }
     $parts = @($Partitions)
     if ($parts.Count -ne 1) { throw 'Exactly one data partition required. Update finished sticks.' }
@@ -14,7 +16,7 @@ function Get-NvKeepLayout($Disk, $Partitions, $Volume, [long]$MinimumSize, [long
         $p.IsHidden -or $p.IsBoot -or $p.IsSystem -or $p.IsReadOnly -or $p.IsOffline -or
         [string]$p.DriveLetter -notmatch '^[A-Z]$' -or $p.DriveLetter -ne $Volume.DriveLetter -or
         $Volume.HealthStatus -ne 'Healthy' -or $Volume.FileSystem -notin 'NTFS','exFAT' -or
-        $Volume.FileSystemLabel -in 'VTOYEFI','NVUNLOCK' -or $p.Size -lt 6GB -or
+        $Volume.FileSystemLabel -in 'VTOYEFI','NVUNLOCK' -or $p.Size -lt $minimumP1 -or
         $p.Offset+$p.Size -ge $Disk.Size -or $p.Size % 512 -ne 0) {
         throw 'P1 must be a healthy NTFS or exFAT data partition from 1 MiB with drive letters.'
     }
@@ -28,7 +30,7 @@ function Get-NvKeepLayout($Disk, $Partitions, $Volume, [long]$MinimumSize, [long
     if ($shrink -gt 0 -and ($MinimumSize -le 0 -or $target -lt $MinimumSize)) {
         throw 'Windows cant shrink P1 far enough.'
     }
-    if ($target -lt 6GB -or $Volume.SizeRemaining -lt $shrink+$NeedBytes+256MB) {
+    if ($target -lt $minimumP1 -or $Volume.SizeRemaining -lt $shrink+$NeedBytes+256MB) {
         throw 'Too little free space on P1 for reduction, packages and security reserve.'
     }
     [pscustomobject]@{
@@ -39,7 +41,7 @@ function Get-NvKeepLayout($Disk, $Partitions, $Volume, [long]$MinimumSize, [long
     }
 }
 
-function Read-NvKeepLayout([int]$Number, [string]$ExpectedId, [long]$ExpectedSize, [long]$NeedBytes, [bool]$SeparateDisk=$false) {
+function Read-NvKeepLayout([int]$Number, [string]$ExpectedId, [long]$ExpectedSize, [long]$NeedBytes, [bool]$SeparateDisk=$false, [bool]$Minimal=$false) {
     $disk = Get-Disk -Number $Number -ErrorAction Stop
     if (!$ExpectedId -or $ExpectedId -ne $disk.UniqueId -or $ExpectedSize -ne $disk.Size) { throw 'USB identity has changed.' }
     if ($SeparateDisk) {Assert-NvSeparate $disk}
@@ -51,7 +53,7 @@ function Read-NvKeepLayout([int]$Number, [string]$ExpectedId, [long]$ExpectedSiz
     if ($v.FileSystem -eq 'NTFS' -and ($disk.Size-$p.Offset-$p.Size) -lt 546MB) {
         $min = (Get-PartitionSupportedSize -DiskNumber $Number -PartitionNumber 1 -ErrorAction Stop).SizeMin
     }
-    $plan = Get-NvKeepLayout $disk $parts $v $min $NeedBytes $SeparateDisk
+    $plan = Get-NvKeepLayout $disk $parts $v $min $NeedBytes $SeparateDisk $Minimal
     $drive = "$($plan.Letter):"
     $bitlocker = Get-CimInstance -Namespace 'root\CIMV2\Security\MicrosoftVolumeEncryption' -ClassName Win32_EncryptableVolume -Filter "DriveLetter='$drive'" -ErrorAction Stop
     if ($bitlocker) {

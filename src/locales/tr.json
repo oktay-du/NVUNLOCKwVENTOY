@@ -2003,5 +2003,12 @@
   "Zagitta is a Linux kernel module, not a Windows mod": "Zagitta bir Linux çekirdeği modülü değil, Windows mod",
   "Zagitta is its own Linux mod": "Zagitta kendi Linux modu",
   "Zagitta not loading": "Zagitta yükleme",
-  "language_name": "Türkçe"
+  "language_name": "Türkçe",
+  "Minimal setup": "Minimal kurulum",
+  "Standard setup": "Standart kurulum",
+  "Ventoy + NVUNLOCK only. Add ISO files to /YUMI.": "Yalnızca Ventoy + NVUNLOCK. ISO dosyalarını /YUMI dizinine ekleyin.",
+  "Packages, recovery and optional DATA": "Paketler, kurtarma ve isteğe bağlı DATA",
+  "Applies to new USB setups only": "Yalnızca yeni USB kurulumları için",
+  "Verified Ventoy and NVUNLOCK. Add ISO files to /YUMI.": "Ventoy ve NVUNLOCK doğrulandı. ISO dosyalarını /YUMI dizinine ekleyin.",
+  "I have a tested backup. Change the partition table and boot area.": "Yedeğimi kontrol ettim. Bölüm tablosunu ve önyükleme alanını değiştir."
 }

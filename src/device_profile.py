@@ -42,6 +42,14 @@ RC7_SUPERSEDED = (
 )
 
 
+def minimal_settings(cfg):
+    """USB boot only. SSDiag is bundled, no OS tweaks are scheduled."""
+    state = settings_for(cfg)
+    for key in state["enabled"]:
+        state["enabled"][key] = bool(cfg.get("rc7")) and key in ("unlocker_pass1", "unlocker_pass2")
+    return state
+
+
 def settings_for(cfg):
     """Tab-4 settings state of the built-in profile for cfg."""
     state = settings_model.defaults()

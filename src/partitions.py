@@ -12,7 +12,11 @@ import math
 APP_NAME = "NVUNLOCKwVENTOY"
 OLD_NAME = "NVMODwVentoy"
 SYSTEM_GIB = 6
-VTOYEFI_GIB = 0.032
+# 32 MiB VTOYEFI, 514 MiB tail reservation (512 MiB P3), 4 MiB alignment/GPT.
+OVERHEAD_MIB = 550
+MINIMAL_P1_MIB = 512
+DEFAULT_SETUP = "minimal"
+VTOYEFI_GIB = 32 / 1024
 NVUNLOCK_GIB = 0.5
 
 def default_option():
@@ -38,26 +42,27 @@ def question_text(option=None):
             "Use F2 in Ventoy to browse images on P4. Only a new installation creates this partition.")
 
 
-def plan(total_gib, option=None, data_fs="exFAT"):
+def plan(total_gib, option=None, data_fs="exFAT", *, setup=None):
     o = validate_option(option)
     if data_fs not in ("exFAT", "NTFS", "FAT32"):
         raise ValueError("data_fs exFAT/NTFS/FAT32")
-    if not math.isfinite(total_gib) or total_gib < 16:
-        raise ValueError("Stick too small, at least 16 GiB")
-    fixed = VTOYEFI_GIB + NVUNLOCK_GIB
-    if not o["enabled"]:
-        p1, p4 = round(total_gib - fixed, 2), 0
-    elif o["gib"] == 0:  # Rest
-        p1 = SYSTEM_GIB
-        p4 = round(total_gib - fixed - p1, 2)
-    else:
-        p4 = o["gib"]
-        p1 = round(total_gib - fixed - p4, 2)
-        if 514 + math.ceil(p4*1024) > math.floor(total_gib*1024) - 6144 - 32 - 4:
-            raise ValueError(f"The requested NTFS partition is too large. P1 needs at least {SYSTEM_GIB} GiB System/ISO")
+    if setup is None:
+        setup = "standard" if o["enabled"] else DEFAULT_SETUP
+    if setup not in ("minimal", "standard") or (setup == "minimal" and o["enabled"]):
+        raise ValueError("Use Standard setup for an extra DATA partition.")
+    minimum = MINIMAL_P1_MIB if setup == "minimal" else SYSTEM_GIB * 1024
+    if not math.isfinite(total_gib) or total_gib < (minimum + OVERHEAD_MIB) / 1024:
+        raise ValueError(f"{setup.title()} setup needs at least {minimum + OVERHEAD_MIB} MiB including boot partitions.")
+    available_mib = math.floor(total_gib * 1024) - OVERHEAD_MIB
+    p4_mib = 0
+    if o["enabled"]:
+        p4_mib = math.ceil(o["gib"] * 1024) if o["gib"] else available_mib - minimum
+        if not 64 <= p4_mib <= available_mib - minimum:
+            raise ValueError("DATA needs at least 64 MiB and Ventoy needs 6 GiB on P1.")
+    p1, p4 = (available_mib - p4_mib) / 1024, p4_mib / 1024
     parts = [
         {"number": 1, "label": "Ventoy", "fs": data_fs, "gib": p1,
-         "contents": "Images, profiles and mods. Ventoy scans this partition automatically."},
+         "contents": "ISO files in /YUMI." if setup == "minimal" else "Images, profiles and mods. Ventoy scans this partition automatically."},
         {"number": 2, "label": "VTOYEFI", "fs": "FAT16", "gib": VTOYEFI_GIB,
          "contents": "Ventoy EFI system partition"},
         {"number": 3, "label": "NVUNLOCK", "fs": "FAT32", "gib": NVUNLOCK_GIB,
@@ -67,15 +72,15 @@ def plan(total_gib, option=None, data_fs="exFAT"):
         parts.append({"number": 4, "label": "DATA", "fs": "NTFS", "gib": p4,
                       "contents": "Optional NTFS data volume. Browse ISO files with F2."})
     return {"app": APP_NAME, "total_gib": total_gib, "ntfs": o,
-            "system_estimate_gib": SYSTEM_GIB, "efi_partitions": 2,
+            "setup": setup, "system_estimate_gib": minimum / 1024, "efi_partitions": 2,
             "partitions": parts, "question": question_text(o),
             "note": "NVUNLOCK runs from P3. "
                        "Other packages run from P1 or the target operating system."}
 
-def render(total_gib, option=None):
-    p = plan(total_gib, option)
-    lines = [f"{APP_NAME} partition plan for {p['total_gib']} GiB", p["question"]]
-    lines += [f"  P{x['number']} {x['label']} {x['fs']} {x['gib']} GiB - {x['contents']}"
+def render(total_gib, option=None, *, setup=None):
+    p = plan(total_gib, option, setup=setup)
+    lines = [f"{APP_NAME} {p['setup'].title()} setup partition plan for {p['total_gib']:g} GiB", p["question"]]
+    lines += [f"  P{x['number']} {x['label']} {x['fs']} {x['gib']:.3f} GiB - {x['contents']}"
               for x in p["partitions"]]
     lines.append(p["note"])
     return "\n".join(lines)

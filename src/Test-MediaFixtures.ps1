@@ -47,7 +47,15 @@ if ($IsWindows) {
 if ((Get-NvReserve 64GB $false 0) -ne 514) {throw "Invalid P3"}
 if ((Get-NvReserve 64GB $true 3) -ne 3586) {throw "Invalid P4"}
 if ((Get-NvReserve 64GB $true 0) -ne 59356) {throw "Invalid remainder"}
-foreach ($case in @(@(8GB,0),@(64GB,63),@(64GB,-1),@(64GB,[double]::NaN))) {
+if ((Get-NvReserve 1062MB $false 0 $true) -ne 514) {throw 'Minimal boundary'}
+foreach ($case in @(@((1062MB-1),$false,$true),@((6694MB-1),$false,$false),@(6757MB,$true,$false),@(8GB,$true,$true))) {
+    $rejected=$false
+    try {Get-NvReserve $case[0] $case[1] 0 $case[2]} catch {$rejected=$true}
+    if (!$rejected) {throw 'Invalid profile capacity accepted'}
+}
+if ((Get-NvReserve 2GB $false 0 $true) -ne 514) {throw 'Minimal 2 GiB'}
+if ((Get-NvReserve 8011120640 $false 0) -ne 514) {throw 'Standard 8 GB'}
+foreach ($case in @(@(6GB,0),@(64GB,63),@(64GB,-1),@(64GB,[double]::NaN))) {
     $rejected=$false
     try {Get-NvReserve $case[0] $true $case[1]} catch {$rejected=$true}
     if (!$rejected) {throw "Invalid input accepted"}

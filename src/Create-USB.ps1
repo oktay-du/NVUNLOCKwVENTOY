@@ -1,13 +1,15 @@
 param([string]$Letter='',[int]$DiskNumber=-1,[double]$NtfsGib=0,[switch]$Ntfs,[string]$GpuFamily='40',[string]$ProfileLetter='E',
       [string]$AppDir=$PSScriptRoot,[string]$ExpectedId,[long]$ExpectedSize,[string]$ExpectedUsbLayout,
-      [switch]$RecreateConfirmed,[switch]$RequireEmpty,[switch]$PreserveConfirmed,[switch]$PauseParagon,[switch]$PlanOnly,[switch]$SeparateDisk,
+      [switch]$RecreateConfirmed,[switch]$RequireEmpty,[switch]$PreserveConfirmed,[switch]$PauseParagon,[switch]$PlanOnly,[switch]$Minimal,[switch]$SeparateDisk,
       [long]$NeedBytes,[string]$ExpectedPartition,[long]$ExpectedPartSize,[long]$ExpectedAfter)
 . "$PSScriptRoot\UsbMedia.ps1"
 . "$PSScriptRoot\MediaMaintenance.ps1"
+if ($Minimal -and ($SeparateDisk -or $Ntfs)) {throw 'Minimal setup requires removable media and no DATA partition.'}
+$minimumP1 = if ($Minimal) {512MB} else {6GB}
 if ($PlanOnly) {
     $ErrorActionPreference='Stop'
     [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
-    Read-NvKeepLayout $DiskNumber $ExpectedId $ExpectedSize $NeedBytes $SeparateDisk.IsPresent | ConvertTo-Json -Compress
+    Read-NvKeepLayout $DiskNumber $ExpectedId $ExpectedSize $NeedBytes $SeparateDisk.IsPresent $Minimal.IsPresent | ConvertTo-Json -Compress
     exit 0
 }
 if ($PreserveConfirmed.IsPresent -eq $RecreateConfirmed.IsPresent) {throw 'Select exactly one installation mode.'}
@@ -15,7 +17,7 @@ if ($PreserveConfirmed -and ($Ntfs -or !$ExpectedPartition -or !$ExpectedPartSiz
     throw 'Missing preservation plan or conflicting options.'
 }
 function Get-ConfirmedLayout {
-    $check=Read-NvKeepLayout $DiskNumber $ExpectedId $ExpectedSize $NeedBytes $SeparateDisk.IsPresent
+    $check=Read-NvKeepLayout $DiskNumber $ExpectedId $ExpectedSize $NeedBytes $SeparateDisk.IsPresent $Minimal.IsPresent
     if ($check.Guid -ne $ExpectedPartition -or $check.SizeBefore -ne $ExpectedPartSize -or
         $check.SizeAfter -ne $ExpectedAfter -or $check.Letter -ne $Letter.TrimEnd(':')) {
         throw 'Partition or resize plan changed after confirmation.'
@@ -95,7 +97,7 @@ try{
  if ($PreserveConfirmed) {
     $plan=Get-ConfirmedLayout
  } else {
-    $reserveMB=Get-NvReserve $disk.Size $Ntfs.IsPresent $NtfsGib
+    $reserveMB=Get-NvReserve $disk.Size $Ntfs.IsPresent $NtfsGib $Minimal.IsPresent
  }
  if ($Letter -and $Letter -notmatch '^[A-Za-z]:?$') { throw 'Invalid drive letter' }
  $lock = [IO.File]::Open((Join-Path $AppDir 'create-usb.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
@@ -225,7 +227,7 @@ try{
  $v2=$parts[1]|Get-Volume
  if ($parts.Count -ne 2 -or $disk.PartitionStyle -ne 'GPT' -or $p1.PartitionNumber -ne 1 -or
      $parts[1].PartitionNumber -ne 2 -or (!$PreserveConfirmed -and ($v1.FileSystemLabel -ne 'Ventoy' -or $v1.FileSystem -ne 'exFAT')) -or
-     $v2.FileSystemLabel -ne 'VTOYEFI' -or $p1.Size -lt 6GB -or $disk.LargestFreeExtent -lt 512MB) {
+     $v2.FileSystemLabel -ne 'VTOYEFI' -or $p1.Size -lt $minimumP1 -or $disk.LargestFreeExtent -lt 512MB) {
     throw 'Unexpected partition layout after Ventoy.'
  }
  if ($PreserveConfirmed) {
@@ -268,13 +270,14 @@ try{
  }
  foreach ($part in 1,3) {
     $root=if ($part -eq 1) {$media.Ventoy} else {$media.Nv}
-    Copy-NvVerified $ssPath $root 'ssdiag.exe' $part
+    if (!$Minimal -or $part -eq 3) {Copy-NvVerified $ssPath $root 'ssdiag.exe' $part}
     if ($part -eq 3) {
        Copy-NvVerified $efi $root 'EFI\NVUNLOCK\BOOTX64.EFI' $part
        foreach ($file in $bins) {Copy-NvVerified $file.FullName $root $file.Name $part}
     }
  }
- foreach ($name in 'ventoy','ISO','YUMI','Programs','Scripts','Profiles','Drivers','Updates') {
+ $folders = if ($Minimal) {@('ventoy','YUMI')} else {@('ventoy','ISO','YUMI','Programs','Scripts','Profiles','Drivers','Updates')}
+ foreach ($name in $folders) {
     [void][IO.Directory]::CreateDirectory((Join-Path $media.Ventoy $name))
  }
  Assert-NvDisk

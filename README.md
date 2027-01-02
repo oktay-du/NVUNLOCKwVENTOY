@@ -59,6 +59,14 @@ Run the EXE and review the destination and licenses in SharedSetup. The installe
 
 Choose **Device & USB → Choose installation**. Use a USB stick, an empty second SSD or **Temporary Start** for one boot. Temporary Start requires a suitable NVONCE partition or 512 MiB of unallocated space immediately after Windows. Physical boot and BIOS recovery remain unverified.
 
+### USB setup profiles in the source build
+
+**Minimal setup** is selected when Studio opens. Only the compatible NVUNLOCK boot module starts selected. Optional mods, OS tweaks, WinPE and extra diagnostics start off. Adding options uses the full writer with your chosen settings. For a new USB drive, select the GPU and drive, then review the layout. Ventoy scans `/YUMI` for ISO files. F6 opens the NVUNLOCK menu. The three partitions are Ventoy data, VTOYEFI (32 MiB) and NVUNLOCK (512 MiB). Minimal skips WinPE, extra packages and a fourth DATA partition.
+
+**Standard setup** opens the full package and recovery workflow. Allow 6 GiB for Ventoy data plus space for the boot partitions and any optional DATA partition. The planner checks the usable capacity. An 8 GB drive can fit a minimal setup and a single 4 GiB ISO. Existing USB updates keep their layout. Selecting a profile alone never authorizes erasing a drive.
+
+Preview the layout without disk access with `nvunlock-cli.exe partition-plan 7.46` or add `--setup standard`. For new removable drives the interactive command `nvunlock-cli.exe usb new` defaults to Minimal. Pass `--setup standard` for the standard CLI layout. Both new installation modes erase the chosen drive after confirmation.
+
 ### USB from PowerShell
 
 Open an administrator terminal in the download directory. The script checks the latest stable release and offers setup when needed. Choose one command.

@@ -106,10 +106,12 @@ function Get-NvDiagnostic([string]$AppDir) {
     }
 }
 
-function Get-NvReserve([long]$Bytes, [bool]$Ntfs, [double]$GiB) {
-    if ($Bytes -lt 16GB -or $GiB -lt 0 -or [double]::IsNaN($GiB) -or [double]::IsInfinity($GiB)) {throw 'Invalid drive or partition size.'}
+function Get-NvReserve([long]$Bytes, [bool]$Ntfs, [double]$GiB, [bool]$Minimal=$false) {
+    $minimum = if ($Minimal) {512MB} else {6GB}
+    if (($Minimal -and $Ntfs) -or $Bytes -lt ($minimum + 550MB) -or $GiB -lt 0 -or [double]::IsNaN($GiB) -or [double]::IsInfinity($GiB)) {throw 'Invalid drive or partition size.'}
     $maxMiB=[math]::Floor($Bytes/1MB)-6144-32-4
     if (!$Ntfs) {return 514}
+    if ($maxMiB -lt (514 + 64)) {throw 'DATA needs at least 64 MiB.'}
     if ($GiB -eq 0) {return [int]$maxMiB}
     if ($GiB -lt 0.0625 -or (514+[math]::Ceiling($GiB*1024)) -gt $maxMiB) {throw 'Invalid NTFS size. Keep 6 GiB for Ventoy.'}
     return [int](514+[math]::Ceiling($GiB*1024))
